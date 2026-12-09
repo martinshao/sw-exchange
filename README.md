@@ -1,6 +1,6 @@
 # Exchange Web
 
-加密货币交易所单项目 AI Coding 工程化实践。当前完成 **基础工程与目录设计（Foundation v0.1）**，提供可运行的模拟行情 Demo。已补齐第十一节 AI Coding 最终目标目录骨架（AIC-002）；尚未实现完整 V0.1 存量业务，Prompt Library 与离线 Composer 已进入 pilot，Spec / Workflow 核心链路已为 1.0.0 / pilot，Context Resolver 与 Harness 仍待建设。
+加密货币交易所单项目 AI Coding 工程化实践。当前完成 **基础工程与目录设计（Foundation v0.1）**，提供可运行的模拟行情 Demo。已补齐第十一节 AI Coding 最终目标目录骨架（AIC-002）；尚未实现完整 V0.1 存量业务，Prompt Library 与离线 Composer 已进入 pilot，Spec / Workflow 已切换为手动节点 Skills / pilot，Context Resolver 与 Harness 仍待建设。
 
 ## 本地运行
 
@@ -73,9 +73,9 @@ ref/                           原始输入文档，保持原样
 
 采用 Next.js + React + TypeScript Strict + Tailwind CSS + Lucide + TanStack Query。Query Provider 已接入，当前首屏通过 Server Component 读取确定性 Mock 仓储，不为固定数据重复发起浏览器请求。
 
-本轮未接入真实账户、交易、资金、KYC、WebSocket、数据库和部署。Zustand、表单、Zod、decimal.js、Lightweight Charts、next-intl、MSW、shadcn/Radix 等在对应业务出现时再安装；本轮 SVG 折线图只是 Demo，不作为真实交易图表。Git Hooks 也等 Git 仓库建立后再配置。当前未初始化或提交 Git。
+本轮未接入真实账户、交易、资金、KYC、WebSocket、数据库和部署。Zustand、表单、Zod、decimal.js、Lightweight Charts、next-intl、MSW、shadcn/Radix 等在对应业务出现时再安装；本轮 SVG 折线图只是 Demo，不作为真实交易图表。Git Hooks 尚未配置；实际 Git 状态以本地检查为准。
 
-根据第二步要求，`.ai/`、`specs/`、`evaluations/` 等目标目录已提前建立；Prompt Composer 已可离线使用；Workflow Runner 已可用于当前会话 Agent 交付；Context Resolver 和 Harness 仍在后续阶段实现。性能、视觉回归及 Mock WebSocket 目录只是预留，没有宣称完成后续阶段。
+根据第二步要求，`.ai/`、`specs/`、`evaluations/` 等目标目录已提前建立；Prompt Composer 已可离线使用；Workflow 已改为逐节点手动调用并保存产物；Context Resolver 和 Harness 仍在后续阶段实现。性能、视觉回归及 Mock WebSocket 目录只是预留，没有宣称完成后续阶段。
 
 ## AI Coding 工程目录（第二步）
 
@@ -106,20 +106,25 @@ pnpm test:prompts
 
 当前包含 15 类模板和离线 Composer，不调用模型或执行生成任务。示例只是输入，不代表业务功能已完成；真实业务质量和效能仍待试点，完整 L1 企业成熟度尚未验收。
 
-## 从需求到分支推送（L3 / L4）
+## 手动调用 AI Coding 节点（L3 / L4）
 
-直接在项目会话输入需求，并要求“按完整工作流交付到任务分支”。Agent 按 [交付技能](.ai/skills/deliver-requirement/SKILL.md) 执行需求分析、规格、设计、开发、验证、审核；Runner 持久化阶段和证据并处理 Git 操作。
+每次调用一个 Skill，保存产物和状态后停止，方便逐步观察。
 
-```bash
-pnpm workflow -- doctor
-pnpm workflow:check
-pnpm test:workflows
+```text
+使用 requirement-analysis Skill：
+我们希望在 sw-exchange 行情页增加自选功能……
 ```
 
-见 [完整流程与 CLI](.ai/workflows/README.md)、[阶段契约](.ai/workflows/nodes/README.md)、[验证记录](.ai/workflows/verification.md)。当前项目尚无 Git 基线和正式远端；真实本地 bare-remote 推送已在隔离测试中验证，不等于已推送本项目到 GitHub。
+回答澄清问题、查看 analysis.json 后，手动发送：
 
-## 当前默认：三节点 Workflow MVP
+```text
+使用 spec-design Skill，任务 FAV-001。
+```
 
-输入“实现……，按最小 workflow 执行”，Agent 按 plan → implement → verify 连续工作，最终给出代码和可提交清单。当前不要求 Git/推送或逐节点审批；长流程为可选原型，不是默认。
+后续分别调用 technical-design → task-breakdown → git-prepare（可选）→ react-implementation → quality-verification → verification-review → git-delivery → release-management（需要合并发布时）→ delivery-feedback。名称未被客户端发现时显式引用 `.ai/skills/<名称>/SKILL.md`。不要再使用旧自动流程命令。
 
-入口：[最小流程](.ai/workflows/README.md)。命令：`pnpm flow -- next --id <ID>`；检查：`pnpm workflow:check`、`pnpm test:workflows`。
+规格、设计、任务保存在 `specs/features/<ID>/`；状态、HANDOFF.md 和原始验证证据保存在 `artifacts/workflows/manual/<ID>/`。有未决问题也先保存草稿，不只回复聊天。
+
+[节点及调用说明](.ai/workflows/README.md) · [产物/状态/恢复协议](.ai/workflows/manual-protocol.md) · [维护验证记录](.ai/workflows/manual-verification.md)
+
+`pnpm workflow:check` 校验手动流程资产，`pnpm check` 保留既有质量检查。`pnpm test:workflows` / `pnpm test:workflows:advanced` 仅回归历史 Runner 库，不作为手动 Skill 行为评估。旧 flow/workflow/workflow:advanced 入口已停用；未自动提交、推送或部署。

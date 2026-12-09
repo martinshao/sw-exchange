@@ -23,11 +23,11 @@
     "prompt:compose": "node .ai/prompts/composer/cli.mjs",
     "prompt:check": "node .ai/prompts/composer/cli.mjs --check",
     "test:prompts": "node --test .ai/prompts/composer/library.test.mjs",
-    "workflow": "node .ai/workflows/runner/mvp.mjs",
-    "workflow:check": "node .ai/workflows/runner/mvp.mjs check",
+    "workflow": "node .ai/workflows/runner/retired.mjs",
+    "workflow:check": "node scripts/check-manual-workflow.mjs",
     "test:workflows": "node --test .ai/workflows/runner/mvp.test.mjs",
-    "flow": "node .ai/workflows/runner/mvp.mjs",
-    "workflow:advanced": "node .ai/workflows/runner/cli.mjs",
+    "flow": "node .ai/workflows/runner/retired.mjs",
+    "workflow:advanced": "node .ai/workflows/runner/retired.mjs",
     "test:workflows:advanced": "node --test .ai/workflows/runner/engine.test.mjs"
   },
   "dependencies": {

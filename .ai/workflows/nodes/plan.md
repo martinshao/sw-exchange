@@ -1,3 +1,3 @@
-# plan 阶段
+# 历史 plan 节点
 
-给出设计取舍和垂直实施任务。每项任务映射需求与验收、文件、依赖和验证。依赖必须无环，所有验收都被任务覆盖；只修改 spec.scope 内允许文件。结合任务复杂度选择足够简洁的方案，不为规划添加无关层级。
+旧自动流程已停用。当前读取 `.ai/skills/technical-design/SKILL.md`；只执行手动节点并按 `.ai/workflows/manual-protocol.md` 保存产物和状态。完整节点见 `.ai/workflows/README.md`。

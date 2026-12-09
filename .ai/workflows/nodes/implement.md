@@ -1,3 +1,3 @@
-# implement 阶段
+# 历史 implement 节点
 
-按被冻结规格和 plan 在已创建任务分支完成代码与适当测试。修改前查看 Git 状态；不改规则、门禁或验收换绿。提交 implementation.json，逐项映射全部验收到实现文件、验证文件与具体证据；写报告不能替代实际实现。不要在此阶段 git commit/push，Runner 在最后统一交付。
+旧自动流程已停用。当前读取 `.ai/skills/react-implementation/SKILL.md`；只执行手动节点并按 `.ai/workflows/manual-protocol.md` 保存产物和状态。完整节点见 `.ai/workflows/README.md`。

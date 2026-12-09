@@ -72,7 +72,14 @@
     "specs/schemas",
     "specs/templates",
     "src",
-    "tests"
+    "tests",
+    ".ai/skills/technical-design",
+    ".ai/skills/task-breakdown",
+    ".ai/skills/git-prepare",
+    ".ai/skills/quality-verification",
+    ".ai/skills/delivery-feedback",
+    ".ai/skills/release-management",
+    ".ai/workflows/templates"
   ],
   "files": [
     ".ai/README.md",
@@ -176,6 +183,19 @@
     "specs/README.md",
     "specs/schemas/workflow-spec.schema.json",
     "specs/templates/feature.md",
-    "specs/templates/workflow-spec.json"
+    "specs/templates/workflow-spec.json",
+    ".ai/skills/technical-design/SKILL.md",
+    ".ai/skills/task-breakdown/SKILL.md",
+    ".ai/skills/git-prepare/SKILL.md",
+    ".ai/skills/quality-verification/SKILL.md",
+    ".ai/skills/delivery-feedback/SKILL.md",
+    ".ai/workflows/manual-protocol.md",
+    ".ai/workflows/definitions/manual.json",
+    ".ai/workflows/runner/retired.mjs",
+    "scripts/check-manual-workflow.mjs",
+    ".ai/skills/release-management/SKILL.md",
+    ".ai/workflows/templates/state.json",
+    ".ai/workflows/templates/artifact.json",
+    ".ai/workflows/manual-verification.md"
   ]
 }

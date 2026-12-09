@@ -31,8 +31,9 @@
       "status": "pilot",
       "path": ".ai/workflows",
       "runtimeImplemented": true,
-      "runtimeScope": "three-node-current-session-code-delivery",
-      "businessEffectiveness": "not-evaluated"
+      "runtimeScope": "manual-single-node-skills",
+      "businessEffectiveness": "not-evaluated",
+      "interactionVersion": "2.0.0"
     },
     "harness": {
       "version": "0.1.0-scaffold",

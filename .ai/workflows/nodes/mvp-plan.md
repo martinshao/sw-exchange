@@ -1,5 +1,3 @@
-# 需求与计划
+# 历史 mvp-plan 节点
 
-读取原始需求和当前代码。给出一个可观察目标、允许修改的路径、非目标、可逐条验证的验收条件和最小实施方案。关键业务规则未知时提出具体问题，不自行编造；其余工作继续。简单需求不要求额外 PRD、架构、审批或多 Agent 派发。
-
-结果 JSON：goal、scope（非空路径数组）、nonGoals（字符串数组）、acceptance（非空字符串数组）、approach（字符串）。保留用户已有工作，不扩展需求。
+旧自动流程已停用。当前读取 `.ai/skills/requirement-analysis/SKILL.md`；只执行手动节点并按 `.ai/workflows/manual-protocol.md` 保存产物和状态。完整节点见 `.ai/workflows/README.md`。

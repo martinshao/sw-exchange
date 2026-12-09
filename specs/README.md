@@ -1,9 +1,7 @@
-# L3 · 工作流规格
+# L3 · 手动规格资产
 
-当前 1.0.0 / pilot：Runner 校验需求、验收、任务和实现追踪；规格冻结后摘要绑定所有后续阶段。尚未建设完整企业级 Spec 平台或所有契约类型。
+通过 requirement-analysis → spec-design → technical-design → task-breakdown 分别形成 `features/<ID>/requirement.txt`、analysis.json、spec.json、acceptance.feature、design.md、tasks.json。按复杂度补充 data-model.md / contracts/，不创建无用占位。
 
-- templates/workflow-spec.json：编辑起始模板，空值须由 Agent 按真实需求填写。
-- schemas/workflow-spec.schema.json：编辑器使用的标准 JSON Schema；Runtime contracts.mjs 还检查唯一 ID、覆盖和跨产物引用。
-- features/<run-id>/：prepare 阶段导出的 spec.json 与 plan.json，随任务分支提交。
+原始需求、澄清、业务规格、技术方案和任务分开保存；稳定 ID 连接需求、设计、任务、实现与验收。草稿不是已批准规格；关键问题未解决不得形成可实施基线。修订保留历史并使依赖结果失效。
 
-执行入口是 .ai/skills/deliver-requirement/SKILL.md 和 .ai/workflows/README.md。原有 feature.md 保留为手工规格参考。
+字段和状态规则见 `.ai/workflows/manual-protocol.md`，节点使用见 `.ai/workflows/README.md`。模板 workflow-spec.json 与其 JSON Schema 仍供业务规格字段参考；新手动产物 metadata 是协议扩展，不宣称旧 Runner 契约已自动校验所有新产物。运行证据在被忽略的 artifacts/workflows/manual/<ID>/。

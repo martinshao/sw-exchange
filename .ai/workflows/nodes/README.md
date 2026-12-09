@@ -1,3 +1,5 @@
+> 历史记录：此文中的 Runner、自动推进和旧命令已停用。当前入口为 `.ai/workflows/README.md`，不要按本文启动流程。
+
 # Stage Contract v1.0.0
 
 Agent 阶段的输入由 next packet 明确列出，输出 JSON 使用 packet.outputTemplate。Runtime 校验在 runner/contracts.mjs，规格的编辑器契约在 specs/schemas/workflow-spec.schema.json。

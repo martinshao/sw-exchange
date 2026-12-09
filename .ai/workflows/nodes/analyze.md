@@ -1,3 +1,3 @@
-# analyze 阶段
+# 历史 analyze 节点
 
-读取需求原文与实际相关代码。记录当前行为、可定位来源、目标、范围和未知问题。缺陷流程先复现；重构流程找不变量。填写 analysis.json；发现未决关键规则先询问用户，明确已有答案的事项继续推进。不要因为需要写文档而改业务代码。
+旧自动流程已停用。当前读取 `.ai/skills/requirement-analysis/SKILL.md`；只执行手动节点并按 `.ai/workflows/manual-protocol.md` 保存产物和状态。完整节点见 `.ai/workflows/README.md`。

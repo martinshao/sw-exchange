@@ -113,3 +113,13 @@ Rules、六个项目 Skills 与 L3/L4 核心链路已建设为 1.0.0 / pilot。�
 ## 2026-12-09 · MVP 范围收敛
 
 按用户最新要求，默认入口简化为可执行 mvp.yaml 的 plan / implement / verify 三节点，只交付可提交代码与检查记录。Git、逐节点审批、多 Agent 等留作非默认扩展，优先验证最小闭环。实际结果见 [.ai/workflows/mvp-verification.md](../../.ai/workflows/mvp-verification.md)。
+
+## 2026-12-09 · MANUAL-005 手动节点 Skills
+
+参考 `ref/AI_Coding_五个工程成熟度阶段_完整离线小册子.html` 第四章 L3 和第五章 L4，取消三节点自动推进及长流程自动模式，改为十一个独立节点 Skill。需求分析、业务规格、技术设计和任务拆解分离；验证和审核分离；Git 准备/交付及反馈也有独立入口。一次调用仅执行一节点并落盘，未决问题也保存 waiting-input 草稿。
+
+新增 technical-design、task-breakdown、git-prepare、quality-verification、delivery-feedback、release-management；重写既有阶段 Skill 和导航别名。`.ai/workflows/definitions/manual.json` 登记依赖、Skill 和输出；manual-protocol.md 定义持久化、修订失效与恢复。`.ai/structure.json` 维护新增路径，workflow 能力锁保留 pilot 并标明 manual-single-node-skills / interactionVersion 2.0.0。
+
+旧 flow/workflow/workflow:advanced 命令拒绝启动，历史库和测试保留为参考。quality/CI 命令保留；workflow:check 改为手动资产校验。specs/features/<ID>/ 保存可版本化需求/分析/规格/设计/任务，artifacts/workflows/manual/<ID>/ 保存本地运行状态、交接和真实日志。
+
+手动模式有助于观察，不宣称实现完整 L4 的自动流水线、独立审核或强制分支保护。验证结果见 [.ai/workflows/manual-verification.md](../../.ai/workflows/manual-verification.md)。未修改业务运行时或 ref 原始参考。

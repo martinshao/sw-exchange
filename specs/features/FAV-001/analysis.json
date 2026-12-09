@@ -1,0 +1,378 @@
+{
+  "metadata": {
+    "taskId": "FAV-001",
+    "node": "analyze",
+    "revision": 2,
+    "status": "completed",
+    "updatedAt": "2026-12-09T19:29:28+08:00",
+    "inputs": [
+      {
+        "path": "specs/features/FAV-001/requirement.txt",
+        "sha256": "48f2b3de9ee31a0aada7a7475b63a7cbc2e2c6d4ab5e3630427a10ef33f33d5d"
+      },
+      {
+        "path": "src/features/markets/components/market-dashboard.tsx",
+        "sha256": "6274ea1ba8d347c48db1177fe771c81a40f1d65c5c52a223f492208c49fc52de"
+      },
+      {
+        "path": "src/domain/market/filter-markets.ts",
+        "sha256": "4d7f1b92642e7917683a9b5ffe8ff4cb9a27249d191a0e2302363e1ea65ef78f"
+      },
+      {
+        "path": "src/domain/market/types.ts",
+        "sha256": "8c6c117d7e60c1b964df85b50a9c3ebbf610431e4d5f5e057f84884c17bb838c"
+      },
+      {
+        "path": "mocks/fixtures/markets.ts",
+        "sha256": "1fa64c5e1c2b0a5231d50950b126fe91ea940be25cfa36decb7c1e89b1d51d29"
+      },
+      {
+        "path": "src/infrastructure/api/market-repository.ts",
+        "sha256": "8540750b034da7065f5e290ad72c0e97cfe8ccc525f943ca36d6867cae083273"
+      },
+      {
+        "path": "src/features/home/components/home-page.tsx",
+        "sha256": "8785e44b16c6ee9368ba0654dc802fa2b7cfa32385510223b6dad10f5bbefb3e"
+      },
+      {
+        "path": "src/app/[locale]/markets/page.tsx",
+        "sha256": "63e81fc6621624ae5d4c5b3e3faa50af478bfae355abd7964ee15a20d44ec71c"
+      },
+      {
+        "path": "src/app/[locale]/(public)/page.tsx",
+        "sha256": "63e81fc6621624ae5d4c5b3e3faa50af478bfae355abd7964ee15a20d44ec71c"
+      },
+      {
+        "path": "tests/e2e/smoke.spec.ts",
+        "sha256": "9d46b3bef133d2a3a28f8ffb264e4ae4d0c3cd35c44e04d621a8d5a94ab84ef5"
+      },
+      {
+        "path": ".ai/skills/requirement-analysis/SKILL.md",
+        "sha256": "36ba0627bf01fee3c5aec45ebc0cc2f67d0457400a266201ff51110c86b4b6cd"
+      },
+      {
+        "path": ".ai/workflows/manual-protocol.md",
+        "sha256": "e7974c26d01e80d7ace8eef79386c079a994e6d8b48496af2f23152ee1b71e03"
+      },
+      {
+        "path": ".ai/rules/spec-governance.md",
+        "sha256": "89d4d031dd0c4933e3a19a8137e32ebf7cee4f9159c3faefae2c93a8117dbb9a"
+      },
+      {
+        "path": ".ai/context/index.yaml",
+        "sha256": "6766f5a0ed3342030ef754117d60b443905975ff0e96e066ce86f4e98478754e"
+      },
+      {
+        "path": "docs/architecture/foundation.md",
+        "sha256": "dd362c3ceccab9b6b8c0c21d87471b3ecd9293393da67863abb891138049217e"
+      }
+    ],
+    "limitations": [
+      "仅核对本地源码，未启动浏览器、未运行业务测试或质量门禁。",
+      "P-001 至 P-004 仍为未确认建议，不应直接当成用户已批准规则；Q-002 已确认存在全部/自选切换，但尚未确认具体入口及首页共用范围。",
+      "本轮仅完成需求分析；未生成规格/设计/任务、未修改业务代码。"
+    ]
+  },
+  "goal": "让无需登录的用户在行情页收藏关注的交易对，集中搜索和查看走势图，并在下次访问时恢复自选。",
+  "currentBehavior": [
+    {
+      "id": "FACT-001",
+      "text": "现有 6 个固定 USDT 模拟交易对；首页与行情路由共用行情组件。",
+      "sourcePaths": [
+        "src/features/markets/components/market-dashboard.tsx",
+        "mocks/fixtures/markets.ts",
+        "src/features/home/components/home-page.tsx",
+        "src/app/[locale]/markets/page.tsx",
+        "src/app/[locale]/(public)/page.tsx"
+      ]
+    },
+    {
+      "id": "FACT-002",
+      "text": "支持代码/英文名称/交易对搜索、清空搜索和无结果提示。",
+      "sourcePaths": [
+        "src/features/markets/components/market-dashboard.tsx",
+        "src/domain/market/filter-markets.ts"
+      ]
+    },
+    {
+      "id": "FACT-003",
+      "text": "支持在本页切换所选交易对及模拟走势图周期。",
+      "sourcePaths": ["src/features/markets/components/market-dashboard.tsx"]
+    },
+    {
+      "id": "FACT-004",
+      "text": "当前没有自选列表、收藏/取消收藏状态及浏览器存储逻辑。",
+      "sourcePaths": [
+        "src/features/markets/components/market-dashboard.tsx",
+        "src/domain/market/types.ts"
+      ],
+      "inspection": "已阅读行情组件，并对 src 和 mocks 搜索 localStorage/sessionStorage/favorite/watchlist/自选/收藏，未找到匹配。"
+    }
+  ],
+  "targetBehavior": [
+    "用户能添加、识别并取消交易对收藏。",
+    "用户能集中查看自选列表并搜索、选择交易对查看走势图。",
+    "同一浏览器、同一网站再次访问时恢复自选；清除网站数据后记录可丢失；保存失败时仍允许本次收藏并提示无法长期保存。",
+    "桌面和手机均可操作，不引入真实行情、登录或跨设备同步。"
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/features/markets/components/market-dashboard.tsx",
+      "locations": [
+        "MarketDashboard:98-109",
+        "走势图:179-235",
+        "全部行情/搜索/表格:280-382"
+      ],
+      "facts": [
+        "query、symbol、period 为组件内状态；没有收藏状态或持久化。",
+        "查看按钮切换图表选择并滚动到图表区域；周期为模拟曲线变换。",
+        "表格按传入 markets 顺序展示，只有市场焦点排行单独按涨幅排序。"
+      ]
+    },
+    {
+      "path": "src/domain/market/filter-markets.ts",
+      "locations": ["filterMarkets"],
+      "facts": [
+        "按 symbol/name/pair 做子串匹配，去除搜索词首尾空格并忽略大小写。"
+      ]
+    },
+    {
+      "path": "src/domain/market/types.ts",
+      "locations": ["Market"],
+      "facts": ["已有 symbol、name、pair 等行情字段，未定义收藏或排序字段。"]
+    },
+    {
+      "path": "mocks/fixtures/markets.ts",
+      "locations": ["marketFixtures"],
+      "facts": [
+        "固定 6 个交易对：BTC/USDT、ETH/USDT、SOL/USDT、BNB/USDT、XRP/USDT、DOGE/USDT。"
+      ]
+    },
+    {
+      "path": "src/infrastructure/api/market-repository.ts",
+      "locations": ["getMarketSnapshot"],
+      "facts": ["返回 Fixture 的深拷贝，不接外部行情。"]
+    },
+    {
+      "path": "src/features/home/components/home-page.tsx",
+      "locations": ["HomePage"],
+      "facts": ["读取模拟快照并组合 MarketDashboard。"]
+    },
+    {
+      "path": "src/app/[locale]/markets/page.tsx",
+      "locations": ["default export"],
+      "facts": ["导出 HomePage，和首页共享行情展示。"]
+    },
+    {
+      "path": "src/app/[locale]/(public)/page.tsx",
+      "locations": ["default export"],
+      "facts": ["导出 HomePage，和行情页共享行情展示。"]
+    },
+    {
+      "path": "tests/e2e/smoke.spec.ts",
+      "locations": ["dashboard boots, filters assets and switches chart"],
+      "facts": [
+        "已有搜索、空结果恢复、走势图切换和移动端项目下的测试定义；没有自选测试，本轮未执行测试。"
+      ]
+    }
+  ],
+  "scope": {
+    "business": [
+      "现有模拟交易对的添加/取消自选与收藏状态展示",
+      "全部行情与自选的集中查看入口",
+      "自选搜索和现有走势图交互",
+      "自选记录恢复及空状态/保存失败反馈",
+      "桌面和移动端的可操作性"
+    ],
+    "potentialAreas": [
+      "src/features/markets/",
+      "src/domain/market/（如需纯筛选规则）",
+      "src/infrastructure/storage/（仅后续设计确有需要时）",
+      "src/styles/globals.css",
+      "tests/"
+    ],
+    "note": "潜在影响位置是分析线索，不是已经批准的技术方案或文件修改计划；路由共用行为须在规格中明确。"
+  },
+  "nonGoals": [
+    "接入真实行情或交易服务",
+    "登录与账户系统接入",
+    "跨设备同步",
+    "改动资金、交易下单或 KYC 业务"
+  ],
+  "confirmedRules": [
+    {
+      "id": "CR-001",
+      "rule": "收藏对象为交易对，而非笼统币种。",
+      "source": "requirement.txt：用户可以收藏关注的交易对"
+    },
+    {
+      "id": "CR-002",
+      "rule": "支持添加/取消、自选集中查看、搜索及查看走势图。",
+      "source": "requirement.txt 第一、二段业务描述"
+    },
+    {
+      "id": "CR-003",
+      "rule": "下次打开仍保留，边界为同一浏览器和同一网站；清除网站数据后丢失，保存失败时降级为本次可用并提示。",
+      "source": "requirement.txt：下次打开页面时仍然保留"
+    },
+    {
+      "id": "CR-004",
+      "rule": "使用现有模拟行情，无需登录，暂不跨设备同步。",
+      "source": "requirement.txt 约束描述"
+    },
+    {
+      "id": "CR-005",
+      "rule": "桌面端与手机端均需方便操作。",
+      "source": "requirement.txt 最后一行"
+    },
+    {
+      "id": "CR-006",
+      "rule": "自选按收藏时间倒序展示；取消后重新收藏视为新收藏。",
+      "source": {
+        "questionId": "Q-001",
+        "answer": "最近收藏在前，取消后重新收藏视为新收藏（建议）",
+        "type": "explicit-user-answer"
+      }
+    },
+    {
+      "id": "CR-007",
+      "rule": "仅搜索当前列表；在全部行情与自选之间切换时保留关键词。",
+      "source": {
+        "questionId": "Q-002",
+        "answer": "只搜索当前列表，切换保留关键词（建议）",
+        "type": "explicit-user-answer"
+      }
+    },
+    {
+      "id": "CR-008",
+      "rule": "自选在同一浏览器、同一网站内保存；清除网站数据后会丢失；保存失败时本次仍可收藏，并提示无法长期保存。",
+      "source": {
+        "questionId": "Q-003",
+        "answer": "接受此保存范围和降级行为（建议）",
+        "type": "explicit-user-answer"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "P-001",
+      "status": "proposed-not-confirmed",
+      "proposal": "在现有列表提供全部行情/自选切换；首页和 /zh-CN/markets 因共用组件保持一致，并共享同网站收藏记录。",
+      "reason": "复用现有业务入口，避免产生两套自选状态。"
+    },
+    {
+      "id": "P-002",
+      "status": "proposed-not-confirmed",
+      "proposal": "首次自选为空，不预置收藏；未收藏和搜索无结果分别展示提示。",
+      "reason": "避免将默认推荐误认为用户自己的选择。"
+    },
+    {
+      "id": "P-003",
+      "status": "proposed-not-confirmed",
+      "proposal": "取消自选立即移出当前自选列表；不因此清空正在查看的走势图。",
+      "reason": "取消收藏与查看行情属于不同用户意图。"
+    },
+    {
+      "id": "P-004",
+      "status": "proposed-not-confirmed",
+      "proposal": "本轮不增加拖拽排序、收藏分组或批量操作。",
+      "reason": "原始需求未提出这些能力；如用户需要应另行纳入范围。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-001",
+      "question": "自选列表按什么顺序展示？",
+      "impact": "影响收藏后、刷新后及取消再收藏时的列表顺序和验收。",
+      "blocking": true,
+      "status": "resolved",
+      "options": ["按收藏时间，最近收藏在前", "沿用全部行情顺序"],
+      "recommendation": "按收藏时间，最近收藏在前；取消后重新收藏视为新收藏。",
+      "resolvedAt": "2026-12-09T19:29:28+08:00"
+    },
+    {
+      "id": "Q-002",
+      "question": "搜索范围及切换全部行情/自选时的关键词如何处理？",
+      "impact": "影响搜索结果集合、切换列表后的状态和空结果提示。",
+      "blocking": true,
+      "status": "resolved",
+      "options": [
+        "只搜索当前列表，切换时保留关键词",
+        "只搜索当前列表，切换时清空关键词",
+        "始终搜索全部行情"
+      ],
+      "recommendation": "只搜索当前列表，切换时保留关键词；沿用代码/英文名/交易对的现有匹配规则。",
+      "resolvedAt": "2026-12-09T19:29:28+08:00"
+    },
+    {
+      "id": "Q-003",
+      "question": "是否接受同一浏览器、同一网站内保留；清除网站数据后丢失；存储失败时仍可本次收藏并提示无法长期保存？",
+      "impact": "明确无需登录条件下的保存承诺及存储不可用时的业务行为。",
+      "blocking": true,
+      "status": "resolved",
+      "options": [
+        "接受此保存范围和降级方式",
+        "接受此保存范围，但存储失败时禁止收藏并提示",
+        "另行指定保存范围或异常处理"
+      ],
+      "recommendation": "同一浏览器/网站保留；清除网站数据会丢失；保存失败时本次可用并明确提示。",
+      "resolvedAt": "2026-12-09T19:29:28+08:00"
+    }
+  ],
+  "answers": [
+    {
+      "questionId": "Q-001",
+      "answer": "最近收藏在前，取消后重新收藏视为新收藏（建议）",
+      "resolvedRule": "自选按收藏时间倒序展示；取消后重新收藏视为新收藏。",
+      "source": "用户在本会话中对对应澄清问题的显式答复",
+      "answeredAt": "2026-12-09T19:29:28+08:00"
+    },
+    {
+      "questionId": "Q-002",
+      "answer": "只搜索当前列表，切换保留关键词（建议）",
+      "resolvedRule": "仅搜索当前列表；在全部行情与自选之间切换时保留关键词。",
+      "source": "用户在本会话中对对应澄清问题的显式答复",
+      "answeredAt": "2026-12-09T19:29:28+08:00"
+    },
+    {
+      "questionId": "Q-003",
+      "answer": "接受此保存范围和降级行为（建议）",
+      "resolvedRule": "自选在同一浏览器、同一网站内保存；清除网站数据后会丢失；保存失败时本次仍可收藏，并提示无法长期保存。",
+      "source": "用户在本会话中对对应澄清问题的显式答复",
+      "answeredAt": "2026-12-09T19:29:28+08:00"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-001",
+      "risk": "当前选择和列表 key 以 symbol 为主，新增自选若仍按 symbol 判断会混淆同币种不同交易对。",
+      "handling": "后续规格保持交易对语义，具体标识方案留待技术设计。",
+      "sourcePaths": [
+        "src/features/markets/components/market-dashboard.tsx",
+        "src/domain/market/types.ts"
+      ]
+    },
+    {
+      "id": "R-002",
+      "risk": "首页与行情页复用组件，页面入口/持久化边界不能只考虑单一路由。",
+      "handling": "P-001 单独列为建议，不当成已确认规则。"
+    },
+    {
+      "id": "R-003",
+      "risk": "浏览器存储可能被禁用、清除或损坏，保存承诺不能绝对化。",
+      "handling": "业务边界已由 Q-003 确认；具体存储、数据损坏处理与恢复策略留待规格及技术设计。"
+    },
+    {
+      "id": "R-004",
+      "risk": "此前会话已有移动端查看按钮被遮挡的 E2E 失败记录。",
+      "handling": "本轮未复现；后续交互与验证应核对该问题，不能宣称移动端已有验收通过。",
+      "source": "历史会话测试结果，非本轮复测证据。"
+    }
+  ],
+  "nextStep": {
+    "currentAction": "需求分析完成；所有已提出的关键问题已获显式答复。",
+    "nextNodeNotExecuted": "specify",
+    "nextInvocationAfterCompletion": "使用 spec-design Skill，任务 FAV-001。",
+    "carryForward": "规格节点应处理或显式标注 P-001 至 P-004 建议，不把未确认建议冒充用户决策。"
+  }
+}

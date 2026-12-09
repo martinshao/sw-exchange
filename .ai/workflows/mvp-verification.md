@@ -1,3 +1,5 @@
+> 历史记录：此文中的 Runner、自动推进和旧命令已停用。当前入口为 `.ai/workflows/README.md`，不要按本文启动流程。
+
 # 最小 Workflow MVP 验证
 
 2026-12-09。依据 ref/L4_Workflow-driven_Coding_工程化建设指南.html 的 Workflow as Code 思路，默认流程收敛为 plan → implement → verify，结束在 ready-to-commit。

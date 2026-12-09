@@ -1,3 +1,5 @@
+> 历史记录：此文中的 Runner、自动推进和旧命令已停用。当前入口为 `.ai/workflows/README.md`，不要按本文启动流程。
+
 # SweetWave → Exchange Workflow MVP
 
 本适配基于 [martinshao/sweetwave-claude-skills](https://github.com/martinshao/sweetwave-claude-skills)，2026-12-09 读取固定提交 [12c9d85](https://github.com/martinshao/sweetwave-claude-skills/tree/12c9d85c05ad455e84aa9fb82522cc810f043bb5)。阅读了 README、sw-plan、sw-run、P10、N1/N3/N6 和 Handoff 模板。未运行 install-global.sh，不修改 ~/.claude，也不整体复制原仓库代码。

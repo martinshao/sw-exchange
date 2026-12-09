@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "version": "2.0.0",
+  "mode": "manual-only",
+  "protocol": ".ai/workflows/manual-protocol.md",
+  "nodes": [
+    {
+      "id": "analyze",
+      "skill": ".ai/skills/requirement-analysis/SKILL.md",
+      "dependsOn": [],
+      "outputs": ["requirement.txt", "analysis.json"]
+    },
+    {
+      "id": "specify",
+      "skill": ".ai/skills/spec-design/SKILL.md",
+      "dependsOn": ["analyze"],
+      "outputs": ["spec.json", "acceptance.feature"]
+    },
+    {
+      "id": "design",
+      "skill": ".ai/skills/technical-design/SKILL.md",
+      "dependsOn": ["specify"],
+      "outputs": ["design.md"]
+    },
+    {
+      "id": "tasks",
+      "skill": ".ai/skills/task-breakdown/SKILL.md",
+      "dependsOn": ["design"],
+      "outputs": ["tasks.json"]
+    },
+    {
+      "id": "prepare",
+      "skill": ".ai/skills/git-prepare/SKILL.md",
+      "dependsOn": ["tasks"],
+      "outputs": ["preparation.json"],
+      "optional": true
+    },
+    {
+      "id": "implement",
+      "skill": ".ai/skills/react-implementation/SKILL.md",
+      "dependsOn": ["tasks"],
+      "outputs": ["implementation.json"]
+    },
+    {
+      "id": "verify",
+      "skill": ".ai/skills/quality-verification/SKILL.md",
+      "dependsOn": ["implement"],
+      "outputs": ["verification.json", "checks/"]
+    },
+    {
+      "id": "review",
+      "skill": ".ai/skills/verification-review/SKILL.md",
+      "dependsOn": ["verify"],
+      "outputs": ["review.json"]
+    },
+    {
+      "id": "deliver",
+      "skill": ".ai/skills/git-delivery/SKILL.md",
+      "dependsOn": ["review"],
+      "outputs": ["delivery.json"]
+    },
+    {
+      "id": "release",
+      "skill": ".ai/skills/release-management/SKILL.md",
+      "dependsOn": ["deliver"],
+      "outputs": ["release.json"],
+      "optional": true
+    },
+    {
+      "id": "feedback",
+      "skill": ".ai/skills/delivery-feedback/SKILL.md",
+      "dependsOn": ["deliver"],
+      "outputs": ["feedback.json"]
+    }
+  ]
+}

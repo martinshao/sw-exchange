@@ -1,3 +1,5 @@
+> 历史记录：此文中的 Runner、自动推进和旧命令已停用。当前入口为 `.ai/workflows/README.md`，不要按本文启动流程。
+
 # WF-004 · Rules / Skills / Workflow 交付
 
 输入：`ref/L3_Spec-driven_Coding_Engineering_Guide.html` 与 `ref/L4_Workflow-driven_Coding_工程化建设指南.html`，以及本轮“从需求分析一直到分支推送”的验收要求。日期 2026-12-08。实施 Codex，维护负责人待指定。版本 1.0.0 / pilot，用户验收待进行。

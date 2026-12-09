@@ -35,9 +35,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - 修改模板/登记/组装协议时同步版本、示例与 CHANGELOG，运行 `pnpm prompt:check`、`pnpm test:prompts` 和 `pnpm check:ai`。
 - 模板当前为 pilot：工具和结构检查不等于真实业务效果、独立审核或完整 L1 成熟度验收。
 
-## 最小 Workflow（默认）
+## 手动 Workflow（默认）
 
-- 实现明确需求时读取 `.ai/skills/deliver-requirement/SKILL.md`，采用 `.ai/workflows/definitions/mvp.yaml` 的 plan → implement → verify 三节点。
-- 由当前 Agent 执行分析与编码，本地 Runner 执行校验。目标明确时持续推进到 ready-to-commit，不默认加入多轮审批、分支推送或多 Agent 派发。
-- 用户要求只执行一个节点或人工审查时，在相应节点停止，用 flow status/next 恢复；不替用户批准。只有实际验证通过才能报告可提交。
-- `pnpm flow` 是默认入口；长流程留作 `pnpm workflow:advanced`，不要自动启用。
+- 用户调用节点 Skill 时，读取 `.ai/skills/<名称>/SKILL.md` 和 `.ai/workflows/manual-protocol.md`，一次只执行一个节点并停止；名称/路径登记见 `.ai/workflows/definitions/manual.json`。
+- requirement-analysis 接收原始需求；其后 spec-design、technical-design、task-breakdown、git-prepare（可选）、react-implementation、quality-verification、verification-review、git-delivery、release-management（可选）、delivery-feedback 均可按任务 ID 手动调用。
+- 每个节点必须保存产物和状态；未澄清时也保存 waiting-input 草稿，不能只在聊天中输出。规格资产在 specs/features/<ID>/，运行状态和原始证据在 artifacts/workflows/manual/<ID>/。
+- 不启动旧 Runner、不循环推进、不自动调用下游 Skill 或派发 Agent。用户的本节点答复只继续当前节点。缺少输入时明确 blocked，不补跑上游。
+- 旧 pnpm flow/workflow/workflow:advanced 已停用；pnpm workflow:check 仅校验手动流程资产。节点内真实质量检查和 CI 保留，只有实际通过才能报告通过；提交/推送沿用明确授权。

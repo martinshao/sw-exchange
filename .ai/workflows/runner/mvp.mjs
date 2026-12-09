@@ -373,60 +373,10 @@ export async function flow(root, action, options = {}) {
     }
   });
 }
+// Retired executable entry point; exported library retained for historical tests.
 if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  try {
-    const args = process.argv.slice(2);
-    if (args[0] === '--') args.shift();
-    const action = args.shift();
-    const options = {};
-    if (!action || action === '--help')
-      console.log(
-        'pnpm flow -- start --id ID --requirement file\nnext/status/complete --result file/run/repair/pause/resume --id ID\ncheck\n--root <isolated workspace> --node <current node>',
-      );
-    else {
-      for (let i = 0; i < args.length; i += 2) {
-        const key = args[i];
-        assert(
-          ['--id', '--requirement', '--result', '--root', '--node'].includes(
-            key,
-          ) &&
-            args[i + 1] &&
-            !Object.hasOwn(options, key.slice(2)),
-          'Invalid CLI option',
-        );
-        options[key.slice(2)] = args[i + 1];
-      }
-      assert(
-        [
-          'start',
-          'next',
-          'status',
-          'complete',
-          'run',
-          'repair',
-          'pause',
-          'resume',
-          'check',
-        ].includes(action),
-        'Unknown action',
-      );
-      console.log(
-        JSON.stringify(
-          await flow(
-            options.root ? resolve(options.root) : mvpRoot,
-            action,
-            options,
-          ),
-          null,
-          2,
-        ),
-      );
-    }
-  } catch (error) {
-    console.error(`Flow: ${error.message}`);
-    process.exitCode = 1;
-  }
+  await import('./retired.mjs');
 }

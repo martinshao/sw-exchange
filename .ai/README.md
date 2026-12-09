@@ -1,25 +1,17 @@
 # AI Coding 工程入口
 
-结构版本：0.1.0。当前状态：Prompt Library 1.0.0 / pilot 与离线 Composer 可用；Spec / Workflow 核心链路已为 1.0.0 / pilot；Context Resolver 与 Harness 仍为 scaffold，企业成熟度尚未完整验收。
+结构版本 0.1.0。Prompt Library 1.0.0 / pilot 与离线 Composer 可用；Spec/Workflow 改为手动单节点 Skills（交互协议 2.0.0 / pilot）；Context Resolver 与 Harness 仍为 scaffold。企业成熟度尚未完整验收。
 
-| 层级         | 入口                              | 当前交付                                                       |
-| ------------ | --------------------------------- | -------------------------------------------------------------- |
-| L1           | [prompts/](prompts/README.md)     | 15 类模板、规范与 SOP、登记、离线 Composer；真实业务效果待试点 |
-| L2           | [context/](context/README.md)     | 上下文索引与基础清单；Resolver 待实现                          |
-| 项目约定     | [rules/](rules/README.md)         | 规则文档与 Runner 消费的 policy.yaml                           |
-| Agent Skills | [skills/](skills/README.md)       | 六个项目技能；AGENTS.md 与阶段 packet 显式接入                 |
-| L3           | [../specs/](../specs/README.md)   | 机器可检查规格、冻结与验收追踪、版本化导出                     |
-| L4           | [workflows/](workflows/README.md) | 三条工作流、阶段契约、门禁与可恢复 Git 交付 Runner             |
-| L5           | [harness/](harness/README.md)     | 适配器、工具、策略、隔离、执行、验证、恢复、观测目录           |
+| 层级     | 入口                              | 当前交付                               |
+| -------- | --------------------------------- | -------------------------------------- |
+| L1       | [prompts/](prompts/README.md)     | 15 类 Prompt 与离线 Composer           |
+| L2       | [context/](context/README.md)     | 人工导航，Resolver 待实现              |
+| 项目规则 | [rules/](rules/README.md)         | 架构、规格追踪和真实质量检查           |
+| Skills   | [skills/](skills/README.md)       | 十一个独立节点及兼容导航入口           |
+| L3       | [specs/](../specs/README.md)      | 需求、澄清、规格、设计、任务与验收追踪 |
+| L4       | [workflows/](workflows/README.md) | 手动触发、产物、状态、依赖、质量与恢复 |
+| L5       | [harness/](harness/README.md)     | 目录骨架，尚无完整运行能力             |
 
-根目录 `ai-coding.yaml` 是项目画像；`ai-coding.lock` 记录项目内部能力版本和状态，不锁定业务依赖（业务依赖由 `pnpm-lock.yaml` 管理），也不代表外部能力包已安装。
+读取 AGENTS.md / CLAUDE.md；按名称或路径显式调用节点 Skill。每个节点保存产物并停止，不自动进入下游。原 Runner 命令已停用，不再依赖 packet。规格在 specs/features/<ID>/；执行证据和 HANDOFF 在 artifacts/workflows/manual/<ID>/。
 
-从根目录 `AGENTS.md` / `CLAUDE.md` 开始阅读，遵循实际 Agent 的加载规则；`.ai/` 是本项目约定，不能仅靠放入文件实现自动接入。
-
-运行 `pnpm check:ai` 检查第十一节要求的目录、入口文件及本项目骨架锁记录。该命令验证结构与能力记录；`pnpm prompt:check` 另行校验 Prompt YAML 与资产。两者都不运行 Agent，也不证明工程成熟度。
-
-需求到分支推送入口：[Workflow 使用指南](workflows/README.md)。当前会话 Agent 执行认知阶段，Runner 持久化与执行确定性步骤；无额外模型 API。实际工作目录的 Git/远端前提须由 doctor 核对，不因为本地验收通过就声称已推送 GitHub。
-
-## 当前默认交付入口（2026-12-09）
-
-以 [最小 Workflow](workflows/README.md) 为准：plan → implement → verify → 可提交代码。之前的 Git 长流程和 SweetWave 适配为扩展原型，当前不默认启用。`pnpm flow` 为主入口，无需 Git 或外部模型 API。
+画像、锁文件和目录本身不会注册 Skill 或工具。`pnpm check:ai` 校验目录/能力记录，`pnpm workflow:check` 校验手动登记和依赖；这些不执行 Agent，也不证明业务效果或完整 L4 成熟度。节点内确定性检查及既有 CI 保留，未建设新的分支保护或生产发布能力。

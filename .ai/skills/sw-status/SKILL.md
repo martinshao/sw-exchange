@@ -1,10 +1,9 @@
 ---
 name: sw-status
-description: 查看 SweetWave 适配工作流的规划、执行、产物、人工审查与恢复位置。
+description: 兼容旧名称，导航或查看手动节点；不执行自动工作流。
 ---
 
 # sw-status
 
-所有路径相对项目根目录；由 AGENTS.md / CLAUDE.md 显式路由，不声称已全局安装原仓库技能。
-
-执行 `pnpm workflow -- sw-status --id <ID>`，读取 HANDOFF.md 和 state.json 生成的 PLAN_STATE/RUN_STATE 视图。报告当前节点、manual/auto 模式、最后错误、待审查产物与精确恢复命令。此入口只查看，不推进、不批准、不重写状态。人工编辑 Markdown 视图不会推进机器状态。
+读取 `.ai/workflows/README.md`；旧 Runner 及 auto/manual 切换已停用，不调用 flow/workflow 命令。
+本入口对应：查看 state.json 和 HANDOFF.md。有明确单一节点时读取其 Skill 并只执行该节点，否则展示可选调用方式后停止。sw-status 只读取 `artifacts/workflows/manual/<ID>/state.json` 和 HANDOFF.md，不写状态；旧运行需明确标记为历史，不声称已迁移。

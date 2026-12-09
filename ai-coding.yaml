@@ -25,7 +25,6 @@ engineering:
     prompt_list: pnpm prompt:list
     prompt_compose: pnpm prompt:compose
     prompt_check: pnpm prompt:check
-    workflow: pnpm workflow
     workflow_check: pnpm workflow:check
 entrypoints:
   codex: AGENTS.md
@@ -34,6 +33,7 @@ entrypoints:
   ai_engineering: .ai/README.md
   prompts: .ai/prompts/registry.yaml
   context: .ai/context/index.yaml
+  workflows: .ai/workflows/README.md
   specifications: specs/README.md
   evaluations: evaluations/README.md
 outputs:

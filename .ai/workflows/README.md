@@ -1,34 +1,46 @@
-# 最小 Workflow MVP
+# 手动 Workflow · 2.0.0 / pilot
 
-默认只执行三个节点，定义在 [mvp.yaml](definitions/mvp.yaml)：
+每个节点是独立 Skill，由用户逐次调用。没有自动运行模式，不再使用 plan → implement → verify 连续推进，也不依赖 Runner packet。完整规则见 [手动节点协议](manual-protocol.md)，节点登记见 [manual.json](definitions/manual.json)。
+
+| 节点            | Skill                | 主要产物                                   |
+| --------------- | -------------------- | ------------------------------------------ |
+| analyze         | requirement-analysis | requirement.txt、analysis.json             |
+| specify         | spec-design          | spec.json、acceptance.feature              |
+| design          | technical-design     | design.md，按需 data-model.md / contracts/ |
+| tasks           | task-breakdown       | tasks.json、验收与任务依赖                 |
+| prepare（可选） | git-prepare          | preparation.json                           |
+| implement       | react-implementation | 业务代码/测试、implementation.json         |
+| verify          | quality-verification | verification.json、真实 checks 日志        |
+| review          | verification-review  | review.json                                |
+| deliver         | git-delivery         | delivery.json、已授权时的真实 Git 收据     |
+| release（可选） | release-management   | release.json、实际合并/部署证据或阻塞说明  |
+| feedback        | delivery-feedback    | feedback.json、知识更新建议                |
+
+## 在对话框调用
+
+首次只需需求文案：
 
 ```text
-输入需求 → plan（需求与最小计划）→ implement（代码与测试）→ verify（运行质量检查）→ ready-to-commit
+使用 requirement-analysis Skill：
+我们希望在 sw-exchange 行情页增加自选功能……
 ```
 
-直接在本项目会话输入：“实现……，按最小 workflow 执行。”
-当前 Coding Agent 连续完成前两个节点并调用 Runner 验证；目标清晰时不反复审批。最终交付代码、验收说明、实际检查结果和变更文件清单。无需 Git 仓库、模型 API Key 或分支推送。
+Agent 保存原始需求、分析和状态，必要时提出问题。你回答后，它更新分析产物，并停在该节点。即使仍有问题，也必须留下 waiting-input 草稿。
 
-## 使用
+观察产物后，再发下一条消息：
 
-```bash
-pnpm flow -- start --id DEMO-001 --requirement artifacts/workflows/intake/DEMO-001.txt
-pnpm flow -- next --id DEMO-001
+```text
+使用 spec-design Skill，任务 FAV-001。
 ```
 
-Agent 节点：按 next 返回的指令完成工作，将结果 JSON 写入该 run 的 staging/，调用 `pnpm flow -- complete --id DEMO-001 --result <文件>`。随后继续下一节点。
+之后分别调用 technical-design、task-breakdown、git-prepare（需要时）、react-implementation、quality-verification、verification-review、git-delivery、release-management（可选）、delivery-feedback；同一任务沿用 ID。若名称未被客户端自动识别，直接写“读取并使用 .ai/skills/<名称>/SKILL.md，任务 FAV-001”。这些是项目文本入口，不宣称已注册原生 Slash Command。
 
-验证节点：`pnpm flow -- run --id DEMO-001`。Runner 读取 YAML 中的 command 数组，真实运行 lint、typecheck、test、architecture、format；页面改动额外运行 build 和 E2E。任何失败都不能进入 ready-to-commit。
+规格资产在 `specs/features/<ID>/`，执行证据在 `artifacts/workflows/manual/<ID>/`。每次调用结束都展示链接及 HANDOFF.md。状态落盘后可在新会话继续，不依赖聊天记忆。不要把“已保存草稿”解释为“规则已确认”。
 
-- `status/next`：查看当前节点、产物与下一步，不推进。
-- `pause/resume`：人工暂停和继续；用户要求只执行某一步时，Agent 在该节点后停止。
-- `repair`：验证失败后返回实现，最多三次修复；重新验证后才可交付。
-- `--node plan|implement|verify`：限定当前节点，拒绝跳步。
+## 校验与历史
 
-产物保存在 `artifacts/workflows/runs/<ID>/`：原始需求、plan.json、implementation.json、mvp-state.json、checks/、delivery.json。代码直接保留在项目中；状态由 Runner 写入。已有用户修改作为基线保留，不要求清空工作区。MVP 限于 src、tests、docs、public、mocks 等业务/文档任务，不支持修改自身规则和门禁。
+`pnpm workflow:check` 只检查手动节点登记、Skill 元信息、依赖和必需输出契约；不运行节点。`pnpm check` 保留既有代码质量与资产检查，页面变更还需构建/E2E。
 
-CLI 不会凭自然语言自行写代码；认知与编码由当前 Agent 完成，YAML 与 Runner 管理步骤和验证。`ready-to-commit` 表示相应检查已通过且文件清单已给出，不表示已提交、已推送或业务已获人工验收。验证后代码变化会失效，必须重新检查。
+原 `pnpm flow`、`pnpm workflow`、`pnpm workflow:advanced` 已停用，会提示使用手动 Skill。runner/、旧定义和测试保留为历史实现，不作为当前执行入口；禁止直接调用旧脚本恢复自动推进。[advanced.md](advanced.md)、旧 MVP 验证记录只说明历史，不证明当前手动流程效果。
 
-SweetWave 保留“节点指令、Handoff、状态落盘与恢复”的思路；原有完整流程和适配桥暂放 [advanced.md](advanced.md) 与 [adapters/](adapters/sweetwave/README.md)，当前不默认启用多 Agent、逐节点审批、Git 和发布环节。
-
-验证记录见 [mvp-verification.md](mvp-verification.md)。
+本次取消流程自动推进，保留节点内测试自动执行和现有 CI。当前为手动观察 pilot，不声称达到完整 L4 强制门禁、独立审核或生产发布能力。
