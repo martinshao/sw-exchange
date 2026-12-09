@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+
+# Local package cache and AI execution outputs
+.pnpm-store/
+/artifacts/*
+!/artifacts/README.md
+/metrics/*
+!/metrics/README.md

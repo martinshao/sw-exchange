@@ -1,0 +1,32 @@
+schema_version: 1
+id: requirement-to-code
+version: 1.0.0
+# 当前会话 Agent 执行认知节点；Runner 执行确定性检查。
+nodes:
+  - id: plan
+    type: agent
+    depends_on: []
+    instructions: .ai/workflows/nodes/mvp-plan.md
+  - id: implement
+    type: agent
+    depends_on: [plan]
+    instructions: .ai/workflows/nodes/mvp-implement.md
+  - id: verify
+    type: automated
+    depends_on: [implement]
+    checks:
+      - id: lint
+        command: [pnpm, lint]
+      - id: types
+        command: [pnpm, typecheck]
+      - id: tests
+        command: [pnpm, test]
+      - id: architecture
+        command: [pnpm, 'check:architecture']
+      - id: format
+        command: [pnpm, 'format:check']
+    ui_checks:
+      - id: build
+        command: [pnpm, build]
+      - id: e2e
+        command: [pnpm, 'test:e2e']

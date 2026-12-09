@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "refactor",
+  "version": "1.0.0",
+  "description": "保持行为重构：规格列出不变量与调用方，先记录基线",
+  "stages": [
+    {
+      "id": "analyze",
+      "type": "agent",
+      "skill": "requirement-analysis",
+      "output": "analysis.json"
+    },
+    {
+      "id": "specify",
+      "type": "agent",
+      "skill": "spec-design",
+      "output": "spec.json"
+    },
+    {
+      "id": "plan",
+      "type": "agent",
+      "skill": "spec-design",
+      "output": "plan.json"
+    },
+    {
+      "id": "prepare",
+      "type": "automated"
+    },
+    {
+      "id": "implement",
+      "type": "agent",
+      "skill": "react-implementation",
+      "output": "implementation.json"
+    },
+    {
+      "id": "verify",
+      "type": "automated"
+    },
+    {
+      "id": "review",
+      "type": "agent",
+      "skill": "verification-review",
+      "output": "review.json"
+    },
+    {
+      "id": "deliver",
+      "type": "automated"
+    }
+  ]
+}

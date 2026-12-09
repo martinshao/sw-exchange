@@ -1,0 +1,3528 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>L3 · Spec-driven Coding 工程化建设指南</title><style>
+:root{--bg:#f4f6f8;--paper:#fff;--ink:#243143;--muted:#64748b;--line:#dbe2e9;--accent:#166b65;--soft:#f0f4f6;--code:#f7f9fc;--shadow:0 10px 32px #1323380a;color-scheme:light}*{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;line-height:1.85}body.dark{--bg:#111820;--paper:#1b2430;--ink:#e2e9f1;--muted:#aab8ca;--line:#3b4858;--accent:#7ed6c9;--soft:#253343;--code:#131b25;--shadow:none;color-scheme:dark}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:5px 12px;cursor:pointer}button:hover{border-color:var(--accent)}header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 24px}.brand{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--accent)}.tools{display:flex;gap:8px;align-items:center}.tools button{font-size:13px}.read-progress{height:3px;background:var(--accent);position:fixed;top:52px;left:0;z-index:30;width:0}.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;padding:32px 30px}aside{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 105px);overflow:auto;padding:15px 12px 20px 0;scrollbar-width:thin}aside h2{font-size:15px;margin:0 0 8px;letter-spacing:.1em}aside a{display:block;font-size:13px;line-height:1.5;color:var(--muted);padding:7px 8px;border-radius:5px;overflow-wrap:anywhere}aside a.active{background:var(--soft);color:var(--accent);font-weight:700}main{min-width:0;max-width:1000px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:42px 54px;box-shadow:var(--shadow)}.cover{min-height:300px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);padding:30px 0 36px;margin-bottom:30px}.eyebrow{font-size:12px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--accent)}.cover h1{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:16px 0;border:0;padding:0}.cover .sub{font-size:20px;color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:13px;color:var(--muted)}.meta span{border:1px solid var(--line);padding:3px 10px;border-radius:20px}.question-box{border:1px solid var(--line);border-radius:10px;padding:16px 20px;background:var(--soft);margin:20px 0}.question-box small{color:var(--muted);font-weight:700}.question-box p{margin:5px 0}h1,h2,h3,h4{line-height:1.45;overflow-wrap:anywhere}article h1{font-size:30px;letter-spacing:-.025em;margin:55px 0 20px;padding-top:12px;border-top:3px solid var(--accent)}article h1:first-child{font-size:32px;border:0;margin-top:20px}article h2{font-size:22px;margin:34px 0 13px}article h3{font-size:18px;margin:24px 0 10px}p{margin:12px 0}strong{font-weight:750}blockquote{margin:20px 0;padding:12px 20px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}blockquote p{margin:0}hr{border:0;border-top:1px solid var(--line);margin:35px 0}ul,ol{padding-left:26px}li{margin:5px 0}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:var(--soft);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.codebox{margin:20px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--code)}.codehead{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-bottom:1px solid var(--line);padding:6px 12px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.07em}.codehead button{font-size:11px;padding:2px 9px}.highlight{background:transparent!important;overflow:auto}.highlight pre{margin:0;padding:17px 18px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre}.dark .highlight span{filter:brightness(1.55)}.table-scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:65px}th{background:var(--soft);font-weight:700}tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 40%,transparent)}.diagram,.widget{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:22px;margin:20px 0;break-inside:avoid}.diagram h3,.widget h3{margin:0 0 9px}.diagram h3{text-align:center}.node{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:13px 16px;text-align:center;overflow-wrap:anywhere}.node strong{display:block;line-height:1.5}.node .desc{margin:4px 0}.node .node{margin:7px 0;background:var(--soft)}.flow .node:last-child{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--paper))}.desc,figcaption,small{font-size:13px;line-height:1.6;color:var(--muted)}figcaption{text-align:center;margin-top:12px}.arrow{font-size:19px;text-align:center;line-height:1.6;color:var(--muted);white-space:normal}.tiles,.grid,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles{margin-top:8px}.tiles>div{background:var(--soft);border-radius:6px;text-align:center;padding:8px;font-size:13px}.grid .node{text-align:left}.compare>.node,.compare>div{min-width:0}.steps{display:grid;gap:8px}.steps .node{text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 8px}.pyramid{margin:7px auto;text-align:center;border-radius:7px;color:white;padding:12px;font-size:14px;line-height:1.6}.formula{margin:22px 0;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:20px;text-align:center;font-family:Georgia,serif;font-size:clamp(13px,2.1vw,20px);overflow-wrap:anywhere;font-style:italic}.vector{display:block;width:100%;height:auto;max-width:630px;margin:0 auto;font-family:inherit}.wide .vector{max-width:none;min-width:680px}.scroll{overflow-x:auto}.story{background:#b98b4718;border-color:#b98b47}.rule{background:#647caa18;border-color:#647caa}.ex{background:#16857912;margin:8px 0}.question{background:#c66a5512;border-color:#c66a55;margin-top:12px}.barrow{margin:14px 0}.barlabel{display:flex;justify-content:space-between;gap:10px;font-size:14px}.track{background:var(--soft);height:19px;border-radius:5px;overflow:hidden;margin:7px 0}.track>div{height:100%;border-radius:4px}.track .progress{background:#168579}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin:14px 0}.stats>div{border:1px solid var(--line);border-radius:8px;padding:12px}.stats b{display:block;font-size:24px;line-height:1.4;font-variant-numeric:tabular-nums}.checkgroup{border-bottom:1px solid var(--line);padding:8px 0}.checkgroup h4{display:flex;justify-content:space-between;margin:8px 0}.groupcount{font-size:13px;color:var(--muted)}.check{display:flex;align-items:flex-start;gap:10px;padding:8px 0;cursor:pointer;line-height:1.6}.check input{accent-color:#168579;width:17px;height:17px;flex-shrink:0;margin-top:4px}.check small{display:block}.checklist .reset{margin-top:13px;width:100%}.checklist .node{margin:13px 0}.simrow{padding:10px 0;border-bottom:1px solid var(--line)}.range-label{display:block;font-size:13px;color:var(--muted);margin:4px 0}.range-label output{float:right;color:var(--ink)}input[type=range]{display:block;width:100%;accent-color:#168579}.stacked{display:flex;height:25px}.stacked div{border-radius:0;color:white;font-size:11px;text-align:center;line-height:25px;white-space:nowrap}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin:10px 0}.legend i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px}.archive-note{margin-top:44px;padding:18px;border:1px dashed var(--line);border-radius:8px;font-size:13px;color:var(--muted)}.archive-note h2{margin:0 0 8px;font-size:17px}.nav-buttons{display:flex;justify-content:space-between;gap:10px;margin:25px 0}.mobile-toc{display:none}.chapter-end{margin-top:25px;font-size:13px}.chapter-end a{margin-right:14px}footer{text-align:center;font-size:12px;color:var(--muted);padding:30px 10px}.screen-reader{position:absolute;clip:rect(0,0,0,0)}@media(max-width:950px){.layout{grid-template-columns:220px minmax(0,1fr);gap:18px;padding:20px 15px}main{padding:30px}}@media(max-width:700px){.layout{display:block;padding:10px}aside{display:none}.mobile-toc{display:block;margin:20px 0;border:1px solid var(--line);padding:12px;border-radius:9px}.mobile-toc a{display:block;font-size:14px;padding:3px}.mobile-toc summary{cursor:pointer;font-weight:700}header.top{padding:8px 10px}.brand{font-size:11px}.tools button{padding:3px 7px;font-size:12px}main{padding:20px 16px;border-radius:10px}.cover{min-height:220px}.diagram,.widget{padding:12px}article h1{font-size:24px}article h2{font-size:20px}body{font-size:15px}.tiles{gap:6px}.compare{gap:7px}.compare .node{padding:8px;font-size:13px}.table-scroll table{min-width:400px}.vector{max-width:100%}}@media print{header,aside,.mobile-toc,.tools,.copy,.reset,.read-progress{display:none!important}.layout{display:block;padding:0}main{max-width:none;border:0;box-shadow:none;padding:0}.cover{page-break-after:always}.diagram,.widget,table,.codebox{break-inside:avoid}body{background:white;color:#000;font-size:10pt}.codebox pre{white-space:pre-wrap}a{color:#166b65}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><header class="top"><div class="brand">AI CODING ENGINEERING / L3</div><div class="tools"><button id="theme">深色</button><button id="print">打印 / PDF</button><a href="#intro">顶部 ↑</a></div></header><div class="read-progress"></div><div class="layout"><aside><h2>章节目录</h2><a href="#intro">导读</a><a href="#chapter-1">一、重新定义 L3 的工程建设目标</a><a href="#chapter-2">二、L3 工程建设的总体架构</a><a href="#chapter-3">三、建设模块一：Requirements Engineering（需求工程体系）</a><a href="#chapter-4">四、建设模块二：Software Specification Standard（软件规格标准）</a><a href="#chapter-5">五、建设模块三：Behavior Specification（行为规格与实例化需求）</a><a href="#chapter-6">六、建设模块四：Machine-readable &amp; Formal Specification（机器可读与形式化规格）</a><a href="#chapter-7">七、建设模块五：Technical Design（技术设计体系）</a><a href="#chapter-8">八、建设模块六：Implementation Planning（实施计划与任务分解）</a><a href="#chapter-9">九、建设模块七：Spec-driven Development 工具与操作流程</a><a href="#chapter-10">十、建设模块八：Spec-driven Verification（规格驱动的质量验证）</a><a href="#chapter-11">十一、建设模块九：Requirements Traceability &amp; Spec Governance</a><a href="#chapter-12">十二、建设模块十：Spec Evaluation（规格质量与工程效能评估）</a><a href="#chapter-13">十三、L3 完整工程实战：KYB 大版本功能升级</a><a href="#chapter-14">十四、企业级 L3 技术选型</a><a href="#chapter-15">十五、企业从零到一的 L3 建设路线图</a><a href="#chapter-16">十六、L3 工程资产仓库设计</a><a href="#chapter-17">十七、组织角色与职责划分</a><a href="#chapter-18">十八、L3 工程成熟度验收标准</a><a href="#chapter-19">十九、L3 工程建设的十大反模式</a><a href="#chapter-20">二十、L3 工业界参考资料与学习体系</a><a href="#chapter-21">二十一、个人工程实战项目建设建议</a><a href="#chapter-22">二十二、总结：L3 到底建设了什么？</a><a href="#chapter-23">二十三、L1、L2、L3 工程体系的阶段性整合</a><a href="#conclusion">最后：从第一性原理理解 L3 的长期价值</a><a href="#archive-note">归档与还原说明</a></aside><main><section class="cover"><div class="eyebrow">AI Coding · Engineering Maturity Series / 03</div><h1>Spec-driven Coding<br>规格驱动开发</h1><div class="sub">工程化建设指南 · 离线知识小册子</div><div class="meta"><span>23 章 + 结语</span><span>独立 HTML</span><span>2026-12-04</span></div></section><div class="question-box"><small>原始提问</small><p>按照上面的方式，继续拆解：L3：Spec-driven Coding（规格驱动开发）的内容！</p></div><details class="mobile-toc"><summary>章节目录</summary><a href="#intro">导读</a><a href="#chapter-1">一、重新定义 L3 的工程建设目标</a><a href="#chapter-2">二、L3 工程建设的总体架构</a><a href="#chapter-3">三、建设模块一：Requirements Engineering（需求工程体系）</a><a href="#chapter-4">四、建设模块二：Software Specification Standard（软件规格标准）</a><a href="#chapter-5">五、建设模块三：Behavior Specification（行为规格与实例化需求）</a><a href="#chapter-6">六、建设模块四：Machine-readable &amp; Formal Specification（机器可读与形式化规格）</a><a href="#chapter-7">七、建设模块五：Technical Design（技术设计体系）</a><a href="#chapter-8">八、建设模块六：Implementation Planning（实施计划与任务分解）</a><a href="#chapter-9">九、建设模块七：Spec-driven Development 工具与操作流程</a><a href="#chapter-10">十、建设模块八：Spec-driven Verification（规格驱动的质量验证）</a><a href="#chapter-11">十一、建设模块九：Requirements Traceability &amp; Spec Governance</a><a href="#chapter-12">十二、建设模块十：Spec Evaluation（规格质量与工程效能评估）</a><a href="#chapter-13">十三、L3 完整工程实战：KYB 大版本功能升级</a><a href="#chapter-14">十四、企业级 L3 技术选型</a><a href="#chapter-15">十五、企业从零到一的 L3 建设路线图</a><a href="#chapter-16">十六、L3 工程资产仓库设计</a><a href="#chapter-17">十七、组织角色与职责划分</a><a href="#chapter-18">十八、L3 工程成熟度验收标准</a><a href="#chapter-19">十九、L3 工程建设的十大反模式</a><a href="#chapter-20">二十、L3 工业界参考资料与学习体系</a><a href="#chapter-21">二十一、个人工程实战项目建设建议</a><a href="#chapter-22">二十二、总结：L3 到底建设了什么？</a><a href="#chapter-23">二十三、L1、L2、L3 工程体系的阶段性整合</a><a href="#conclusion">最后：从第一性原理理解 L3 的长期价值</a><a href="#archive-note">归档与还原说明</a></details><article><h1 id="intro">L3：Spec-driven Coding（规格驱动开发）工程化建设指南</h1>
+<blockquote>
+<p>建设目标：将人类的业务意图转化为明确、结构化、可执行、可验证、可追溯的软件规格，使 AI 能够在确定的需求边界和技术约束下完成高质量的软件开发。</p>
+</blockquote>
+<p>如果说 L1 的核心是<strong>规范人如何使用 AI</strong>，L2 的核心是<strong>建立 AI 所需的生产知识体系</strong>，那么 L3 的核心就是：</p>
+<p><strong>建立一套将业务意图准确转化为软件实现的工程体系。</strong></p>
+<p>这是 AI Coding 从局部编码辅助，走向系统性功能交付的重要分水岭。</p>
+<p>这一阶段将涉及传统软件工业中非常成熟的几个学科与工程实践：</p>
+<ul>
+<li>Requirements Engineering（需求工程）</li>
+<li>Domain Modeling（领域建模）</li>
+<li>Specification by Example（实例化需求）</li>
+<li>Behavior-driven Development（行为驱动开发）</li>
+<li>Design by Contract（契约式设计）</li>
+<li>Test-driven Development（测试驱动开发）</li>
+<li>Software Architecture Design（软件架构设计）</li>
+<li>Requirements Traceability（需求可追溯性）</li>
+<li>Verification &amp; Validation（验证与确认）</li>
+</ul>
+<p>这些方法并不是 AI Coding 时代才出现的。</p>
+<p>过去，软件规格主要作为产品经理、架构师、工程师和测试人员之间的协作媒介；现在，软件规格还需要承担一个新的职责：<strong>成为 Coding Agent 理解需求、实施开发和验证结果的生产输入。</strong></p>
+<p>本文将沿用 L1、L2 的建设思路，从工业实践、系统架构、工程资产、技术选型、实际案例、建设路线和验收标准等角度完整展开。</p>
+<p>我们暂不进入 L4 的自动化工作流编排，也不提前建设 L5 的企业级 Harness。</p>
+<hr/>
+<h1 id="chapter-1">一、重新定义 L3 的工程建设目标</h1>
+<h2 id="section-1">1. 为什么有了 Context Engineering，还需要 Spec-driven Development？</h2>
+<p>假设企业已经完成 L2 建设。</p>
+<p>AI 能够读取项目架构、领域模型、业务规则、历史 ADR、接口契约、工程规范，也能够准确找到已有代码。</p>
+<p>此时，产品经理提出一个需求：</p>
+<blockquote>
+<p>优化 KYB 企业认证流程，支持审核拒绝后修改相关资料并重新提交。</p>
+</blockquote>
+<p>AI 即使已经完全理解现有项目，仍然无法自动确定以下问题。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>待解决问题</th>
+<th>问题性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>哪些被拒绝的资料允许修改？</td>
+<td>功能需求</td>
+</tr>
+<tr>
+<td>未被拒绝的资料是否允许修改？</td>
+<td>业务规则</td>
+</tr>
+<tr>
+<td>重新提交时是否创建新的申请单？</td>
+<td>领域模型</td>
+</tr>
+<tr>
+<td>是否保留之前已经通过的审核结果？</td>
+<td>状态管理</td>
+</tr>
+<tr>
+<td>企业股东发生变化后是否重新审核受益所有人？</td>
+<td>业务关联规则</td>
+</tr>
+<tr>
+<td>两个操作人员同时编辑企业资料怎么办？</td>
+<td>并发约束</td>
+</tr>
+<tr>
+<td>提交请求超时但服务端实际成功怎么办？</td>
+<td>异常处理</td>
+</tr>
+<tr>
+<td>已有认证流程是否需要保持兼容？</td>
+<td>兼容性需求</td>
+</tr>
+<tr>
+<td>如何证明本次功能已经正确完成？</td>
+<td>验收标准</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些问题不完全属于知识缺失，也不完全属于模型能力不足。</p>
+<p>其中很多问题代表的是尚未做出的业务决策。</p>
+<p>更强的大模型可以识别这些问题、提出合理方案、分析不同方案的影响，但不能凭空决定企业真正希望实现什么。</p>
+<h2 id="section-2">2. L1、L2、L3 的本质区别</h2>
+<figure class="diagram flow"><div class="node"><strong>L1 · Prompt-driven Coding</strong><div class="desc">通过任务指令组织 AI 编码活动</div><div class="desc">AI 应该完成什么任务？</div><div class="desc">Task Prompt · Prompt Library · Development SOP</div></div><div class="arrow">↓</div><div class="node"><strong>L2 · Context-driven Coding</strong><div class="desc">提供项目事实、领域知识与工程约束</div><div class="desc">AI 应该基于什么知识完成任务？</div><div class="desc">Knowledge Base · Rules / Skills · Context System</div></div><div class="arrow">↓</div><div class="node"><strong>L3 · Spec-driven Coding</strong><div class="desc">定义目标行为、技术设计和可验证的完成条件</div><div class="desc">AI 最终应该把软件变成什么样？</div><div class="desc">Requirements · Specification · Design · Acceptance Tests</div></div></figure>
+<p>用一个更加直观的方式理解：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工程阶段</th>
+<th>核心认知</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 · Prompt</td>
+<td>告诉 AI 做什么</td>
+</tr>
+<tr>
+<td>L2 · Context</td>
+<td>告诉 AI 当前世界是什么样的</td>
+</tr>
+<tr>
+<td>L3 · Spec</td>
+<td>定义任务完成后，世界应该变成什么样</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此，Context 和 Spec 不能互相替代。</p>
+<p>Context 更多描述当前系统的事实、已有约束和历史决策；Spec 则定义本次变更期望产生的行为、状态和业务结果。</p>
+<h2 id="section-3">3. Spec-driven Coding 的第一性原理</h2>
+<p>软件开发的本质，是将人类的意图转化为计算机可执行的行为。</p>
+<figure class="diagram flow"><div class="node"><strong>Human Intent</strong><div class="desc">人类意图 · 业务目标 · 用户价值</div></div><div class="arrow">↓ 需求分析与决策</div><div class="node"><strong>Requirements</strong><div class="desc">业务需求 · 功能要求 · 非功能要求</div></div><div class="arrow">↓ 形式化与消除歧义</div><div class="node"><strong>Specification</strong><div class="desc">明确的行为、边界、规则及验收条件</div></div><div class="arrow">↓ 技术设计与实现</div><div class="node"><strong>Software Implementation</strong><div class="desc">代码 · 数据 · 接口 · 系统行为</div></div><div class="arrow">↓ 验证与确认</div><div class="node"><strong>Verified Outcome</strong><div class="desc">具有验收证据的软件交付结果</div></div></figure>
+<p>可以将这个过程抽象为：</p>
+<div class="formula">Implementation = F(Spec, Context, Model, Tools)</div>
+<p>但生成实现并不等于实现正确。</p>
+<p>还需要：</p>
+<div class="formula">Evidence = Verify(Implementation, Spec)</div>
+<p>以及：</p>
+<div class="formula">Outcome = Validate(Implementation, Intent)</div>
+<p>其中，Verification 和 Validation 存在重要区别。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verification（验证）</td>
+<td>软件是否按照已经确定的规格正确实现？</td>
+</tr>
+<tr>
+<td>Validation（确认）</td>
+<td>已经实现的软件是否真正满足用户和业务需要？</td>
+</tr>
+</tbody>
+</table></div>
+<p>一个 AI 可以严格按照错误的 Spec 编写代码，并且通过全部测试，但最终仍然交付了错误的产品。</p>
+<p>因此 L3 不能只是让 AI 编写一份 Spec，然后按照 Spec 执行，而必须同时解决需求确认、规格质量和实现验证三个问题。</p>
+<p><strong>规格驱动开发的本质，是在业务意图与软件实现之间建立一份可以被共同理解和验证的工程契约。</strong></p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-1">本章开头</a><a href="#chapter-2">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-2">二、L3 工程建设的总体架构</h1>
+<h2 id="section-4">1. L3 的建设边界</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工程能力</th>
+<th>是否属于 L3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求分析与澄清机制</td>
+<td>是</td>
+</tr>
+<tr>
+<td>软件规格编写标准</td>
+<td>是</td>
+</tr>
+<tr>
+<td>功能需求与非功能需求建模</td>
+<td>是</td>
+</tr>
+<tr>
+<td>业务规则与状态转换规格</td>
+<td>是</td>
+</tr>
+<tr>
+<td>BDD / Gherkin 行为规格</td>
+<td>是</td>
+</tr>
+<tr>
+<td>API、数据与组件契约</td>
+<td>是</td>
+</tr>
+<tr>
+<td>技术设计与架构评审</td>
+<td>是</td>
+</tr>
+<tr>
+<td>实施计划与任务拆解</td>
+<td>是</td>
+</tr>
+<tr>
+<td>TDD、ATDD 与验收测试</td>
+<td>是</td>
+</tr>
+<tr>
+<td>需求与实现双向追踪</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Spec 版本管理与变更治理</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Spec Kit / Kiro / OpenSpec 接入</td>
+<td>按需建设</td>
+</tr>
+<tr>
+<td>自动化 Spec 质量检查</td>
+<td>按需建设</td>
+</tr>
+<tr>
+<td>自动化多 Agent 研发流程</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>组织级 Agent Runtime</td>
+<td>暂不建设</td>
+</tr>
+</tbody>
+</table></div>
+<p>需要注意，L3 中的需求分析、规格生成、设计、实现和验收可以由 AI 辅助完成，但整个过程依然可以由工程师手动组织。</p>
+<p>我们建设的是一套<strong>由规格约束的研发模式</strong>，而不是一套必须自动运行的研发流水线。</p>
+<h2 id="section-5">2. L3 工程系统总体架构</h2>
+<figure class="diagram flow"><div class="node"><strong>01 · Intent Sources</strong><div class="desc">业务意图与需求来源</div><div class="tiles"><div>PRD</div><div>用户反馈</div><div>业务目标</div><div>历史缺陷</div><div>技术债务</div><div>合规要求</div></div></div><div class="arrow">↓</div><div class="node"><strong>02 · Requirements Engineering</strong><div class="desc">需求工程层</div><div class="tiles"><div>需求获取与分析</div><div>业务规则确认</div><div>歧义与冲突消除</div><div>范围与优先级管理</div></div></div><div class="arrow">↓</div><div class="node"><strong>03 · Specification Engineering</strong><div class="desc">规格工程层</div><div class="tiles"><div>功能规格</div><div>非功能规格</div><div>行为与状态规格</div><div>接口与数据契约</div><div>业务不变量</div><div>验收标准</div></div></div><div class="arrow">↓</div><div class="node"><strong>04 · Design &amp; Planning</strong><div class="desc">设计与计划层</div><div class="tiles"><div>架构设计</div><div>详细技术方案</div><div>影响范围分析</div><div>任务拆解</div><div>依赖关系</div><div>验证计划</div></div></div><div class="arrow">↓</div><div class="node"><strong>L2 Context + Approved Spec</strong><div class="desc">已有知识与约束 + 目标行为与设计</div></div><div class="arrow">↓</div><div class="node"><strong>05 · Spec-guided Implementation</strong><div class="desc">Coding Agent + L1 Development SOP</div></div><div class="arrow">↓</div><div class="node"><strong>06 · Verification &amp; Validation</strong><div class="tiles"><div>单元与契约测试</div><div>行为验收测试</div><div>规格一致性检查</div><div>业务验收</div></div></div><div class="arrow">↓</div><div class="node"><strong>07 · Traceability &amp; Governance</strong><div class="desc">需求追踪 · 规格变更 · 证据归档 · 知识更新</div></div><div class="arrow">↻ 根据验证结果修正实现或重新确认规格</div></figure>
+<h2 id="section-6">3. L3 的十大工程建设模块</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>建设内容</th>
+<th>核心工程资产</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>需求工程体系</td>
+<td>Requirements Engineering Guide</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>02</td>
+<td>软件规格标准</td>
+<td>Specification Standard</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>03</td>
+<td>行为规格与实例化需求</td>
+<td>BDD / Example Mapping</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>04</td>
+<td>形式化与机器可读规格</td>
+<td>State Model / Schema / Contract</td>
+<td>P0，按需</td>
+</tr>
+<tr>
+<td>05</td>
+<td>技术设计体系</td>
+<td>Technical Design / RFC / ADR</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>06</td>
+<td>实施计划与任务分解</td>
+<td>Implementation Plan / Tasks</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>07</td>
+<td>规格驱动工具与开发 SOP</td>
+<td>Spec Kit / OpenSpec / SDD SOP</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>08</td>
+<td>规格驱动的质量验证</td>
+<td>Acceptance Tests / V&amp;V</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>09</td>
+<td>需求追踪与规格生命周期</td>
+<td>RTM / Spec Governance</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>工程效能与规格质量评估</td>
+<td>Spec Evaluation</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table></div>
+<p>P0 表示能力需要具备，并不意味着必须为每一项能力引入独立工具。</p>
+<h2 id="section-7">4. 工业界成熟实践与 L3 的关系</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>成熟工业实践</th>
+<th>L3 中的应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISO/IEC/IEEE 29148</td>
+<td>需求质量与需求工程体系</td>
+</tr>
+<tr>
+<td>DDD</td>
+<td>业务语义、领域约束与状态建模</td>
+</tr>
+<tr>
+<td>User Story / Use Case</td>
+<td>用户目标与功能场景</td>
+</tr>
+<tr>
+<td>EARS</td>
+<td>结构化需求语句</td>
+</tr>
+<tr>
+<td>BDD</td>
+<td>面向业务行为的验收规格</td>
+</tr>
+<tr>
+<td>Specification by Example</td>
+<td>用具体实例消除需求歧义</td>
+</tr>
+<tr>
+<td>Design by Contract</td>
+<td>前置条件、后置条件与不变量</td>
+</tr>
+<tr>
+<td>RFC / ADR</td>
+<td>技术方案与重要设计决策</td>
+</tr>
+<tr>
+<td>TDD / ATDD</td>
+<td>以测试约束软件实现</td>
+</tr>
+<tr>
+<td>Requirements Traceability</td>
+<td>需求、设计、实现和测试之间的追踪</td>
+</tr>
+<tr>
+<td>Docs-as-Code</td>
+<td>规格的版本控制与协作治理</td>
+</tr>
+</tbody>
+</table></div>
+<p>ISO/IEC/IEEE 29148:2018 已经系统性地定义了需求工程活动、良好需求的特征以及生命周期中的需求管理方法。NASA 的软件工程手册也明确讨论了软件需求、验证方法和双向追踪机制。 <a href="#chapter-20">参考资料：ISO、NASA</a></p>
+<p>AI Coding 中的 Spec-driven Development，本质上是重新利用这些传统工程方法，为非确定性的 Coding Agent 建立更加稳定的软件生产输入。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-2">本章开头</a><a href="#chapter-3">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-3">三、建设模块一：Requirements Engineering（需求工程体系）</h1>
+<h2 id="section-8">1. 为什么需求工程是 L3 的基础？</h2>
+<p>在过去的软件开发中，工程师可能已经非常习惯这样的工作方式：</p>
+<p>产品经理提供一个相对模糊的 PRD，研发人员阅读后，通过会议、即时通信以及开发过程中的反复沟通，逐渐理解真实需求。</p>
+<p>这些未被记录的沟通和决策，经常成为人类工程师的隐性工作上下文。</p>
+<p>但当 AI 承担大量代码实现时，如果关键决策没有被显式表达，AI 就容易自行补充假设。</p>
+<figure class="diagram"><div class="compare"><div class="node"><strong>传统隐性需求模式</strong><div class="node"><strong>模糊 PRD</strong></div><div class="arrow">↓</div><div class="node"><strong>工程师经验与沟通</strong></div><div class="arrow">↓</div><div class="node"><strong>边开发边确认</strong></div><div class="arrow">↓</div><div class="node"><strong>形成实际实现</strong></div></div><div class="node"><strong>显式需求工程模式</strong><div class="node"><strong>原始业务意图</strong></div><div class="arrow">↓</div><div class="node"><strong>结构化需求分析</strong></div><div class="arrow">↓</div><div class="node"><strong>确认规则与边界</strong></div><div class="arrow">↓</div><div class="node"><strong>版本化需求规格</strong></div></div></div></figure>
+<p><em>需求工程不是消灭沟通，而是将沟通中的重要决策转化为可共享的工程资产。</em></p>
+<h2 id="section-9">2. 需求工程的六项核心活动</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>活动</th>
+<th>核心职责</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elicitation</td>
+<td>需求获取</td>
+<td>原始需求与利益相关者目标</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>需求分析</td>
+<td>业务问题、规则、依赖关系</td>
+</tr>
+<tr>
+<td>Negotiation</td>
+<td>需求协商</td>
+<td>冲突解决、范围及优先级</td>
+</tr>
+<tr>
+<td>Specification</td>
+<td>需求规格化</td>
+<td>明确的软件需求</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>需求确认</td>
+<td>已审核的需求基线</td>
+</tr>
+<tr>
+<td>Management</td>
+<td>需求管理</td>
+<td>版本、变更、追踪关系</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里最值得企业投入的不是 Specification 文档生成，而是前面的 Analysis 和 Negotiation。</p>
+<p>因为 AI 能够大幅降低文档编写成本，但不能消除需求决策本身的成本。</p>
+<h2 id="section-10">3. 软件需求的层级结构</h2>
+<figure class="diagram"><div class="pyramid" style="width:100%;background:#166b65">Level 1 · Business Requirements<br/>为什么要做？创造什么业务价值？</div><div class="pyramid" style="width:92%;background:#267b9e">Level 2 · Stakeholder Requirements<br/>不同利益相关者需要什么？</div><div class="pyramid" style="width:84%;background:#526ca7">Level 3 · Functional Requirements<br/>软件必须提供哪些行为与能力？</div><div class="pyramid" style="width:76%;background:#7970a1">Level 4 · Detailed Requirements<br/>具体规则、状态、数据和异常约束</div><div class="pyramid" style="width:68%;background:#747d8b">Level 5 · Acceptance Criteria<br/>如何证明需求已得到满足？</div></figure>
+<p><em>简化的需求分解视图。非功能需求、接口要求与约束可以横跨多个层级。</em></p>
+<p>以 KYB 重新提交功能为例：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务目标</td>
+<td>降低企业认证失败后的用户流失</td>
+</tr>
+<tr>
+<td>用户需求</td>
+<td>无需重新填写全部企业认证资料</td>
+</tr>
+<tr>
+<td>功能需求</td>
+<td>支持修改被拒绝的字段并重新提交</td>
+</tr>
+<tr>
+<td>详细规则</td>
+<td>未被拒绝且已锁定的字段不得修改</td>
+</tr>
+<tr>
+<td>验收条件</td>
+<td>修改合法字段后，能够成功重新提交并进入对应状态</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些都是教学示例，实际业务规则应当由企业领域负责人确认。</p>
+<h2 id="section-11">4. 需求分析的十个维度</h2>
+<p>任何需要进入正式开发的复杂需求，都可以从下面十个方面进行分析。</p>
+<figure class="diagram"><div class="grid"><div class="node"><strong>Business Goal</strong><div class="desc">要解决什么真实业务问题？</div></div><div class="node"><strong>Actors</strong><div class="desc">有哪些参与者与角色？</div></div><div class="node"><strong>Scope</strong><div class="desc">做什么、不做什么？</div></div><div class="node"><strong>Business Rules</strong><div class="desc">哪些行为允许或禁止？</div></div><div class="node"><strong>State &amp; Lifecycle</strong><div class="desc">业务状态如何变化？</div></div><div class="node"><strong>Data</strong><div class="desc">涉及哪些实体和数据？</div></div><div class="node"><strong>Exceptions</strong><div class="desc">异常及边界如何处理？</div></div><div class="node"><strong>Permissions</strong><div class="desc">谁可以执行哪些操作？</div></div><div class="node"><strong>Quality Attributes</strong><div class="desc">性能、安全、兼容性要求？</div></div><div class="node"><strong>Acceptance</strong><div class="desc">怎样才算真正完成？</div></div></div></figure>
+<h2 id="section-12">5. 建立 AI 需求分析 Skill</h2>
+<p>企业可以利用 L2 已经建设的 Skills 体系，增加一个 Requirement Analysis Skill。</p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>requirement-analysis/
+├── SKILL.md
+├── references/
+│   ├── requirements-checklist.md
+│   ├── ambiguity-patterns.md
+│   └── risk-classification.md
+└── assets/
+    ├── requirements-template.md
+    └── open-questions-template.md
+</pre></div>
+</div>
+<p>其中核心指令可以设计为：</p>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="gh"># Requirement Analysis</span>
+
+分析当前需求，但暂时不要修改代码。
+
+<span class="gu">## Steps</span>
+
+<span class="k">1.</span> 读取原始需求和已有项目上下文。
+<span class="k">2.</span> 明确业务目标、用户角色与变更范围。
+<span class="k">3.</span> 对照已有领域规则和系统行为。
+<span class="k">4.</span> 识别新增、修改和废弃的业务行为。
+<span class="k">5.</span> 识别异常、并发、权限及数据一致性问题。
+<span class="k">6.</span> 识别非功能需求和兼容性要求。
+<span class="k">7.</span> 输出需要业务负责人确认的决策。
+
+<span class="gu">## Classification</span>
+
+将分析结果分为：
+
+<span class="k">-</span><span class="w"> </span>Confirmed Facts：已经确认的事实。
+<span class="k">-</span><span class="w"> </span>Assumptions：尚待验证的假设。
+<span class="k">-</span><span class="w"> </span>Open Questions：尚未决定的问题。
+<span class="k">-</span><span class="w"> </span>Conflicts：需求与已有知识之间的冲突。
+<span class="k">-</span><span class="w"> </span>Recommendations：AI 提出的建议。
+
+<span class="gu">## Constraints</span>
+
+不得将假设直接转化为正式业务规则。
+不得擅自决定具有业务或合规影响的行为。
+</pre></div>
+</div>
+<p>这里最重要的不是 AI 提出了多少问题，而是它能够区分事实、假设、建议和待决策事项。</p>
+<h2 id="section-13">6. Definition of Ready（需求就绪标准）</h2>
+<p>L1 已经建立了 Definition of Done，L3 则应该进一步建立 Definition of Ready。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>DoR</th>
+<th>DoD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>什么时候可以开始开发？</td>
+<td>什么时候可以认为开发完成？</td>
+</tr>
+<tr>
+<td>面向需求与输入质量</td>
+<td>面向实现与输出质量</td>
+</tr>
+<tr>
+<td>防止带着重大歧义开始开发</td>
+<td>防止未经充分验证就结束开发</td>
+</tr>
+</tbody>
+</table></div>
+<p>一项普通业务需求的 DoR 可以包含：</p>
+<ul>
+<li><label class="check"><input type="checkbox"/>业务目标与用户价值已经明确。</label></li>
+<li><label class="check"><input type="checkbox"/>需求范围和非目标已经明确。</label></li>
+<li><label class="check"><input type="checkbox"/>关键业务规则已经确认。</label></li>
+<li><label class="check"><input type="checkbox"/>高风险歧义和阻塞问题已经解决。</label></li>
+<li><label class="check"><input type="checkbox"/>相关项目知识与接口契约可以获取。</label></li>
+<li><label class="check"><input type="checkbox"/>主要验收标准已经定义。</label></li>
+<li><label class="check"><input type="checkbox"/>外部依赖和责任人已经明确。</label></li>
+<li><label class="check"><input type="checkbox"/>任务粒度适合当前研发迭代。</label></li>
+</ul>
+<p>DoR 是建议的团队工程实践，并非 Scrum 强制规定的正式工件。Scrum Guide 本身强调 Product Backlog Refinement，以及能够在 Sprint 内完成的就绪工作项。 <a href="https://scrumguides.org/scrum-guide.html" rel="noopener noreferrer" target="_blank">Scrum Guide</a></p>
+<p>对于简单 Bug，DoR 可以收敛为复现步骤、预期行为、修改范围和回归标准，不必制造额外流程负担。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-3">本章开头</a><a href="#chapter-4">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-4">四、建设模块二：Software Specification Standard（软件规格标准）</h1>
+<p>这是 L3 的核心建设模块。</p>
+<h2 id="section-14">1. Spec 到底是什么？</h2>
+<p>首先需要解决几个容易混淆的概念。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>产物</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BRD</td>
+<td>为什么要开展这项业务？</td>
+</tr>
+<tr>
+<td>PRD</td>
+<td>产品需要提供什么能力？</td>
+</tr>
+<tr>
+<td>SRS / Functional Spec</td>
+<td>软件应该具备哪些明确行为？</td>
+</tr>
+<tr>
+<td>Technical Design</td>
+<td>软件应该如何实现这些行为？</td>
+</tr>
+<tr>
+<td>Implementation Plan</td>
+<td>如何组织具体开发活动？</td>
+</tr>
+<tr>
+<td>Acceptance Criteria</td>
+<td>怎样证明功能已经实现？</td>
+</tr>
+<tr>
+<td>Test Case</td>
+<td>如何执行具体的验证？</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些产物不一定需要拆成七份文件。</p>
+<p>但它们所包含的信息具有不同职责，不应该全部混合到一份没有结构的长 Prompt 中。</p>
+<h2 id="section-15">2. Spec 的不同形式化程度</h2>
+<figure class="diagram"><div class="steps"><div class="node"><strong>01 · Natural Language</strong><div class="desc">自然语言规格</div><div class="desc">Markdown、User Story、Use Case</div></div><div class="node"><strong>02 · Structured Specification</strong><div class="desc">结构化规格</div><div class="desc">EARS、决策表、状态转换表、Gherkin</div></div><div class="node"><strong>03 · Machine-readable Specification</strong><div class="desc">机器可读规格</div><div class="desc">OpenAPI、JSON Schema、YAML State Model</div></div><div class="node"><strong>04 · Executable Specification</strong><div class="desc">可执行规格</div><div class="desc">BDD Tests、Contract Tests、Property-based Tests</div></div><div class="node"><strong>05 · Formal Specification</strong><div class="desc">数学形式化规格</div><div class="desc">TLA+、Alloy 等建模与验证方法</div></div></div></figure>
+<p><em>规格的形式化程度应根据业务风险、复杂度和验证成本选择。并非所有需求都需要数学形式化。</em></p>
+<p>这五种形式可以组合使用，并不是五个必须依次完成的步骤。</p>
+<p>例如，一个普通前端功能可以使用 Markdown + Gherkin + OpenAPI；一个复杂资金结算系统可能还需要数学模型、属性测试和形式化验证。</p>
+<h2 id="section-16">3. 高质量 Spec 的八项特征</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correct</td>
+<td>符合真实业务意图</td>
+</tr>
+<tr>
+<td>Unambiguous</td>
+<td>具有明确含义</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>覆盖必要的行为与边界</td>
+</tr>
+<tr>
+<td>Consistent</td>
+<td>不存在未经解决的规则冲突</td>
+</tr>
+<tr>
+<td>Feasible</td>
+<td>在实际技术和资源约束下可实现</td>
+</tr>
+<tr>
+<td>Verifiable</td>
+<td>能够建立客观验证方式</td>
+</tr>
+<tr>
+<td>Traceable</td>
+<td>能够追溯来源及对应实现</td>
+</tr>
+<tr>
+<td>Modifiable</td>
+<td>能够进行受控修改与版本管理</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些特征借鉴了传统需求工程原则，是企业可以直接采用的 Spec Review Checklist 基础。</p>
+<h2 id="section-17">4. 企业统一 Spec 模板</h2>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>---
+id: SPEC-KYB-001
+title: KYB Resubmission
+version: 1.0.0
+status: draft
+owner: kyb-domain-team
+<span class="gu">source: ISSUE-KYB-231</span>
+<span class="gu">---</span>
+
+<span class="gh"># 1. Background &amp; Business Goals</span>
+
+业务背景、问题、用户价值与成功目标。
+
+<span class="gh"># 2. Scope</span>
+
+<span class="gu">## In Scope</span>
+
+本次需要实现的能力。
+
+<span class="gu">## Out of Scope</span>
+
+明确本次不处理的事项。
+
+<span class="gh"># 3. Actors &amp; User Stories</span>
+
+参与者、用户角色及目标。
+
+<span class="gh"># 4. Functional Requirements</span>
+
+FR-001:
+FR-002:
+FR-003:
+
+<span class="gh"># 5. Business Rules</span>
+
+BR-001:
+BR-002:
+
+<span class="gh"># 6. Non-functional Requirements</span>
+
+NFR-001:
+NFR-002:
+
+<span class="gh"># 7. Data &amp; State</span>
+
+涉及的数据、实体与状态变化。
+
+<span class="gh"># 8. Exception Scenarios</span>
+
+异常、边界、并发、权限与失败恢复。
+
+<span class="gh"># 9. Acceptance Criteria</span>
+
+AC-001:
+AC-002:
+
+<span class="gh"># 10. Dependencies &amp; Constraints</span>
+
+技术依赖、外部系统、兼容性要求。
+
+<span class="gh"># 11. Open Questions</span>
+
+尚未确认的问题与负责人。
+
+<span class="gh"># 12. References</span>
+
+相关 L2 知识、接口契约、ADR 与代码。
+</pre></div>
+</div>
+<p>这份模板是用于企业建设的参考规范，并不是某个国际标准规定的固定文件格式。</p>
+<h2 id="section-18">5. 需求 ID 与规格原子化</h2>
+<p>传统 PRD 中经常出现这样的段落：</p>
+<blockquote>
+<p>用户可以修改认证信息并重新提交，系统应该保证安全性，发生异常时允许重试，并且不能影响其他正常业务。</p>
+</blockquote>
+<p>这个段落同时包含多个独立的需求。</p>
+<p>更合理的方式是拆解成具有稳定 ID 的需求单元。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>需求描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-001</td>
+<td>用户能够查看被拒绝的认证资料</td>
+</tr>
+<tr>
+<td>FR-002</td>
+<td>授权用户能够修改允许编辑的字段</td>
+</tr>
+<tr>
+<td>FR-003</td>
+<td>系统支持重新提交修改后的资料</td>
+</tr>
+<tr>
+<td>BR-001</td>
+<td>已锁定字段不得被未授权修改</td>
+</tr>
+<tr>
+<td>BR-002</td>
+<td>只有满足业务状态条件才能重新提交</td>
+</tr>
+<tr>
+<td>NFR-001</td>
+<td>重新提交必须满足幂等要求</td>
+</tr>
+<tr>
+<td>NFR-002</td>
+<td>不得泄露敏感认证数据</td>
+</tr>
+</tbody>
+</table></div>
+<p>这使得需求能够被独立讨论、实现、测试、修改和追踪。</p>
+<p><strong>原子化不是把一句话拆成更多句子，而是让每一项需求都具有独立的工程含义。</strong></p>
+<h2 id="section-19">6. 使用 EARS 编写结构化需求</h2>
+<p>EARS（Easy Approach to Requirements Syntax）是一种通过有限的语句结构约束自然语言需求的方法。</p>
+<p>它在传统需求工程中已有实践，同时也被 Kiro 等 AI Coding 工具用于需求规格生成。 <a href="#chapter-20">参考资料：EARS、Kiro</a></p>
+<p>常见模式如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>语义结构</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubiquitous</td>
+<td>系统应当执行某行为</td>
+<td>永久有效的要求</td>
+</tr>
+<tr>
+<td>Event-driven</td>
+<td>当事件发生时，系统应当……</td>
+<td>事件触发</td>
+</tr>
+<tr>
+<td>State-driven</td>
+<td>当系统处于某状态期间，应当……</td>
+<td>状态约束</td>
+</tr>
+<tr>
+<td>Unwanted Behavior</td>
+<td>如果出现异常，那么系统应当……</td>
+<td>错误与异常</td>
+</tr>
+<tr>
+<td>Optional Feature</td>
+<td>当某项能力启用时，系统应当……</td>
+<td>可选功能</td>
+</tr>
+<tr>
+<td>Complex</td>
+<td>组合状态、事件和条件</td>
+<td>复杂业务规则</td>
+</tr>
+</tbody>
+</table></div>
+<p>以 KYB 为例：</p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>FR-001 · Event-driven
+
+WHEN 用户请求重新提交企业认证资料，
+THE SYSTEM SHALL 校验当前申请是否允许重新提交。
+
+
+FR-002 · State-driven
+
+WHILE 企业认证申请处于 REJECTED 状态，
+THE SYSTEM SHALL 仅允许符合业务规则的资料编辑。
+
+
+FR-003 · Unwanted Behavior
+
+IF 提交时发现申请版本已经发生变化，
+THEN THE SYSTEM SHALL 拒绝本次过期提交，
+并要求客户端重新获取申请状态。
+
+
+NFR-001 · Ubiquitous
+
+THE SYSTEM SHALL 对同一次提交意图
+提供符合已定义范围的幂等保障。
+</pre></div>
+</div>
+<p>EARS 可以减少语言结构上的歧义，但仍然需要补充具体业务条件。例如，哪些字段允许修改、版本冲突如何表现、幂等保障持续多久。</p>
+<p>任何需求语法都无法替代真实业务决策。</p>
+<h2 id="section-20">7. 建立分级 Spec 制度</h2>
+<p>L3 落地最容易出现的另一个问题，是所有需求都使用同样重量级的规格流程。</p>
+<p>建议企业根据风险、影响范围和复杂度建立三级制度。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>规格等级</th>
+<th>适用场景</th>
+<th>最小交付物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lite Spec</td>
+<td>小型 Bug、局部 UI 修改</td>
+<td>问题、范围、验收标准</td>
+</tr>
+<tr>
+<td>Standard Spec</td>
+<td>常规业务功能、模块开发</td>
+<td>spec.md、design.md、tasks.md、测试</td>
+</tr>
+<tr>
+<td>Critical Spec</td>
+<td>支付、鉴权、核心业务重构</td>
+<td>完整规格、契约、风险分析、迁移方案、追踪矩阵、专项审核</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram"><div class="barrow"><div class="barlabel"><strong>Lite · 轻量规格</strong><span>低风险</span></div><div class="track"><div style="width:55.0%;background:#526ca7"></div></div><small>Issue + Acceptance Criteria</small></div><div class="barrow"><div class="barlabel"><strong>Standard · 标准规格</strong><span>一般风险</span></div><div class="track"><div style="width:78.0%;background:#267b9e"></div></div><small>Spec + Design + Tasks + Tests</small></div><div class="barrow"><div class="barlabel"><strong>Critical · 关键业务规格</strong><span>高风险</span></div><div class="track"><div style="width:100.0%;background:#166b65"></div></div><small>完整规格 + 风险治理 + 验收证据</small></div></figure>
+<p><em>示意图表达规格建设投入的相对差异，不代表实际工时比例。</em></p>
+<p><strong>Spec-driven 不等于 Document-driven。</strong></p>
+<p>评价规格体系的标准，是它是否减少了沟通歧义、实现错误和返工，而不是每个需求产生了多少 Markdown 文件。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-4">本章开头</a><a href="#chapter-5">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-5">五、建设模块三：Behavior Specification（行为规格与实例化需求）</h1>
+<p>这一模块解决的是 L3 中极其重要的一个问题：</p>
+<p><strong>如何让产品经理、工程师、测试人员和 Coding Agent 对同一个需求建立一致的理解？</strong></p>
+<p>自然语言描述经常会出现歧义，而具体的业务实例通常比抽象描述更容易理解。</p>
+<p>这正是 Specification by Example（实例化需求）和 BDD（行为驱动开发）的价值。</p>
+<h2 id="section-21">1. Specification by Example</h2>
+<p>Martin Fowler 很早就讨论了 Specification by Example：通过具体的输入、条件和预期结果来描述软件行为，同时也指出仅靠有限的示例不足以完整定义软件规格。 <a href="https://martinfowler.com/bliki/SpecificationByExample.html" rel="noopener noreferrer" target="_blank">参考资料</a></p>
+<p>例如，产品经理提出：</p>
+<blockquote>
+<p>股东持股比例发生变化后，需要重新审核相关资料。</p>
+</blockquote>
+<p>这句话至少存在以下几种解释。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>业务实例</th>
+<th>预期行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>股东持股比例从 10% 变为 15%</td>
+<td>是否重新审核？</td>
+</tr>
+<tr>
+<td>股东持股比例从 20% 变为 30%</td>
+<td>是否影响受益所有人识别？</td>
+</tr>
+<tr>
+<td>新增一名股东</td>
+<td>是否需要重新审核企业资料？</td>
+</tr>
+<tr>
+<td>删除一名已有股东</td>
+<td>是否需要重新审核关联人员？</td>
+</tr>
+<tr>
+<td>仅修改股东姓名拼写</td>
+<td>是否属于股权结构变化？</td>
+</tr>
+<tr>
+<td>所有股东持股总比例不满足约束</td>
+<td>是否允许提交？</td>
+</tr>
+</tbody>
+</table></div>
+<p>通过具体实例，团队能够发现原始需求中尚未确定的规则。</p>
+<p>这类业务规则涉及实际合规要求时，不能由 AI 自行设定。</p>
+<h2 id="section-22">2. Example Mapping（实例映射）</h2>
+<p>Example Mapping 是 BDD 中一种成熟的协作分析技术。</p>
+<p>Cucumber 官方文档将其用于组织需求讨论中的规则、示例和待确认问题。 <a href="https://cucumber.io/docs/bdd/example-mapping/" rel="noopener noreferrer" target="_blank">参考资料</a></p>
+<figure class="diagram"><div class="node story"><strong>User Story</strong><div>支持 KYB 审核拒绝后的资料修改与重新提交</div></div><div class="arrow">↓</div><div class="compare"><div><div class="node rule"><strong>Rule 01</strong><div>仅允许修改服务端标记为可编辑的资料</div></div><div class="arrow">↓</div><div class="node ex"><strong>Example 01</strong><div>营业执照被拒绝，用户可以重新上传。</div></div><div class="node ex"><strong>Example 02</strong><div>已经锁定的法人资料，不允许修改。</div></div></div><div><div class="node rule"><strong>Rule 02</strong><div>提交时必须校验申请的当前版本</div></div><div class="arrow">↓</div><div class="node ex"><strong>Example 03</strong><div>版本一致，允许重新提交。</div></div><div class="node ex"><strong>Example 04</strong><div>其他操作员已修改资料，拒绝旧版本提交。</div></div></div></div><div class="node question"><strong>Open Questions</strong><div>重新提交是否保留历史审核结果？股权变化是否触发关联实体重新审核？</div></div><figcaption>黄色表示用户故事，蓝色表示规则，绿色表示实例，红色表示待确认问题。</figcaption></figure>
+<p>企业可以将 Example Mapping 融入原有需求评审会议。</p>
+<p>AI 可以辅助生成候选规则、异常场景和边界实例，但产品、研发、QA 应共同确认最终结论。</p>
+<h2 id="section-23">3. BDD 与 Gherkin</h2>
+<p>BDD 强调围绕系统的外部行为开展协作、发现、表达和验证。</p>
+<p>Gherkin 则是一种常用于表达行为规格的结构化语言。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>关键词</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feature</td>
+<td>描述业务功能</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>描述业务规则</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>描述具体行为场景</td>
+</tr>
+<tr>
+<td>Given</td>
+<td>定义初始条件</td>
+</tr>
+<tr>
+<td>When</td>
+<td>定义触发事件</td>
+</tr>
+<tr>
+<td>Then</td>
+<td>定义预期结果</td>
+</tr>
+<tr>
+<td>Scenario Outline</td>
+<td>定义参数化场景</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>提供不同输入与预期结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gherkin 的语言规范和执行方式，可以参考 Cucumber 官方文档。 <a href="https://cucumber.io/docs/gherkin/reference/" rel="noopener noreferrer" target="_blank">参考资料</a></p>
+<p>一个 KYB 行为规格示例：</p>
+<div class="codebox"><div class="codehead"><span>GHERKIN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="k">Feature:</span><span class="nf"> KYB application resubmission</span>
+
+<span class="nf">  Rule: Only editable fields can be modified</span>
+
+<span class="nf">    @FR-002 @AC-002</span>
+<span class="nf">    </span><span class="k">Scenario:</span><span class="nf"> Modify a rejected document</span>
+<span class="k">      Given </span><span class="nf">an application is in REJECTED status</span>
+<span class="nf">      </span><span class="k">And </span><span class="nf">its business license is marked editable</span>
+<span class="nf">      </span><span class="k">When </span><span class="nf">the applicant replaces the business license</span>
+<span class="nf">      </span><span class="k">Then </span><span class="nf">the replacement is accepted</span>
+
+<span class="nf">    </span><span class="nt">@FR-002</span><span class="nf"> </span><span class="nt">@AC-003</span>
+<span class="nf">    </span><span class="k">Scenario:</span><span class="nf"> Modify a locked field</span>
+<span class="k">      Given </span><span class="nf">the legal representative field is locked</span>
+<span class="nf">      </span><span class="k">When </span><span class="nf">the applicant attempts to modify that field</span>
+<span class="nf">      </span><span class="k">Then </span><span class="nf">the modification is rejected</span>
+
+<span class="nf">  Rule: Stale versions cannot overwrite newer data</span>
+
+<span class="nf">    </span><span class="nt">@FR-004</span><span class="nf"> </span><span class="nt">@AC-005</span>
+<span class="nf">    </span><span class="k">Scenario:</span><span class="nf"> Submit an outdated application</span>
+<span class="k">      Given </span><span class="nf">the applicant loaded application version </span><span class="s">3</span>
+<span class="nf">      </span><span class="k">And </span><span class="nf">the current application version is </span><span class="s">4</span>
+<span class="nf">      </span><span class="k">When </span><span class="nf">the applicant submits version </span><span class="s">3</span>
+<span class="nf">      </span><span class="k">Then </span><span class="nf">the system reports a version conflict</span>
+<span class="nf">      </span><span class="k">And </span><span class="nf">version </span><span class="s">4</span><span class="nf"> remains unchanged</span>
+</pre></div>
+</div>
+<p>这些规格同时具备三个作用：供产品与 QA 确认业务行为，供 AI 编写代码和测试，并为后续需求追踪提供稳定的标识。</p>
+<p>Gherkin 文件本身还不是可执行测试，需要编写 Step Definitions，将场景连接到实际系统操作和断言。</p>
+<h2 id="section-24">4. EARS 与 Gherkin 的区别</h2>
+<p>两者解决的是不同问题。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>EARS</th>
+<th>Gherkin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心用途</td>
+<td>表达一般性需求规则</td>
+<td>表达具体行为实例</td>
+</tr>
+<tr>
+<td>表达方式</td>
+<td>条件 + 事件 + 系统响应</td>
+<td>Given / When / Then</td>
+</tr>
+<tr>
+<td>主要关注</td>
+<td>系统应该做什么</td>
+<td>特定条件下会发生什么</td>
+</tr>
+<tr>
+<td>直接执行能力</td>
+<td>通常不具备</td>
+<td>配合测试框架可以执行</td>
+</tr>
+<tr>
+<td>典型使用者</td>
+<td>产品、需求分析、研发</td>
+<td>产品、研发、QA</td>
+</tr>
+<tr>
+<td>工程关系</td>
+<td>定义 Requirement</td>
+<td>验证 Requirement 的实例</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram flow"><div class="node"><strong>FR-004 · EARS Requirement</strong><div class="desc">当提交版本与服务端版本不一致时，系统必须拒绝过期提交。</div></div><div class="arrow">↓</div><div class="tiles"><div>Scenario A：版本 3 → 版本 3 · 允许提交</div><div>Scenario B：版本 3 → 版本 4 · 拒绝提交</div><div>Scenario C：版本 3 → 版本 5 · 拒绝提交</div></div><div class="arrow">↓</div><div class="node"><strong>Executable Tests</strong><div class="desc">使用确定性测试验证对应业务行为</div></div></figure>
+<p>推荐企业根据需求复杂度组合使用，而不是在 EARS 与 Gherkin 之间二选一。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-5">本章开头</a><a href="#chapter-6">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-6">六、建设模块四：Machine-readable &amp; Formal Specification（机器可读与形式化规格）</h1>
+<p>自然语言适合人与人、人与 AI 之间的沟通。</p>
+<p>但对于状态转换、接口结构、业务约束、权限和数据规则，应该尽可能采用更加精确的表达方式。</p>
+<h2 id="section-25">1. 规格表达工具箱</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>需求类型</th>
+<th>推荐表达方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户目标</td>
+<td>User Story</td>
+</tr>
+<tr>
+<td>功能行为</td>
+<td>EARS、Use Case</td>
+</tr>
+<tr>
+<td>场景实例</td>
+<td>Gherkin</td>
+</tr>
+<tr>
+<td>条件组合</td>
+<td>Decision Table</td>
+</tr>
+<tr>
+<td>状态转换</td>
+<td>State Machine</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td>JSON Schema</td>
+</tr>
+<tr>
+<td>HTTP 接口</td>
+<td>OpenAPI</td>
+</tr>
+<tr>
+<td>事件契约</td>
+<td>AsyncAPI</td>
+</tr>
+<tr>
+<td>函数及模块约束</td>
+<td>Design by Contract</td>
+</tr>
+<tr>
+<td>数学业务规则</td>
+<td>公式、属性约束</td>
+</tr>
+<tr>
+<td>高复杂度并发协议</td>
+<td>TLA+、Alloy 等</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里的原则是：<strong>根据问题选择表达语言，而不是试图用 Markdown 自然语言描述一切。</strong></p>
+<h2 id="section-26">2. Decision Table：决策表</h2>
+<p>假设 KYB 是否允许重新提交，取决于申请状态、用户权限、资料完整性以及数据版本。</p>
+<p>可以用决策表明确描述条件组合。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th style="text-align:center">R1</th>
+<th style="text-align:center">R2</th>
+<th style="text-align:center">R3</th>
+<th style="text-align:center">R4</th>
+<th style="text-align:center">R5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户有提交权限</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✗</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>申请状态允许提交</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">✗</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>提交版本一致</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">✗</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>资料校验通过</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">✗</td>
+</tr>
+<tr>
+<td><strong>执行提交</strong></td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✗</td>
+<td style="text-align:center">✗</td>
+<td style="text-align:center">✗</td>
+<td style="text-align:center">✗</td>
+</tr>
+<tr>
+<td><strong>结果</strong></td>
+<td style="text-align:center">成功</td>
+<td style="text-align:center">无权限</td>
+<td style="text-align:center">状态错误</td>
+<td style="text-align:center">版本冲突</td>
+<td style="text-align:center">资料错误</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 <code>—</code> 代表该条件不影响当前规则的结果。</p>
+<p>这张表同时表达了示例中的错误判定优先级。实际工程中，错误优先级也需要明确确认，尤其要避免向无权限用户泄露其他业务信息。</p>
+<p>相比自然语言描述，决策表可以帮助 AI 发现遗漏的条件组合，并进一步生成参数化测试。</p>
+<h2 id="section-27">3. State Machine：业务状态机规格</h2>
+<p>L2 已经建设了现有领域状态机。L3 则需要定义本次需求对状态机产生的变化。</p>
+<p>例如，原有 KYB 状态机只有一次提交过程，本次新增拒绝后重新提交能力。</p>
+<figure class="diagram"><svg class="vector" role="img" viewbox="0 0 340 370" xmlns="http://www.w3.org/2000/svg"><defs><marker id="sta" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker><marker id="stg" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><rect fill="#8793a418" height="40" rx="5" stroke="#8793a4" width="128" x="105" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="169.0" y="24">DRAFT</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="169.0" y="39">草稿</text><rect fill="#8793a418" height="40" rx="5" stroke="#8793a4" width="128" x="105" y="80"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="169.0" y="96">SUBMITTED</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="169.0" y="111">已提交</text><rect fill="#8793a418" height="40" rx="5" stroke="#8793a4" width="128" x="105" y="152"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="169.0" y="168">UNDER_REVIEW</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="169.0" y="183">审核中</text><rect fill="#8793a418" height="40" rx="5" stroke="#8793a4" width="128" x="10" y="238"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="74.0" y="254">APPROVED</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="74.0" y="269">审核通过</text><rect fill="#8793a418" height="40" rx="5" stroke="#8793a4" width="128" x="202" y="238"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="266.0" y="254">REJECTED</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="266.0" y="269">审核拒绝</text><rect fill="#16857918" height="40" rx="5" stroke="#168579" width="128" x="202" y="320"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="266.0" y="336">AMENDING</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="266.0" y="351">资料修订中</text><path d="M169 48 V80" fill="none" marker-end="url(#sta)" stroke="#8793a4" stroke-width="1.4"></path><path d="M169 120 V152" fill="none" marker-end="url(#sta)" stroke="#8793a4" stroke-width="1.4"></path><path d="M169 192 V215 H74 V238" fill="none" marker-end="url(#sta)" stroke="#8793a4" stroke-width="1.4"></path><path d="M169 192 V215 H266 V238" fill="none" marker-end="url(#sta)" stroke="#8793a4" stroke-width="1.4"></path><path d="M266 278 V320" fill="none" marker-end="url(#stg)" stroke="#168579" stroke-width="1.4"></path><path d="M202 340 H5 V100 H105" fill="none" marker-end="url(#stg)" stroke="#168579" stroke-width="1.4"></path><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="179" y="67">SUBMIT</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="179" y="139">START_REVIEW</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="75" y="231">APPROVE</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="middle" x="267" y="231">REJECT</text><text fill="#168579" font-size="9" font-weight="400" text-anchor="start" x="269" y="296">EDIT</text><text fill="#168579" font-size="9" font-weight="400" text-anchor="start" x="18" y="331">RESUBMIT</text><text fill="#168579" font-size="9" font-weight="400" text-anchor="start" x="18" y="348">通过权限、版本与资料校验</text></svg><figcaption>绿色节点与连线表示本次需求示例新增的业务行为。AMENDING 是教学设计假设，实际系统未必需要新增持久化状态。</figcaption></figure>
+<p>从 L2 的现状知识到 L3 的目标规格，这里产生了一个非常重要的概念：</p>
+<p><strong>Delta Specification（增量规格）。</strong></p>
+<p>它不需要重新描述整个系统，而是明确本次修改涉及的新增、变更与废弃行为。</p>
+<div class="codebox"><div class="codehead"><span>YAML</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="nt">change_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KYB-231</span>
+
+<span class="nt">added_states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AMENDING</span>
+
+<span class="nt">added_transitions</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REJECTED</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EDIT</span>
+<span class="w">    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AMENDING</span>
+<span class="w">    </span><span class="nt">guards</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">applicant_is_authorized</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">amendment_is_allowed</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AMENDING</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RESUBMIT</span>
+<span class="w">    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SUBMITTED</span>
+<span class="w">    </span><span class="nt">guards</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">applicant_is_authorized</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">version_matches</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">required_data_is_valid</span>
+
+<span class="nt">preserved_invariants</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_unauthorized_field_modification</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no_duplicate_submission_effect</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">server_is_authority_for_review_status</span>
+</pre></div>
+</div>
+<p>这是自定义示例格式，并不是标准状态机 DSL。</p>
+<p>实际工程中可以使用 XState、SCXML 或业务语言原生状态模型，也可以保留 Markdown 状态表，再用测试约束状态转换。</p>
+<h2 id="section-28">4. API Contract：定义前后端协作契约</h2>
+<p>L2 建立当前 API 的权威契约，L3 定义本次 API 变更后的目标契约。</p>
+<p>例如新增：</p>
+<div class="codebox"><div class="codehead"><span>HTTP</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="err">POST /kyb/applications/{applicationId}/resubmit</span>
+<span class="err">Idempotency-Key: &lt;submission-intent-id&gt;</span>
+<span class="err">Content-Type: application/json</span>
+</pre></div>
+</div>
+<p>请求体示例：</p>
+<div class="codebox"><div class="codehead"><span>JSON</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"expectedVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"changes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"businessLicenseDocumentId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"document-123"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>响应规则：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>HTTP Status</th>
+<th>业务含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>重新提交成功或返回成功的幂等重放结果</td>
+</tr>
+<tr>
+<td>403</td>
+<td>当前用户没有操作权限</td>
+</tr>
+<tr>
+<td>409</td>
+<td>版本冲突、非法状态或幂等键冲突</td>
+</tr>
+<tr>
+<td>422</td>
+<td>提交资料不满足业务校验</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一个 HTTP Status 下，可以通过结构化业务错误码区分不同错误。</p>
+<p>例如：</p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>KYB_VERSION_CONFLICT
+KYB_INVALID_STATE
+KYB_IDEMPOTENCY_KEY_CONFLICT
+</pre></div>
+</div>
+<p>正式接口规格还应该定义：</p>
+<p>请求及响应 Schema、鉴权策略、可修改字段集合、幂等键作用域及有效期、重复请求处理语义、错误码以及向后兼容要求。</p>
+<p>OpenAPI 提供了语言无关的 HTTP 接口描述标准，可以作为这类契约的主要载体。 <a href="https://spec.openapis.org/oas/" rel="noopener noreferrer" target="_blank">参考资料</a></p>
+<h2 id="section-29">5. Design by Contract（契约式设计）</h2>
+<p>Design by Contract 的三个核心概念非常适合描述 AI 编码需要遵守的业务行为。</p>
+<figure class="diagram flow"><div class="node"><strong>Preconditions · 前置条件</strong><div class="desc">执行操作之前必须成立的条件</div><div class="desc">用户具有权限、申请状态合法、版本一致、资料满足要求。</div></div><div class="arrow">↓</div><div class="node"><strong>Operation</strong><div class="desc">resubmitApplication()</div></div><div class="arrow">↓</div><div class="node"><strong>Postconditions · 后置条件</strong><div class="desc">操作成功完成之后必须成立的条件</div><div class="desc">合法变更已保存，申请进入 SUBMITTED，版本增加，产生对应审计记录。</div></div><div class="arrow">↓</div><div class="node"><strong>Invariants · 不变量</strong><div class="desc">整个业务生命周期中必须始终维持的性质</div><div class="desc">禁止非法状态转换、禁止越权修改、同一提交意图不得产生重复业务效果。</div></div></figure>
+<p>在 TypeScript 中，可以通过类型、运行时 Schema 校验、领域函数、数据库事务以及属性测试等机制实现这些契约。</p>
+<p>需要区分的是，TypeScript 类型检查无法保证运行时数据正确，也无法单独保障分布式并发下的业务不变量。</p>
+<p>不同性质应该由适当的工程机制保障。</p>
+<h2 id="section-30">6. 什么时候需要数学形式化方法？</h2>
+<p>对于绝大多数企业的常规业务开发，EARS、Gherkin、状态机、决策表、Schema 和自动化测试已经足够。</p>
+<p>但对于资金结算、复杂分布式协议、任务调度、并发控制和高风险交易系统，可以进一步考虑：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>技术</th>
+<th>核心能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TLA+</td>
+<td>描述并验证并发系统的状态行为</td>
+</tr>
+<tr>
+<td>Alloy</td>
+<td>使用关系模型分析结构与约束</td>
+</tr>
+<tr>
+<td>Property-based Testing</td>
+<td>通过生成大量输入验证系统性质</td>
+</tr>
+<tr>
+<td>Model-based Testing</td>
+<td>根据抽象行为模型生成测试场景</td>
+</tr>
+</tbody>
+</table></div>
+<p>需要注意，形式化验证通常证明的是所建立模型中的性质，并不自动证明实际代码、运行环境和业务意图完全正确。</p>
+<p>企业没有必要将这些高级方法作为 L3 基础准入条件。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-6">本章开头</a><a href="#chapter-7">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-7">七、建设模块五：Technical Design（技术设计体系）</h1>
+<p>完成需求规格并不意味着 AI 已经知道最佳实现方案。</p>
+<p>Spec 主要回答 What，Technical Design 主要回答 How。</p>
+<p>将需求与实现设计分离，可以避免 AI 在尚未理解业务目标之前，就过早选择具体技术方案。</p>
+<h2 id="section-31">1. 工业界成熟的技术设计实践</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工程实践</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RFC（Request for Comments）</td>
+<td>提出重要技术方案并进行协作评审</td>
+</tr>
+<tr>
+<td>HLD（High-level Design）</td>
+<td>系统级架构与模块关系</td>
+</tr>
+<tr>
+<td>LLD（Low-level Design）</td>
+<td>模块内部逻辑、算法与接口</td>
+</tr>
+<tr>
+<td>ADR（Architecture Decision Record）</td>
+<td>记录重要技术选择与取舍</td>
+</tr>
+<tr>
+<td>UML / Sequence Diagram</td>
+<td>表达对象关系与交互过程</td>
+</tr>
+<tr>
+<td>Threat Modeling</td>
+<td>分析安全威胁与风险</td>
+</tr>
+<tr>
+<td>Migration Design</td>
+<td>描述数据、系统与版本迁移</td>
+</tr>
+</tbody>
+</table></div>
+<p>L3 不需要为每个功能完整编写这些文档，而应该根据风险选择必要的技术设计产物。</p>
+<h2 id="section-32">2. Technical Design 的标准结构</h2>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="gh"># Technical Design: KYB Resubmission</span>
+
+<span class="gu">## 1. Specification Reference</span>
+
+<span class="k">-</span><span class="w"> </span>spec: SPEC-KYB-001
+<span class="k">-</span><span class="w"> </span>version: 1.0.0
+<span class="k">-</span><span class="w"> </span>related-requirements: FR-001 ~ FR-005
+
+<span class="gu">## 2. Existing System</span>
+
+当前架构、代码实现及已知约束。
+
+<span class="gu">## 3. Proposed Architecture</span>
+
+目标架构、模块职责和交互方式。
+
+<span class="gu">## 4. Data Model</span>
+
+实体、字段、索引、数据约束与迁移。
+
+<span class="gu">## 5. API Design</span>
+
+接口、参数、响应与错误处理。
+
+<span class="gu">## 6. State Management</span>
+
+客户端状态、服务端状态、状态机。
+
+<span class="gu">## 7. Concurrency &amp; Consistency</span>
+
+并发控制、事务、幂等和一致性。
+
+<span class="gu">## 8. Alternatives &amp; Trade-offs</span>
+
+备选方案、成本、优劣与选择理由。
+
+<span class="gu">## 9. Security &amp; Risk</span>
+
+权限、隐私、安全与兼容性风险。
+
+<span class="gu">## 10. Rollout &amp; Rollback</span>
+
+发布策略、功能开关和回滚方案。
+
+<span class="gu">## 11. Verification Strategy</span>
+
+单元测试、契约测试、集成测试、验收测试。
+
+<span class="gu">## 12. Open Questions</span>
+
+尚未解决的技术问题。
+</pre></div>
+</div>
+<h2 id="section-33">3. 技术方案设计必须基于 L2 Context</h2>
+<p>这是 L2 与 L3 的关键连接点。</p>
+<figure class="diagram flow"><div class="tiles"><div>L2 · Existing Context：当前项目架构 / 已有模块职责 / 领域知识与规则 / 历史 ADR / 已有工程能力</div><div>L3 · Target Spec：新增业务目标 / 目标系统行为 / 新业务约束 / 验收标准 / 非功能要求</div></div><div class="arrow">↓</div><div class="node"><strong>Gap Analysis</strong><div class="desc">从当前系统到目标系统，需要发生哪些变化？</div></div><div class="arrow">↓</div><div class="node"><strong>Technical Design</strong><div class="desc">满足目标规格的最合理实施方案</div></div></figure>
+<p>如果没有 L2，AI 很容易根据通用编程知识提出一个理论上合理、但与当前企业架构不兼容的技术方案。</p>
+<p>因此，在技术设计阶段应该要求 AI 说明：</p>
+<p>设计依赖了哪些项目知识、复用了哪些已有能力、哪些约束限制了方案选择，以及是否需要修改已有架构决策。</p>
+<h2 id="section-34">4. KYB 重新提交的逻辑架构设计</h2>
+<figure class="diagram flow"><div class="node"><strong>KYB Resubmission Page</strong><div class="desc">表单展示 · 资料修改 · 提交流程</div></div><div class="arrow">↓</div><div class="tiles"><div>Form Controller：客户端草稿与表单状态</div><div>Application Query：服务端申请状态与版本</div></div><div class="arrow">↓</div><div class="node"><strong>Domain Layer</strong><div class="tiles"><div>Editable Field Policy</div><div>State Transition</div><div>Validation Rules</div><div>Submission Intent</div></div></div><div class="arrow">↓</div><div class="node"><strong>API Client</strong><div class="desc">请求契约 · 幂等键 · 错误码</div></div><div class="arrow">↓</div><div class="node"><strong>KYB Backend Service</strong><div class="tiles"><div>Authorization</div><div>Optimistic Concurrency</div><div>Idempotency</div><div>Transaction &amp; Audit</div></div></div><div class="arrow">↓</div><div class="node"><strong>Database</strong><div class="desc">Application · Version · Submission Record</div></div></figure>
+<p><em>前端领域层可以辅助交互校验，但不能替代服务端的授权、状态验证与业务一致性保障。</em></p>
+<h2 id="section-35">5. 使用时序图定义系统交互</h2>
+<figure class="diagram wide"><div class="scroll"><svg class="vector" role="img" viewbox="0 0 820 790" xmlns="http://www.w3.org/2000/svg"><defs><marker id="seqa" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker><marker id="seqg" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><rect fill="#8793a418" height="34" rx="5" stroke="#8793a4" width="130" x="17" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="82.0" y="29.0">User</text><path d="M82 42 V775" fill="none" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><rect fill="#8793a418" height="34" rx="5" stroke="#8793a4" width="130" x="220" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="285.0" y="29.0">Frontend</text><path d="M285 42 V775" fill="none" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><rect fill="#8793a418" height="34" rx="5" stroke="#8793a4" width="130" x="445" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="510.0" y="29.0">KYB Service</text><path d="M510 42 V775" fill="none" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><rect fill="#8793a418" height="34" rx="5" stroke="#8793a4" width="130" x="670" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="735.0" y="29.0">Database</text><path d="M735 42 V775" fill="none" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><rect fill="none" height="348" rx="4" stroke="#8793a4" width="600" x="200" y="347"></rect><rect fill="none" height="188" rx="4" stroke="#8793a4" width="575" x="215" y="500"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="221" y="362">alt Existing completed intent</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="221" y="455">else New submission intent</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="221" y="515">alt Conflict</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="221" y="608">else Success</text><path d="M82 76 H285" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="183.5" y="69">Edit rejected documents</text><path d="M285 112 H510" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="397.5" y="105">Query application</text><path d="M510 148 H285" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="397.5" y="141">Status, version, editable fields</text><path d="M82 184 H285" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="183.5" y="177">Resubmit</text><path d="M285 220 h66 v15 h-66" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="start" x="359" y="227">Validate and lock submission</text><path d="M285 256 H510" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="397.5" y="249">Resubmit(key, version, changes)</text><path d="M510 292 h66 v15 h-66" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="start" x="584" y="299">Check authorization</text><path d="M510 328 H735" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="622.5" y="321">Resolve idempotency key</text><path d="M735 390 H510" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="622.5" y="383">Stored result</text><path d="M510 426 H285" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="397.5" y="419">Replay previous result</text><path d="M510 483 H735" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="622.5" y="476">Atomic version/state check and update</text><path d="M735 545 H510" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="622.5" y="538">Update rejected</text><path d="M510 581 H285" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="397.5" y="574">409 Conflict</text><path d="M735 635 H510" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="622.5" y="628">Committed result</text><path d="M510 671 H285" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="397.5" y="664">Updated application</text><path d="M285 725 h66 v15 h-66" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="start" x="359" y="732">Refresh authoritative state</text><path d="M285 761 H82" fill="none" marker-end="url(#seqa)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="183.5" y="754">Display result</text></svg></div><figcaption>离线时序图预览；原 Mermaid 源码见下方。</figcaption></figure>
+<div class="codebox"><div class="codehead"><span>MERMAID</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>sequenceDiagram
+    participant U as User
+    participant F as Frontend
+    participant S as KYB Service
+    participant D as Database
+
+    U-&gt;&gt;F: Edit rejected documents
+    F-&gt;&gt;S: Query application
+    S--&gt;&gt;F: Status, version, editable fields
+
+    U-&gt;&gt;F: Resubmit
+    F-&gt;&gt;F: Validate and lock submission
+    F-&gt;&gt;S: Resubmit(key, version, changes)
+
+    S-&gt;&gt;S: Check authorization
+    S-&gt;&gt;D: Resolve idempotency key
+
+    alt Existing completed intent
+        D--&gt;&gt;S: Stored result
+        S--&gt;&gt;F: Replay previous result
+    else New submission intent
+        S-&gt;&gt;D: Atomic version/state check and update
+        alt Conflict
+            D--&gt;&gt;S: Update rejected
+            S--&gt;&gt;F: 409 Conflict
+        else Success
+            D--&gt;&gt;S: Committed result
+            S--&gt;&gt;F: Updated application
+        end
+    end
+
+    F-&gt;&gt;F: Refresh authoritative state
+    F--&gt;&gt;U: Display result
+</pre></div>
+</div>
+<p>这里最重要的技术细节是：</p>
+<p>对已经成功的同一提交意图，应在验证身份、权限和请求指纹后识别幂等重放，再处理新的状态及版本校验。否则，原请求成功后版本已经变化，合法的网络重试可能被错误判定为版本冲突。</p>
+<p>真正的实现还需要解决并发幂等键占用、事务边界和处理中请求的处理策略。</p>
+<p>这些重要的跨模块交互约束，通常比一张静态架构图更有价值。</p>
+<h2 id="section-36">6. Technical Design Review</h2>
+<p>企业应该建立技术设计审核标准。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>审核维度</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement Coverage</td>
+<td>方案是否覆盖全部适用需求？</td>
+</tr>
+<tr>
+<td>Architecture Fit</td>
+<td>是否符合当前项目架构？</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>是否存在不必要的复杂度？</td>
+</tr>
+<tr>
+<td>Reuse</td>
+<td>是否充分复用已有能力？</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>是否维护业务不变量？</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>是否影响历史数据及现有客户端？</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>是否存在越权、泄露与攻击风险？</td>
+</tr>
+<tr>
+<td>Testability</td>
+<td>方案能否被有效验证？</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>出现问题后是否能够恢复？</td>
+</tr>
+<tr>
+<td>Operability</td>
+<td>是否具备必要的监控和故障定位能力？</td>
+</tr>
+</tbody>
+</table></div>
+<p>高质量技术设计的目标不是让 AI 做更多技术决策，而是让重要技术决策具有明确依据和责任人。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-7">本章开头</a><a href="#chapter-8">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-8">八、建设模块六：Implementation Planning（实施计划与任务分解）</h1>
+<p>这是连接 Spec 和实际 Coding Agent 执行的桥梁。</p>
+<h2 id="section-37">1. 为什么不能将完整 Spec 直接交给 AI 实现？</h2>
+<p>对于简单需求，直接实现没有问题。</p>
+<p>对于复杂需求，一次性执行可能导致：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>深层原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一次修改大量文件</td>
+<td>缺少任务边界</td>
+</tr>
+<tr>
+<td>多个功能相互耦合</td>
+<td>缺少职责分解</td>
+</tr>
+<tr>
+<td>开发顺序不合理</td>
+<td>缺少依赖分析</td>
+</tr>
+<tr>
+<td>需求遗漏</td>
+<td>缺少需求与任务映射</td>
+</tr>
+<tr>
+<td>中断后不知道做到哪里</td>
+<td>缺少持久化实施计划</td>
+</tr>
+<tr>
+<td>测试集中在开发末期</td>
+<td>缺少阶段性验证</td>
+</tr>
+<tr>
+<td>不同工程师或 Agent 修改冲突</td>
+<td>缺少变更范围规划</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此 L3 应该建设可版本化的 Implementation Plan 与 Task List。</p>
+<h2 id="section-38">2. 三种任务分解方式</h2>
+<figure class="diagram"><div class="compare"><div class="node"><strong>Horizontal Slicing</strong><div class="desc">按技术层水平拆分</div><div class="node"><strong>数据库层</strong></div><div class="node"><strong>API 服务层</strong></div><div class="node"><strong>领域逻辑层</strong></div><div class="node"><strong>前端页面层</strong></div><div class="desc">便于专业分工，但可能到较晚阶段才完成业务验证。</div></div><div class="node"><strong>Vertical Slicing</strong><div class="desc">按业务能力垂直拆分</div><div class="tiles"><div>UI</div><div>API</div><div>DB</div></div><div class="desc">查看拒绝原因</div><div class="tiles"><div>UI</div><div>API</div><div>DB</div></div><div class="desc">修改可编辑资料</div><div class="tiles"><div>UI</div><div>API</div><div>DB</div></div><div class="desc">重新提交</div><div class="tiles"><div>UI</div><div>API</div><div>DB</div></div><div class="desc">异常恢复</div><div class="desc">每个切片形成可验证的业务能力，缩短反馈周期。</div></div></div></figure>
+<p>第三种方式是 Hybrid Slicing：先建设必需的共享基础能力，再以业务切片为主开展功能开发。</p>
+<p>在大部分 AI Coding 项目中，我更建议采用 Hybrid Slicing。</p>
+<p>纯粹按照技术层拆分，可能导致 AI 生成大量基础代码，却迟迟没有形成可验证的业务价值；完全按照业务切片拆分，又可能产生重复实现公共能力的问题。</p>
+<h2 id="section-39">3. Task Specification：任务级规格</h2>
+<p>一项可以交给 Coding Agent 的任务应该具有明确结构。</p>
+<div class="codebox"><div class="codehead"><span>YAML</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TASK-004</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Implement KYB resubmission API</span>
+
+<span class="nt">requirements</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FR-003</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FR-004</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BR-001</span>
+
+<span class="nt">design_ref</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DESIGN-KYB-001</span>
+
+<span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TASK-001</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TASK-002</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TASK-003</span>
+
+<span class="nt">scope</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">allowed_paths</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">services/kyb/src/application/</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">services/kyb/tests/</span>
+
+<span class="nt">deliverables</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">resubmission-service</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">integration-tests</span>
+
+<span class="nt">acceptance</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AC-004</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AC-005</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AC-006</span>
+
+<span class="nt">verification</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">run_resubmission_integration_tests</span>
+
+<span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pending</span>
+</pre></div>
+</div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>任务字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>唯一识别与追踪</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>说明任务实现哪些需求</td>
+</tr>
+<tr>
+<td>Design Reference</td>
+<td>明确遵循的技术方案</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>说明前置条件</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>控制修改范围</td>
+</tr>
+<tr>
+<td>Deliverables</td>
+<td>定义工程产物</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>定义完成标准</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>定义验证方法</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>记录当前进度</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是一份企业自定义任务格式，不是通用行业协议。</p>
+<p>其中路径约束在 L3 主要用于指导与审核。若要实现强制文件访问控制，仍需使用工具权限或运行环境约束，不能单靠 YAML。</p>
+<h2 id="section-40">4. Task DAG：任务依赖关系</h2>
+<figure class="diagram"><svg class="vector" role="img" viewbox="0 0 350 375" xmlns="http://www.w3.org/2000/svg"><defs><marker id="daga" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker><marker id="dagg" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><rect fill="#8793a418" height="45" rx="5" stroke="#8793a4" width="138" x="106" y="5"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="21">T001</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="36">数据与接口契约</text><rect fill="#8793a418" height="45" rx="5" stroke="#8793a4" width="138" x="12" y="83"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="81.0" y="99">T002</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="81.0" y="114">领域规则与测试</text><rect fill="#8793a418" height="45" rx="5" stroke="#8793a4" width="138" x="200" y="83"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="269.0" y="99">T003</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="269.0" y="114">数据迁移与约束</text><rect fill="#8793a418" height="45" rx="5" stroke="#8793a4" width="138" x="106" y="161"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="177">T004</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="192">后端提交服务</text><rect fill="#8793a418" height="45" rx="5" stroke="#8793a4" width="138" x="12" y="239"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="81.0" y="255">T005</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="81.0" y="270">前端表单与状态</text><rect fill="#8793a418" height="45" rx="5" stroke="#8793a4" width="138" x="200" y="239"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="269.0" y="255">T006</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="269.0" y="270">API 契约验证</text><rect fill="#16857918" height="45" rx="5" stroke="#168579" width="138" x="106" y="317"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="333">T007</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="348">E2E 与完整验收</text><path d="M175 50 V66 H81 V83" fill="none" marker-end="url(#daga)" stroke="#8793a4" stroke-width="1.4"></path><path d="M175 50 V66 H269 V83" fill="none" marker-end="url(#daga)" stroke="#8793a4" stroke-width="1.4"></path><path d="M81 128 V144 H175 V161" fill="none" marker-end="url(#daga)" stroke="#8793a4" stroke-width="1.4"></path><path d="M269 128 V144 H175 V161" fill="none" marker-end="url(#daga)" stroke="#8793a4" stroke-width="1.4"></path><path d="M175 206 V222 H81 V239" fill="none" marker-end="url(#daga)" stroke="#8793a4" stroke-width="1.4"></path><path d="M175 206 V222 H269 V239" fill="none" marker-end="url(#daga)" stroke="#8793a4" stroke-width="1.4"></path><path d="M81 284 V300 H175 V317" fill="none" marker-end="url(#daga)" stroke="#8793a4" stroke-width="1.4"></path><path d="M269 284 V300 H175 V317" fill="none" marker-end="url(#daga)" stroke="#8793a4" stroke-width="1.4"></path></svg><figcaption>示例采用较保守的依赖顺序。接口契约稳定后，前端也可以基于 Mock 提前开发，具体并行关系由技术方案决定。</figcaption></figure>
+<p>任务 DAG 的意义是把原本隐含在工程师脑海中的执行顺序转化为明确的工程信息。</p>
+<p>L3 阶段不需要开发 DAG 调度引擎，可以通过 Markdown、YAML、Jira 任务关系或者 Mermaid 管理依赖。</p>
+<h2 id="section-41">5. 任务粒度的判断标准</h2>
+<p>一项好的 AI Coding Task 应当尽量满足以下条件：</p>
+<ul>
+<li>具有单一、清晰的工程目标。</li>
+<li>具有明确的输入和依赖。</li>
+<li>修改范围可以被理解与审核。</li>
+<li>具有独立的完成标准。</li>
+<li>能够执行阶段性验证。</li>
+<li>不需要大量未经确认的临时业务决策。</li>
+<li>完成后能够形成清晰的 Git Diff 或工程产物。</li>
+</ul>
+<p>不需要根据 Token 数量或者代码行数机械拆分任务。</p>
+<p>真正的拆分依据是业务内聚性、认知复杂度、依赖关系和可验证性。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-8">本章开头</a><a href="#chapter-9">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-9">九、建设模块七：Spec-driven Development 工具与操作流程</h1>
+<p>在明确需求工程、Spec 标准、技术设计和任务分解方法之后，就可以研究如何通过实际工具将这些能力落地。</p>
+<h2 id="section-42">1. 工业界具有代表性的 SDD 工具</h2>
+<figure class="diagram"><div class="grid"><div class="node"><strong>GitHub Spec Kit</strong><div class="desc">工具无关的规格驱动开发工具包</div><div class="desc">通过 Constitution、Spec、Plan、Tasks 等工程产物组织 AI 开发，并提供一致性分析和实现收敛等辅助能力。</div><div class="desc">适合希望统一企业 SDD 规范，以及跨 Coding Agent 复用规格方法的团队。</div><div class="desc"><a href="https://github.com/github/spec-kit" rel="noopener noreferrer" target="_blank">官方仓库</a></div></div><div class="node"><strong>Kiro</strong><div class="desc">内置规格驱动开发能力的 AI 开发工具</div><div class="desc">将需求、技术设计、任务计划和开发执行集成在产品中，支持 EARS 等结构化需求表达。</div><div class="desc">适合希望快速体验完整 Spec 驱动开发过程的团队。</div><div class="desc"><a href="https://kiro.dev/docs/specs/" rel="noopener noreferrer" target="_blank">官方文档</a></div></div><div class="node"><strong>OpenSpec</strong><div class="desc">轻量、增量式规格驱动开发</div><div class="desc">将当前系统规格与本次变更规格分离，支持通过 Delta Spec 描述新增、修改和删除的需求。</div><div class="desc">尤其适合持续迭代已有业务系统、维护遗留代码的团队。</div><div class="desc"><a href="https://github.com/Fission-AI/OpenSpec" rel="noopener noreferrer" target="_blank">官方仓库</a></div></div><div class="node"><strong>Custom SDD Toolkit</strong><div class="desc">企业自定义轻量工具包</div><div class="desc">通过 Markdown、YAML、Git、Skills 和少量脚本实现企业自己的 Spec、Design、Tasks、Tests 和需求追踪标准。</div><div class="desc">适合已有成熟研发规范，希望保持工具中立和最小迁移成本的公司。</div></div></div></figure>
+<p>这些 AI 原生工具是正在发展的工业实践，不能等同于已经历数十年验证的传统需求工程标准。</p>
+<p>其基础思想相对成熟，但具体工具能力、工作方式和收益仍需企业自行评估。</p>
+<h2 id="section-43">2. GitHub Spec Kit 深度拆解</h2>
+<p>Spec Kit 的核心思想是将规格从临时辅助文档提升为开发过程中的关键工程产物。</p>
+<p>官方工具支持建立项目原则、编写功能规格、澄清需求、制定计划、生成任务、跨文档分析、实施开发及最终一致性检查。 <a href="https://github.com/github/spec-kit" rel="noopener noreferrer" target="_blank">官方仓库</a></p>
+<h3 id="section-44">Spec Kit 工程流程</h3>
+<figure class="diagram flow"><div class="node"><strong>01 · Constitution</strong><div class="desc">建立项目工程原则与不可随意改变的约束</div></div><div class="arrow">↓</div><div class="node"><strong>02 · Specify</strong><div class="desc">从业务意图生成需求规格</div></div><div class="arrow">↓</div><div class="node"><strong>03 · Clarify</strong><div class="desc">发现并解决需求歧义</div></div><div class="arrow">↓</div><div class="node"><strong>04 · Plan</strong><div class="desc">基于规格与项目上下文制定技术设计</div></div><div class="arrow">↓</div><div class="node"><strong>05 · Tasks</strong><div class="desc">将设计分解为可执行任务</div></div><div class="arrow">↓</div><div class="node"><strong>06 · Analyze</strong><div class="desc">分析规格、设计和任务之间的一致性</div></div><div class="arrow">↓</div><div class="node"><strong>07 · Implement</strong><div class="desc">按照任务与规格执行开发</div></div><div class="arrow">↓</div><div class="node"><strong>08 · Converge</strong><div class="desc">检查实现是否与规格、计划和任务收敛</div></div></figure>
+<p>部分检查与澄清步骤可以按风险裁剪。关键业务不应为了简化流程而跳过必要的需求确认与验收。</p>
+<h3 id="section-45">典型工程资产结构</h3>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>repository/
+├── .specify/
+│   ├── memory/
+│   │   └── constitution.md
+│   ├── templates/
+│   └── scripts/
+│
+├── specs/
+│   └── 001-kyb-resubmission/
+│       ├── spec.md
+│       ├── plan.md
+│       ├── research.md
+│       ├── data-model.md
+│       ├── contracts/
+│       ├── quickstart.md
+│       └── tasks.md
+│
+└── src/
+</pre></div>
+</div>
+<p>不同版本、配置和 Agent 集成方式可能生成不同目录与文件，以上是概念性结构。</p>
+<h3 id="section-46">实际使用方式</h3>
+<p>以常见的 slash-command 模式为例：</p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>/speckit.constitution
+
+建立项目质量、架构、安全及测试原则。
+要求所有关键业务功能具有可验证的验收标准。
+</pre></div>
+</div>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>/speckit.specify
+
+实现 KYB 认证拒绝后的重新提交功能。
+仅允许授权用户修改符合规则的资料。
+必须覆盖权限、并发、异常恢复和幂等场景。
+</pre></div>
+</div>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>/speckit.clarify
+</pre></div>
+</div>
+<p>澄清后，人工确认尚未决定的业务规则。</p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>/speckit.plan
+
+沿用现有 React、TypeScript、TanStack Query、
+API Client 和 domain-kyb 模块。
+后端使用事务与乐观并发控制保障一致性。
+</pre></div>
+</div>
+<p>随后执行：</p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>/speckit.tasks
+/speckit.analyze
+/speckit.implement
+/speckit.converge
+</pre></div>
+</div>
+<p>当前 Spec Kit 的不同集成方式可能采用 <code>/speckit-...</code> 或 <code>/speckit....</code> 等命令形式，因此实际操作应以安装版本生成的命令为准。 <a href="https://github.com/github/spec-kit" rel="noopener noreferrer" target="_blank">官方仓库</a></p>
+<p>特别注意，Spec Kit 官方任务模板的默认行为并不意味着每次都会自动生成测试任务。企业如果将测试视为必需，应在 Constitution 和功能规格中明确要求，并在 Tasks 和最终验收中检查。 <a href="https://github.com/github/spec-kit" rel="noopener noreferrer" target="_blank">官方仓库</a></p>
+<h3 id="section-47">Constitution 与 L2 AGENTS.md 的区别</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constitution</td>
+<td>项目长期工程原则与设计治理约束</td>
+</tr>
+<tr>
+<td>AGENTS.md</td>
+<td>Agent 工作说明、知识导航及开发规则</td>
+</tr>
+<tr>
+<td>Spec</td>
+<td>本次变更的业务需求与行为</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>本次变更的技术设计与实施方式</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td>本次变更的工作分解</td>
+</tr>
+</tbody>
+</table></div>
+<p>Constitution 与 AGENTS.md 有一定重叠，但没有必要重复维护同一规则。</p>
+<p>可以让 Constitution 引用已有工程原则，AGENTS.md 则负责告诉 Agent 如何查阅和遵循它。</p>
+<h2 id="section-48">3. Kiro 的规格驱动模式</h2>
+<p>Kiro 的核心产物可以概括为三类文件：</p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>.kiro/
+├── steering/
+│   └── ...
+└── specs/
+    └── kyb-resubmission/
+        ├── requirements.md
+        ├── design.md
+        └── tasks.md
+</pre></div>
+</div>
+<figure class="diagram flow"><div class="node"><strong>Requirements</strong><div class="desc">用户故事、功能需求、EARS 验收条件</div></div><div class="arrow">↓</div><div class="node"><strong>Design</strong><div class="desc">架构、组件、接口、数据模型与验证设计</div></div><div class="arrow">↓</div><div class="node"><strong>Tasks</strong><div class="desc">任务步骤、需求引用和开发进度</div></div><div class="arrow">↓</div><div class="node"><strong>Implementation</strong><div class="desc">根据任务列表实施开发</div></div></figure>
+<p>Kiro 还支持不同的规格生成方式，例如 Requirements-first 与 Design-first，以及较轻量的 Quick Spec。 <a href="https://kiro.dev/docs/specs/" rel="noopener noreferrer" target="_blank">官方文档</a></p>
+<p>对于新功能开发，通常可以采用 Requirements-first；对于以明确技术目标为起点的架构迁移或重构，可以评估 Design-first。</p>
+<p>Quick Spec 降低了交互成本，但关键业务仍然需要明确的人工审核和决策确认。</p>
+<h2 id="section-49">4. OpenSpec 的增量规格思想</h2>
+<p>对于长期维护的大型企业项目，最重要的问题往往不是从零生成一个完整系统，而是：</p>
+<p><strong>如何在已有系统中安全地修改某一项业务能力？</strong></p>
+<p>OpenSpec 将规格划分为当前系统规格与本次变更规格，并通过归档等机制保存变更历史、将已完成的增量合入主规格。 <a href="https://github.com/Fission-AI/OpenSpec" rel="noopener noreferrer" target="_blank">官方仓库</a></p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>openspec/
+├── specs/
+│   ├── kyc/
+│   │   └── spec.md
+│   └── kyb/
+│       └── spec.md
+│
+└── changes/
+    ├── kyb-resubmission/
+    │   ├── proposal.md
+    │   ├── design.md
+    │   ├── tasks.md
+    │   └── specs/
+    │       └── kyb/
+    │           └── spec.md
+    │
+    └── archive/
+</pre></div>
+</div>
+<figure class="diagram flow"><div class="node"><strong>Current Specification</strong><div class="desc">当前系统已确认的行为</div></div><div class="arrow">+</div><div class="node"><strong>Delta Specification</strong><div class="tiles"><div>ADDED · 新增</div><div>MODIFIED · 修改</div><div>REMOVED · 删除</div></div></div><div class="arrow">↓</div><div class="node"><strong>Implement &amp; Verify</strong><div class="desc">完成并确认本次变更</div></div><div class="arrow">↓</div><div class="node"><strong>Updated Specification</strong><div class="desc">更新后的当前系统规格 + 历史变更记录</div></div></figure>
+<p>一个简化的 Delta Spec 可以写成：</p>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="gu">## ADDED Requirements</span>
+
+<span class="gu">### Requirement: Version conflict detection</span>
+
+The system SHALL reject a resubmission
+when the expected version is outdated.
+
+<span class="gu">#### Scenario: Stale application version</span>
+
+<span class="k">-</span><span class="w"> </span>GIVEN the loaded version is 3
+<span class="k">-</span><span class="w"> </span>AND the current version is 4
+<span class="k">-</span><span class="w"> </span>WHEN the applicant resubmits
+<span class="k">-</span><span class="w"> </span>THEN the system reports a version conflict
+
+<span class="gu">## MODIFIED Requirements</span>
+
+<span class="gu">### Requirement: Application submission eligibility</span>
+
+The system SHALL allow resubmission
+only under approved amendment conditions.
+</pre></div>
+</div>
+<p>正式使用 OpenSpec 时，修改项应该保留该项需求完整的目标行为与必要场景，避免归并过程中遗漏原有规则。</p>
+<h2 id="section-50">5. 四种方案如何选型？</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>Spec Kit</th>
+<th>Kiro</th>
+<th>OpenSpec</th>
+<th>自定义方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心定位</td>
+<td>通用 SDD 工具包</td>
+<td>集成式 AI 开发工具</td>
+<td>增量规格管理</td>
+<td>企业内部标准</td>
+</tr>
+<tr>
+<td>主要优势</td>
+<td>产物体系、开发阶段较完整</td>
+<td>使用门槛相对低</td>
+<td>适合已有系统持续变更</td>
+<td>灵活、工具中立</td>
+</tr>
+<tr>
+<td>需求表达</td>
+<td>Markdown 等结构化规格</td>
+<td>EARS 等</td>
+<td>Requirement + Scenario</td>
+<td>企业自行定义</td>
+</tr>
+<tr>
+<td>技术设计</td>
+<td>Plan 等产物</td>
+<td>Design</td>
+<td>Design</td>
+<td>RFC / Design</td>
+</tr>
+<tr>
+<td>已有项目适配</td>
+<td>支持</td>
+<td>支持</td>
+<td>强调增量变更</td>
+<td>取决于建设方案</td>
+</tr>
+<tr>
+<td>规格生命周期</td>
+<td>支持不同持久化模式</td>
+<td>以功能 Spec 为主</td>
+<td>主规格 + Delta + Archive</td>
+<td>自行设计</td>
+</tr>
+<tr>
+<td>自定义能力</td>
+<td>较强</td>
+<td>受产品机制影响</td>
+<td>较灵活</td>
+<td>最高，但有维护成本</td>
+</tr>
+<tr>
+<td>推荐使用</td>
+<td>企业统一标准试点</td>
+<td>快速体验</td>
+<td>遗留系统、业务迭代</td>
+<td>已有成熟研发基础的组织</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里是基于工具定位的定性对比，不是同一数据集下的性能基准测试。</p>
+<p>我的选型建议是：</p>
+<p>对于从零学习完整 SDD 方法，优先实践 Spec Kit；对于长期维护的 KYC、KYB、交易平台等既有业务系统，重点研究 OpenSpec 的 Delta Specification；如果希望尽快体验产品化的 Spec 开发流程，可以使用 Kiro。</p>
+<p>而企业真正建设时，应当把规格资产与工程原则视为主体，工具只是承载方式。</p>
+<h2 id="section-51">6. L3 标准开发 SOP</h2>
+<p>无论采用哪种工具，都可以采用统一的人工主导研发操作流程。</p>
+<figure class="diagram flow"><div class="node"><strong>01 · Intent</strong><div class="desc">明确原始业务目标</div><div class="desc">阶段产物：Issue / PRD</div></div><div class="arrow">↓</div><div class="node"><strong>02 · Discover &amp; Clarify</strong><div class="desc">分析项目上下文，确认需求规则</div><div class="desc">阶段产物：Confirmed Requirements</div></div><div class="arrow">↓</div><div class="node"><strong>03 · Specify</strong><div class="desc">编写功能规格与验收条件</div><div class="desc">阶段产物：spec.md</div></div><div class="arrow">↓ Gate A · 需求确认</div><div class="node"><strong>04 · Design</strong><div class="desc">制定技术设计与影响分析</div><div class="desc">阶段产物：design.md</div></div><div class="arrow">↓</div><div class="node"><strong>05 · Plan</strong><div class="desc">拆解可执行任务与依赖</div><div class="desc">阶段产物：tasks.md</div></div><div class="arrow">↓ Gate B · 设计与任务确认</div><div class="node"><strong>06 · Implement</strong><div class="desc">按 L1 SOP 完成代码和测试</div><div class="desc">阶段产物：Code Diff</div></div><div class="arrow">↓</div><div class="node"><strong>07 · Verify &amp; Validate</strong><div class="desc">独立验证规格与业务目标</div><div class="desc">阶段产物：Acceptance Evidence</div></div><div class="arrow">↓</div><div class="node"><strong>08 · Review &amp; Close</strong><div class="desc">人工审核、提交、归档并更新知识</div><div class="desc">阶段产物：PR + Updated Knowledge</div></div></figure>
+<p>这里的两个 Gate 可以由团队人工实施，也可以复用现有审批机制。</p>
+<p>不需要提前建设 L4 工作流调度器。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-9">本章开头</a><a href="#chapter-10">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-10">十、建设模块八：Spec-driven Verification（规格驱动的质量验证）</h1>
+<p>这是整个 L3 最重要的工程模块之一。</p>
+<p>如果企业只建设 Spec 的生成能力，而没有建立以 Spec 为依据的验证能力，那么 Spec-driven Coding 很容易退化成 Document-driven Coding。</p>
+<h2 id="section-52">1. 从代码测试转向规格验证</h2>
+<p>传统 AI Coding 中常见的质量保障过程：</p>
+<figure class="diagram flow"><div class="node"><strong>AI 理解 Prompt</strong></div><div class="arrow">↓</div><div class="node"><strong>AI 生成代码</strong></div><div class="arrow">↓</div><div class="node"><strong>AI 根据代码生成测试</strong></div><div class="arrow">↓</div><div class="node"><strong>测试全部通过</strong><div class="desc">但可能没有验证真实业务意图</div></div></figure>
+<p>L3 推荐的验证结构：</p>
+<figure class="diagram flow"><div class="node"><strong>Approved Specification</strong><div class="desc">已确认的业务规则与验收标准</div></div><div class="arrow">↓</div><div class="tiles"><div>Implementation：根据规格生成实现代码</div><div>Acceptance Tests：根据规格生成独立验收标准</div></div><div class="arrow">↓</div><div class="node"><strong>Execute Verification</strong><div class="desc">检查实际行为是否符合预先确认的规格</div></div><div class="arrow">↓</div><div class="node"><strong>Acceptance Evidence</strong><div class="desc">可以追溯到具体需求的验证证据</div></div></figure>
+<p>这体现了一个关键原则：</p>
+<p><strong>用于判断软件是否正确的标准，不应该完全由软件实现本身产生。</strong></p>
+<p>在 AI Coding 环境中，尤其需要防止实现代码与测试代码共享同一个错误假设。</p>
+<h2 id="section-53">2. TDD、BDD、ATDD、SDD 的区别与关系</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>全称</th>
+<th>核心驱动力</th>
+<th>主要作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TDD</td>
+<td>Test-driven Development</td>
+<td>开发级测试</td>
+<td>约束代码行为和设计</td>
+</tr>
+<tr>
+<td>BDD</td>
+<td>Behavior-driven Development</td>
+<td>业务行为</td>
+<td>建立跨角色共同理解</td>
+</tr>
+<tr>
+<td>ATDD</td>
+<td>Acceptance Test-driven Development</td>
+<td>验收测试</td>
+<td>先明确交付标准再开发</td>
+</tr>
+<tr>
+<td>SDD</td>
+<td>Spec-driven Development</td>
+<td>软件规格</td>
+<td>组织需求、设计、实施与验证</td>
+</tr>
+</tbody>
+</table></div>
+<p>它们并不是相互替代的四套方法。</p>
+<figure class="diagram"><div class="node nest"><strong>SDD · 整体研发模式</strong><div class="node"><strong>BDD · 业务行为发现与表达</strong><div class="desc">共同定义规则、行为、具体实例</div></div><div class="node"><strong>ATDD · 功能验收标准先行</strong><div class="desc">确认用户需求如何被验证</div></div><div class="node"><strong>TDD · 实现级测试与设计反馈</strong><div class="desc">Red → Green → Refactor</div></div></div></figure>
+<p><em>逻辑组合示意，并非这些软件开发方法的严格包含关系。</em></p>
+<p>L3 最适合的组合是：</p>
+<p>在需求阶段利用 BDD 和实例化需求发现真实业务规则，在开发之前确定 ATDD 验收标准，在实际编码阶段按需采用 TDD。</p>
+<h2 id="section-54">3. 软件工业中的 V-Model 思想</h2>
+<p>传统软件工程中的 V-Model 强调需求和设计阶段与对应验证活动之间的映射。</p>
+<p>这项思想可以直接应用于 AI Coding。</p>
+<figure class="diagram"><svg class="vector" role="img" viewbox="0 0 350 286" xmlns="http://www.w3.org/2000/svg"><defs><marker id="vma" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker><marker id="vmg" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><rect fill="#647caa18" height="33" rx="5" stroke="#647caa" width="110" x="4" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="59.0" y="28.5">业务需求</text><rect fill="#16857918" height="33" rx="5" stroke="#168579" width="110" x="236" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="291.0" y="28.5">用户验收测试</text><path d="M114 24 H236" fill="none" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><path d="M59 41 L78 64" fill="none" marker-end="url(#vma)" stroke="#8793a4" stroke-width="1.4"></path><path d="M272 64 L291 41" fill="none" marker-end="url(#vma)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#647caa18" height="33" rx="5" stroke="#647caa" width="110" x="23" y="64"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="78.0" y="84.5">功能规格</text><rect fill="#16857918" height="33" rx="5" stroke="#168579" width="110" x="217" y="64"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="272.0" y="84.5">系统行为测试</text><path d="M133 80 H217" fill="none" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><path d="M78 97 L97 120" fill="none" marker-end="url(#vma)" stroke="#8793a4" stroke-width="1.4"></path><path d="M253 120 L272 97" fill="none" marker-end="url(#vma)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#647caa18" height="33" rx="5" stroke="#647caa" width="110" x="42" y="120"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="97.0" y="140.5">架构设计</text><rect fill="#16857918" height="33" rx="5" stroke="#168579" width="110" x="198" y="120"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="253.0" y="140.5">集成与契约测试</text><path d="M152 136 H198" fill="none" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><path d="M97 153 L116 176" fill="none" marker-end="url(#vma)" stroke="#8793a4" stroke-width="1.4"></path><path d="M234 176 L253 153" fill="none" marker-end="url(#vma)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#647caa18" height="33" rx="5" stroke="#647caa" width="110" x="61" y="176"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="116.0" y="196.5">详细设计</text><rect fill="#16857918" height="33" rx="5" stroke="#168579" width="110" x="179" y="176"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="234.0" y="196.5">单元测试</text><path d="M171 192 H179" fill="none" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.4"></path><rect fill="#16857918" height="40" rx="5" stroke="#168579" width="110" x="120" y="238"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="262.0">代码实现</text><path d="M116 209 L150 238" fill="none" marker-end="url(#vma)" stroke="#8793a4" stroke-width="1.4"></path><path d="M200 238 L234 209" fill="none" marker-end="url(#vma)" stroke="#8793a4" stroke-width="1.4"></path></svg><figcaption>需求与验证相对应，设计与验证相对应。这里借鉴 V-Model 的验证映射思想，并不要求采用瀑布式开发流程。</figcaption></figure>
+<p>在敏捷研发过程中，每个功能切片仍然可以反复经历需求确认、设计、实现和验证。</p>
+<h2 id="section-55">4. 规格与测试类型的映射</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>规格类型</th>
+<th>验证方式</th>
+<th>推荐技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务规则</td>
+<td>参数化单元测试</td>
+<td>Vitest、Jest</td>
+</tr>
+<tr>
+<td>领域状态机</td>
+<td>状态转换测试</td>
+<td>Vitest、XState 测试工具</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td>Schema Validation</td>
+<td>Zod、Ajv</td>
+</tr>
+<tr>
+<td>HTTP 接口</td>
+<td>契约测试</td>
+<td>OpenAPI Validator、Pact</td>
+</tr>
+<tr>
+<td>用户行为</td>
+<td>E2E / Acceptance Test</td>
+<td>Playwright、Cucumber</td>
+</tr>
+<tr>
+<td>数据一致性</td>
+<td>数据库集成测试</td>
+<td>Testcontainers</td>
+</tr>
+<tr>
+<td>并发与幂等</td>
+<td>并发集成测试</td>
+<td>测试框架 + 真实数据库</td>
+</tr>
+<tr>
+<td>通用业务性质</td>
+<td>Property-based Test</td>
+<td>fast-check、Hypothesis</td>
+</tr>
+<tr>
+<td>性能要求</td>
+<td>压力与性能测试</td>
+<td>k6、Lighthouse 等</td>
+</tr>
+<tr>
+<td>安全要求</td>
+<td>安全扫描及专项测试</td>
+<td>Semgrep、SAST、DAST 等</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pact 的成熟实践是让 API 消费者表达实际交互需求，并在 API 提供者侧验证这些交互是否得到满足。 <a href="https://docs.pact.io/" rel="noopener noreferrer" target="_blank">Pact Documentation</a></p>
+<p>而 Playwright 官方最佳实践强调对用户可观察的实际行为进行测试，而不是过度依赖组件内部实现细节。 <a href="https://playwright.dev/docs/best-practices" rel="noopener noreferrer" target="_blank">Playwright Best Practices</a></p>
+<h2 id="section-56">5. Spec → Test 的实际代码示例</h2>
+<p>假设已经确认如下规格：</p>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>FR-004:
+系统不得使用过期版本覆盖最新申请资料。
+
+AC-005:
+当客户端提交版本 3，而数据库当前版本为 4 时，
+必须返回版本冲突，且数据库版本与资料保持不变。
+</pre></div>
+</div>
+<p>可以将其映射为服务端集成测试：</p>
+<div class="codebox"><div class="codehead"><span>TYPESCRIPT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="nx">describe</span><span class="p">(</span><span class="s1">'KYB resubmission'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s1">'[AC-005] rejects a stale application version'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">application</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fixtures</span><span class="p">.</span><span class="nx">createApplication</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s1">'AMENDING'</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">version</span><span class="o">:</span><span class="w"> </span><span class="kt">4</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">documentId</span><span class="o">:</span><span class="w"> </span><span class="s1">'current-document'</span><span class="p">,</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">submitAsAuthorizedApplicant</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">applicationId</span><span class="o">:</span><span class="w"> </span><span class="kt">application.id</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">expectedVersion</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">idempotencyKey</span><span class="o">:</span><span class="w"> </span><span class="s1">'intent-001'</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">changes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">documentId</span><span class="o">:</span><span class="w"> </span><span class="s1">'new-document'</span><span class="p">,</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">409</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">code</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="s1">'KYB_VERSION_CONFLICT'</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">stored</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">repository</span><span class="p">.</span><span class="nx">findById</span><span class="p">(</span><span class="nx">application</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">stored</span><span class="p">.</span><span class="nx">version</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">4</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">stored</span><span class="p">.</span><span class="nx">documentId</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="s1">'current-document'</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>这里不仅检查接口返回结果，还检查数据库状态是否保持不变。</p>
+<p>对于并发控制和数据一致性需求，只验证 HTTP 返回成功或失败往往是不够的。</p>
+<p>上述代码是示例，依赖项目内的测试 Fixtures、Repository 和 API 测试封装，并非开箱即用的完整测试程序。</p>
+<h2 id="section-57">6. Property-based Testing：验证业务不变量</h2>
+<p>假设我们希望证明：</p>
+<blockquote>
+<p>无论使用哪些申请状态、权限组合和提交版本，只要当前申请状态非法，就不能执行新的业务提交。</p>
+</blockquote>
+<p>除了手工编写有限个测试案例，还可以通过 fast-check 生成大量输入组合。</p>
+<div class="codebox"><div class="codehead"><span>TYPESCRIPT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="nx">fc</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'fast-check'</span><span class="p">;</span>
+
+<span class="nx">fc</span><span class="p">.</span><span class="nx">assert</span><span class="p">(</span>
+<span class="w">  </span><span class="nx">fc</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">fc</span><span class="p">.</span><span class="nx">constantFrom</span><span class="p">(</span>
+<span class="w">      </span><span class="s1">'DRAFT'</span><span class="p">,</span>
+<span class="w">      </span><span class="s1">'SUBMITTED'</span><span class="p">,</span>
+<span class="w">      </span><span class="s1">'UNDER_REVIEW'</span><span class="p">,</span>
+<span class="w">      </span><span class="s1">'APPROVED'</span><span class="p">,</span>
+<span class="w">      </span><span class="s1">'REJECTED'</span><span class="p">,</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">    </span><span class="nx">fc</span><span class="p">.</span><span class="kt">boolean</span><span class="p">(),</span>
+<span class="w">    </span><span class="nx">fc</span><span class="p">.</span><span class="nx">integer</span><span class="p">({</span><span class="w"> </span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="kt">100</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">    </span><span class="p">(</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">authorized</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">canResubmit</span><span class="p">({</span>
+<span class="w">        </span><span class="nx">status</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">authorized</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">expectedVersion</span><span class="o">:</span><span class="w"> </span><span class="kt">version</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">currentVersion</span><span class="o">:</span><span class="w"> </span><span class="kt">version</span><span class="p">,</span>
+<span class="w">      </span><span class="p">});</span>
+
+<span class="w">      </span><span class="nx">expect</span><span class="p">(</span><span class="nx">result</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">),</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>此示例基于前面的教学状态机：只有 <code>AMENDING</code> 状态允许重新提交，因此其他状态必须被拒绝。</p>
+<p>实际测试还应加入 AMENDING 的合法与非法权限组合，避免一个永远返回 <code>false</code> 的错误实现通过所有测试。</p>
+<p>属性测试的价值，是将规格中的一般性性质转化为可反复验证的约束，而不是试图枚举所有可能输入。</p>
+<h2 id="section-58">7. 防止 Agent 修改验收标准来迎合实现</h2>
+<p>这是 AI Coding 特有的一项重要治理要求。</p>
+<figure class="diagram"><div class="compare"><div class="node"><strong>不可靠模式</strong><div class="node"><strong>代码实现失败</strong></div><div class="arrow">↓</div><div class="node"><strong>修改预期结果</strong></div><div class="arrow">↓</div><div class="node"><strong>跳过失败测试</strong></div><div class="arrow">↓</div><div class="node"><strong>测试通过</strong></div> <div class="desc">验证标准随着错误实现发生漂移。</div></div><div class="node"><strong>推荐模式</strong><div class="node"><strong>代码实现失败</strong></div><div class="arrow">↓</div><div class="node"><strong>分析失败证据</strong></div><div class="arrow">↓</div><div class="node"><strong>修复实现或申请规格变更</strong></div><div class="arrow">↓</div><div class="node"><strong>按批准标准重新验证</strong></div> <div class="desc">实现必须满足独立确认的验收条件。</div></div></div></figure>
+<p>企业可以采用以下实践：对关键验收测试设立独立 Reviewer，通过 CODEOWNERS 管理重要规格及测试目录的审核权限，使用隐藏或独立维护的高风险验收用例，并禁止普通 Agent 自行调整合格标准。</p>
+<p>如果测试本身确实存在错误，则可以修改，但必须说明证据及原因，并经过适用的审核流程。</p>
+<h2 id="section-59">8. Generator–Evaluator 职责分离</h2>
+<p>Anthropic 在《Harness Design for Long-running Application Development》中研究了 Planner、Generator、Evaluator 的职责划分。 <a href="https://www.anthropic.com/research/harness-design-long-running-apps" rel="noopener noreferrer" target="_blank">原文</a></p>
+<p>在 L3 阶段，可以先借鉴这一思想，而不建设自动化多 Agent 系统。</p>
+<figure class="diagram"><div class="node"><strong>Approved Spec + Design</strong></div><div class="arrow">↓</div><div class="compare"><div class="node"><strong>Generator</strong><div class="desc">编码实现者</div><div class="desc">实现功能</div><div class="desc">编写开发级测试</div><div class="desc">修复已发现缺陷</div></div><div class="node"><strong>Evaluator</strong><div class="desc">独立验证者</div><div class="desc">检查规格覆盖</div><div class="desc">执行验收验证</div><div class="desc">识别缺失及偏差</div></div></div><svg class="vector" viewbox="0 0 320 49"><path d="M80 3 V17 H240 V3 M235 9 L240 3 L245 9" fill="none" stroke="#8793a4"></path><text fill="currentColor" font-size="10" text-anchor="middle" x="160" y="12">Code Diff + Test Evidence</text><path d="M240 20 V43 H80 V25 M75 31 L80 25 L85 31" fill="none" stroke="#c66a55" stroke-dasharray="4 3"></path><text fill="#c66a55" font-size="10" text-anchor="middle" x="160" y="36">不符合规格 → 修复</text></svg><div class="node"><strong>Human Acceptance</strong><div class="desc">业务与工程负责人最终确认</div></div></figure>
+<p>例如，使用 Claude Code 进行实现，再开启独立的 Codex 会话根据 Spec 和 Git Diff 进行审核；或者使用同一个工具的独立会话。</p>
+<p>重要的是验证职责和验收依据相对独立，而不是必须使用不同模型。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-10">本章开头</a><a href="#chapter-11">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-11">十一、建设模块九：Requirements Traceability &amp; Spec Governance</h1>
+<p>规格一旦进入真实研发过程，便不再是一份静态文档。</p>
+<p>它需要具备需求追踪、版本管理、变更审核、历史归档和持续维护能力。</p>
+<h2 id="section-60">1. Requirements Traceability（需求可追溯性）</h2>
+<p>NASA 等高可靠性软件工程实践非常重视双向需求追踪，即既能够从需求追踪到实现与验证，也能够从下游产物回溯到其需求来源。 <a href="#chapter-20">参考资料：NASA</a></p>
+<p>普通企业不一定需要达到航空航天软件的追踪粒度，但可以直接借鉴这一思想。</p>
+<figure class="diagram"><svg class="vector" role="img" viewbox="0 0 350 420" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tra" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker><marker id="trg" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><rect fill="#8793a418" height="43" rx="5" stroke="#8793a4" width="266" x="42" y="5"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="21">Business Goal</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="36">GOAL-001 · 降低认证流失</text><path d="M175 48 V65" fill="none" marker-end="url(#tra)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#8793a418" height="43" rx="5" stroke="#8793a4" width="266" x="42" y="65"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="81">Requirement</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="96">FR-004 · 禁止过期版本提交</text><path d="M175 108 V125" fill="none" marker-end="url(#tra)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#8793a418" height="43" rx="5" stroke="#8793a4" width="266" x="42" y="125"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="141">Design</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="156">DES-003 · 乐观并发控制</text><path d="M175 168 V185" fill="none" marker-end="url(#tra)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#8793a418" height="43" rx="5" stroke="#8793a4" width="266" x="42" y="185"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="201">Implementation Task</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="216">TASK-004 · 服务端提交逻辑</text><path d="M175 228 V245" fill="none" marker-end="url(#tra)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#8793a418" height="43" rx="5" stroke="#8793a4" width="266" x="42" y="245"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="261">Code &amp; Pull Request</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="276">kyb-service.ts · PR #231</text><path d="M175 288 V305" fill="none" marker-end="url(#tra)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#8793a418" height="43" rx="5" stroke="#8793a4" width="266" x="42" y="305"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="321">Acceptance Test</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="336">AC-005 · 版本冲突验证</text><path d="M175 348 V365" fill="none" marker-end="url(#tra)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#16857918" height="43" rx="5" stroke="#168579" width="266" x="42" y="365"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="381">Verification Evidence</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="396">CI Test Report + Review</text><path d="M320 385 H335 V25 H308" fill="none" marker-end="url(#trg)" stroke="#168579" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="#168579" font-size="10" text-anchor="middle" transform="rotate(-90 329 210)" x="329" y="210">Backward Traceability</text></svg><figcaption>一项需求为什么存在、如何实现、由什么测试验证、最终是否通过，都应该能够追踪。</figcaption></figure>
+<h2 id="section-61">2. Requirements Traceability Matrix（需求追踪矩阵）</h2>
+<p>简称 RTM。</p>
+<p>以 KYB 重新提交功能为例：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Design</th>
+<th>Task</th>
+<th>Acceptance Test</th>
+<th>状态示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-001 查看拒绝原因</td>
+<td>DES-001</td>
+<td>T005</td>
+<td>AC-001</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>FR-002 修改合法字段</td>
+<td>DES-001/002</td>
+<td>T002/T005</td>
+<td>AC-002/003</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>FR-003 重新提交</td>
+<td>DES-002</td>
+<td>T004</td>
+<td>AC-004</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>FR-004 版本冲突保护</td>
+<td>DES-003</td>
+<td>T003/T004</td>
+<td>AC-005</td>
+<td>待验证</td>
+</tr>
+<tr>
+<td>FR-005 幂等重试</td>
+<td>DES-004</td>
+<td>T004</td>
+<td>AC-006/007</td>
+<td>待验证</td>
+</tr>
+<tr>
+<td>NFR-001 敏感数据保护</td>
+<td>DES-005</td>
+<td>T004/T005</td>
+<td>AC-008</td>
+<td>待审核</td>
+</tr>
+</tbody>
+</table></div>
+<p>这份 RTM 是示例，不代表实际执行过这些测试。</p>
+<p>通过矩阵可以直接发现：</p>
+<ul>
+<li>有需求，但没有设计方案。</li>
+<li>有设计，但没有实施任务。</li>
+<li>有任务，但没有对应需求。</li>
+<li>有需求，但没有测试。</li>
+<li>有测试，但测试尚未执行。</li>
+<li>有实现，但没有足够证据证明已满足规格。</li>
+</ul>
+<p>对于大型项目，这种结构化追踪能力可以显著改善跨团队协作与变更影响分析。</p>
+<h2 id="section-62">3. Spec 版本管理</h2>
+<p>推荐使用 Git 管理 Spec，并为具有长期价值的规格建立版本和生命周期状态。</p>
+<div class="codebox"><div class="codehead"><span>YAML</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SPEC-KYB-001</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.2.0</span>
+<span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">approved</span>
+
+<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kyb-domain-team</span>
+
+<span class="nt">baseline</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">repository</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">enterprise-app</span>
+<span class="w">  </span><span class="nt">commit</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;baseline-commit-sha&gt;"</span>
+
+<span class="nt">approvals</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">product</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">approved</span>
+<span class="w">  </span><span class="nt">engineering</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">approved</span>
+<span class="w">  </span><span class="nt">qa</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">approved</span>
+
+<span class="nt">supersedes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SPEC-KYB-001@1.1.0</span>
+</pre></div>
+</div>
+<p>需要特别注意，不能让 Coding Agent 仅通过修改 <code>status: approved</code> 就获得真实的批准权限。</p>
+<p>审批状态应当具有相应的 PR、审核记录或外部审批系统作为证据。</p>
+<h2 id="section-63">4. 规格生命周期状态机</h2>
+<figure class="diagram"><svg class="vector" role="img" viewbox="0 0 350 438" xmlns="http://www.w3.org/2000/svg"><defs><marker id="lfa" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker><marker id="lfg" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><rect fill="#8793a418" height="38" rx="5" stroke="#8793a4" width="160" x="95" y="5"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="21">DRAFT</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="36">草拟</text><path d="M175 43 V65" fill="none" marker-end="url(#lfa)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#8793a418" height="38" rx="5" stroke="#8793a4" width="160" x="95" y="65"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="81">IN_REVIEW</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="96">需求与规格审核</text><path d="M175 103 V125" fill="none" marker-end="url(#lfa)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#16857918" height="38" rx="5" stroke="#168579" width="160" x="95" y="125"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="141">APPROVED</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="156">建立规格基线</text><path d="M175 163 V185" fill="none" marker-end="url(#lfa)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#8793a418" height="38" rx="5" stroke="#8793a4" width="160" x="95" y="185"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="201">IMPLEMENTING</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="216">正在实现</text><path d="M175 223 V245" fill="none" marker-end="url(#lfa)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#8793a418" height="38" rx="5" stroke="#8793a4" width="160" x="95" y="245"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="261">VERIFYING</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="276">规格验证</text><path d="M175 283 V305" fill="none" marker-end="url(#lfa)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#16857918" height="38" rx="5" stroke="#168579" width="160" x="95" y="305"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="321">ACCEPTED</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="336">完成验收</text><path d="M175 343 V365" fill="none" marker-end="url(#lfa)" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#16857918" height="38" rx="5" stroke="#168579" width="160" x="95" y="365"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="175.0" y="381">CLOSED</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="175.0" y="396">交付与归档</text><path d="M95 84 H25 V24 H95" fill="none" marker-end="url(#lfa)" stroke="#c66a55" stroke-width="1.4"></path><text fill="#c66a55" font-size="9" font-weight="400" text-anchor="start" x="31" y="51">审核退回</text><path d="M255 264 H320 V204 H255" fill="none" marker-end="url(#lfa)" stroke="#c66a55" stroke-width="1.4"></path><text fill="#c66a55" font-size="9" font-weight="400" text-anchor="end" x="314" y="233">验证失败</text><path d="M95 204 H8 V421 H285 V84 H255" fill="none" marker-end="url(#lfa)" stroke="#b98b47" stroke-dasharray="4 3" stroke-width="1.4"></path><text fill="#b98b47" font-size="10" font-weight="400" text-anchor="middle" x="175" y="433">需求发生变化 → 新修订版本重新评审</text></svg><figcaption>这是规格与功能交付状态的逻辑模型。无需在 L3 自研状态机服务，可以使用 Git PR、Issue Status 和文档状态管理实现。</figcaption></figure>
+<h2 id="section-64">5. 需求变更管理：Change Request</h2>
+<p>在开发过程中，需求发生变化是正常现象。</p>
+<p>Spec-driven Development 不应该试图禁止需求变化，而应该建立变化的可管理性。</p>
+<p>例如，开发到一半，产品经理决定：</p>
+<blockquote>
+<p>原来只有被拒绝的股东资料可以修改，现在允许用户修改全部股东资料。</p>
+</blockquote>
+<p>这个变化可能影响：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>影响对象</th>
+<th>可能的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务规则</td>
+<td>可编辑字段约束</td>
+</tr>
+<tr>
+<td>状态机</td>
+<td>重新审核条件</td>
+</tr>
+<tr>
+<td>数据模型</td>
+<td>股东关联关系</td>
+</tr>
+<tr>
+<td>API 契约</td>
+<td>允许提交的字段</td>
+</tr>
+<tr>
+<td>技术设计</td>
+<td>数据更新和一致性策略</td>
+</tr>
+<tr>
+<td>实施任务</td>
+<td>已完成任务可能需要返工</td>
+</tr>
+<tr>
+<td>验收测试</td>
+<td>原有通过与拒绝场景改变</td>
+</tr>
+<tr>
+<td>合规要求</td>
+<td>需要重新确认影响</td>
+</tr>
+</tbody>
+</table></div>
+<p>应通过 Change Request 记录变更。</p>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="gh"># Change Request: CR-KYB-002</span>
+
+<span class="gu">## Original Requirement</span>
+
+FR-002:
+仅允许修改被拒绝且被标记为可编辑的字段。
+
+<span class="gu">## Proposed Change</span>
+
+允许具有相应权限的用户修改更多股东资料。
+
+<span class="gu">## Reason</span>
+
+新增业务场景。
+
+<span class="gu">## Impact Analysis</span>
+
+<span class="k">-</span><span class="w"> </span>Domain Rules
+<span class="k">-</span><span class="w"> </span>Shareholder Data Model
+<span class="k">-</span><span class="w"> </span>API Contract
+<span class="k">-</span><span class="w"> </span>Review Policy
+<span class="k">-</span><span class="w"> </span>Existing Acceptance Tests
+
+<span class="gu">## Required Approval</span>
+
+<span class="k">-</span><span class="w"> </span>Product Owner
+<span class="k">-</span><span class="w"> </span>Domain Owner
+<span class="k">-</span><span class="w"> </span>Tech Lead
+<span class="k">-</span><span class="w"> </span>Compliance（适用时）
+
+<span class="gu">## Affected Artifacts</span>
+
+<span class="k">-</span><span class="w"> </span>spec.md
+<span class="k">-</span><span class="w"> </span>design.md
+<span class="k">-</span><span class="w"> </span>tasks.md
+<span class="k">-</span><span class="w"> </span>acceptance.feature
+<span class="k">-</span><span class="w"> </span>traceability.yaml
+</pre></div>
+</div>
+<p>批准之后，应从源头更新 Spec，再更新设计、实施任务和测试，而不是直接告诉 Coding Agent 随意修改代码。</p>
+<h2 id="section-65">6. Spec 生命周期的三种管理方式</h2>
+<p>这是企业落地中需要明确的关键架构决策。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>含义</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spec-first</td>
+<td>开发前以 Spec 指导实现，完成后主要保留为历史记录</td>
+<td>独立需求、一次性迁移</td>
+</tr>
+<tr>
+<td>Spec-anchored</td>
+<td>重要规格作为长期资产，并随系统变更持续维护</td>
+<td>核心业务系统</td>
+</tr>
+<tr>
+<td>Spec-as-source</td>
+<td>部分规格作为持续生成或派生实现的权威输入</td>
+<td>DSL、代码生成、强契约系统</td>
+</tr>
+</tbody>
+</table></div>
+<p>Spec Kit 官方文档也讨论了规格在功能交付之后应该如何持续存在的问题，并提供不同的规格持久化模式。 <a href="https://github.com/github/spec-kit" rel="noopener noreferrer" target="_blank">官方仓库</a></p>
+<p>我的建议是混合使用：</p>
+<p>对于普通 UI 优化、小型 Bug，采用 Spec-first 即可；对于 KYC/KYB、订单、支付、资金账户等长期业务能力，优先采用 Spec-anchored；对于 API Schema、事件协议和可生成的类型定义，采用局部 Spec-as-source。</p>
+<p>不建议企业将所有业务代码都强行转化为从自然语言规格自动重新生成的产物。</p>
+<p>这种做法仍然面临生成稳定性、语义一致性、复杂实现维护等挑战。</p>
+<h2 id="section-66">7. L3 如何将规格资产反馈给 L2？</h2>
+<figure class="diagram flow"><div class="node"><strong>L2 · Current Knowledge</strong><div class="desc">现有业务事实与工程约束</div></div><div class="arrow">↓</div><div class="node"><strong>L3 · Target Specification</strong><div class="desc">本次需求定义的目标系统行为</div></div><div class="arrow">↓</div><div class="node"><strong>Implementation &amp; Acceptance</strong><div class="desc">目标行为得到实现和验证</div></div><div class="arrow">↓</div><div class="node"><strong>Update L2 Knowledge</strong><div class="desc">更新领域规则、状态机、接口契约、ADR 和回归知识</div></div><div class="arrow">↻ 形成下一次需求的可信项目上下文</div></figure>
+<p>这意味着 L2 与 L3 形成了生产资料闭环。</p>
+<ul>
+<li>L2 提供当前系统的知识。</li>
+<li>L3 定义下一次系统变化。</li>
+<li>软件实现与验收证明变化是否成立。</li>
+<li>已验证的长期知识回归 L2，成为下一次开发的生产输入。</li>
+</ul>
+<p><strong>Context 描述当前世界，Spec 描述目标世界，软件开发完成两个世界之间的转换。</strong></p>
+<p>这可能是理解 L2 与 L3 工程关系最重要的一句话。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-11">本章开头</a><a href="#chapter-12">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-12">十二、建设模块十：Spec Evaluation（规格质量与工程效能评估）</h1>
+<p>L3 建设完成之后，企业需要回答一个问题：</p>
+<p>采用规格驱动开发，究竟有没有提高软件交付质量？</p>
+<p>不能通过 Spec 文档数量、规格覆盖的字数或者 Spec Kit 命令使用次数来判断。</p>
+<h2 id="section-67">1. 建立四维评估体系</h2>
+<figure class="diagram"><div class="grid"><div class="node"><strong>Specification Quality</strong><div class="desc">规格质量</div><div class="desc">需求明确性</div><div class="desc">关键规则完整性</div><div class="desc">需求可验证性</div><div class="desc">规格一致性</div></div><div class="node"><strong>Traceability</strong><div class="desc">工程追踪能力</div><div class="desc">需求实现覆盖</div><div class="desc">需求测试覆盖</div><div class="desc">变更影响可追踪</div><div class="desc">验证证据完整性</div></div><div class="node"><strong>Delivery Quality</strong><div class="desc">最终交付质量</div><div class="desc">首次验收通过率</div><div class="desc">需求遗漏率</div><div class="desc">业务规则违反率</div><div class="desc">生产缺陷逃逸率</div></div><div class="node"><strong>Engineering Efficiency</strong><div class="desc">研发效能</div><div class="desc">需求沟通成本</div><div class="desc">规格与设计成本</div><div class="desc">代码返工成本</div><div class="desc">整体交付周期</div></div></div></figure>
+<h2 id="section-68">2. 核心指标定义</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>计算方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement Traceability Coverage</td>
+<td>具有有效下游追踪关系的需求数 / 适用需求总数</td>
+</tr>
+<tr>
+<td>Requirement Test Coverage</td>
+<td>具有有效测试映射的需求数 / 适用需求总数</td>
+</tr>
+<tr>
+<td>Verified Requirement Rate</td>
+<td>已有充分验证证据的需求数 / 需求总数</td>
+</tr>
+<tr>
+<td>Requirement Omission Rate</td>
+<td>已确认但遗漏实现的需求数 / 需求总数</td>
+</tr>
+<tr>
+<td>First-pass Acceptance Rate</td>
+<td>首次通过验收的任务数 / 已验收任务数</td>
+</tr>
+<tr>
+<td>Spec-related Rework Rate</td>
+<td>因需求或规格问题发生返工的任务数 / 已交付任务数</td>
+</tr>
+<tr>
+<td>Spec Change Rate</td>
+<td>基线建立后发生变更的需求数 / 基线需求总数</td>
+</tr>
+<tr>
+<td>Unapproved Drift Rate</td>
+<td>存在未批准规格偏差的任务数 / 已检查任务数</td>
+</tr>
+<tr>
+<td>Cost per Accepted Feature</td>
+<td>总研发投入 / 验收合格功能数</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 Spec Change Rate 不是越低越好。</p>
+<p>业务持续学习和产品迭代本身就会带来需求变化。需要减少的是没有被记录、没有经过必要确认、没有分析影响的非受控变化。</p>
+<h2 id="section-69">3. 需求覆盖率与验证覆盖率的区别</h2>
+<p>假设某个业务需求包含 20 项功能与业务规则。</p>
+<p>其中 18 项关联了实现任务，16 项关联了测试，12 项已经通过完整验证。</p>
+<figure class="diagram"><div class="barrow"><div class="barlabel"><strong>需求实施追踪</strong><span>18/20 · 90%</span></div><div class="track"><div style="width:90.0%;background:#526ca7"></div></div></div><div class="barrow"><div class="barlabel"><strong>需求测试映射</strong><span>16/20 · 80%</span></div><div class="track"><div style="width:80.0%;background:#267b9e"></div></div></div><div class="barrow"><div class="barlabel"><strong>实际验证通过</strong><span>12/20 · 60%</span></div><div class="track"><div style="width:60.0%;background:#166b65"></div></div></div></figure>
+<p>虽然需求测试覆盖率已经达到 80%，但是只有 60% 的需求获得了通过验证的证据。</p>
+<p>需要严格区分：</p>
+<p>有关联任务、有关联测试、测试已执行、测试通过、满足实际业务需要，是五件不同的事情。</p>
+<h2 id="section-70">4. Spec-driven Development 投入产出分析</h2>
+<p>L3 会增加前置需求分析和规格设计成本。</p>
+<p>它的收益主要来自减少误解、减少返工、缩短后续协调时间，以及降低缺陷进入生产环境的概率。</p>
+<div class="formula">T<sub>total</sub> = T<sub>requirements</sub> + T<sub>design</sub> + T<sub>implementation</sub> + T<sub>verification</sub> + T<sub>rework</sub></div>
+<p>下面可以通过交互式计算观察两种研发模式的投入差异。</p>
+<section class="widget" id="simulator"><h3 id="section-71">SDD 工程效能模拟器</h3><p class="desc">单位：人时。初始值为虚构示例，可调整不同阶段投入，观察前置规格成本与返工成本之间的关系。</p><div class="simrow"><strong>需求与规格</strong><label class="range-label">L2 基线<output id="a0o">2h</output><input id="a0" max="20" min="0" step="1" type="range" value="2"/></label><label class="range-label">L3 SDD<output id="b0o">4h</output><input id="b0" max="20" min="0" step="1" type="range" value="4"/></label></div><div class="simrow"><strong>技术设计</strong><label class="range-label">L2 基线<output id="a1o">2h</output><input id="a1" max="20" min="0" step="1" type="range" value="2"/></label><label class="range-label">L3 SDD<output id="b1o">3h</output><input id="b1" max="20" min="0" step="1" type="range" value="3"/></label></div><div class="simrow"><strong>代码实现</strong><label class="range-label">L2 基线<output id="a2o">8h</output><input id="a2" max="20" min="0" step="1" type="range" value="8"/></label><label class="range-label">L3 SDD<output id="b2o">6h</output><input id="b2" max="20" min="0" step="1" type="range" value="6"/></label></div><div class="simrow"><strong>测试与审核</strong><label class="range-label">L2 基线<output id="a3o">4h</output><input id="a3" max="20" min="0" step="1" type="range" value="4"/></label><label class="range-label">L3 SDD<output id="b3o">4h</output><input id="b3" max="20" min="0" step="1" type="range" value="4"/></label></div><div class="simrow"><strong>沟通与返工</strong><label class="range-label">L2 基线<output id="a4o">8h</output><input id="a4" max="20" min="0" step="1" type="range" value="8"/></label><label class="range-label">L3 SDD<output id="b4o">2h</output><input id="b4" max="20" min="0" step="1" type="range" value="2"/></label></div><div class="stats"><div><small>L2 总投入</small><b id="suma">24h</b></div><div><small>L3 总投入</small><b id="sumb">19h</b></div><div><small>净节省比例</small><b id="saving">20.8%</b></div></div><div class="barlabel"><span>L2</span><span id="alabel"></span></div><div class="track stacked" id="abar"></div><div class="barlabel"><span>L3</span><span id="blabel"></span></div><div class="track stacked" id="bbar"></div><div class="legend"><span><i style="background:#7970a1"></i>需求与规格</span><span><i style="background:#647caa"></i>技术设计</span><span><i style="background:#267b9e"></i>代码实现</span><span><i style="background:#168579"></i>测试与审核</span><span><i style="background:#c66a55"></i>沟通与返工</span></div><p id="simresult"></p></section>
+<p>因此，对于需求极其明确、修改成本很低的小任务，不一定值得投入完整 Spec 流程。</p>
+<p>对于涉及多个业务角色、跨模块依赖和大量异常情况的复杂需求，规格建设则更有可能产生较高价值。</p>
+<h2 id="section-72">5. 建立 L2 与 L3 的真实任务对照实验</h2>
+<p>建议从企业历史任务中选取 20～50 个具有代表性的功能需求。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>实验维度</th>
+<th>L2 基准组</th>
+<th>L3 实验组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coding Agent</td>
+<td>相同</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>模型版本</td>
+<td>相同</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>项目上下文</td>
+<td>相同</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>代码基线</td>
+<td>相同</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>需求输入</td>
+<td>原始需求 + 常规分析</td>
+<td>结构化 Spec + Design + Tasks</td>
+</tr>
+<tr>
+<td>实现预算</td>
+<td>可比</td>
+<td>可比</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>独立、统一</td>
+<td>独立、统一</td>
+</tr>
+<tr>
+<td>评估内容</td>
+<td>效率、质量、返工、成本</td>
+<td>效率、质量、返工、成本</td>
+</tr>
+</tbody>
+</table></div>
+<p>Anthropic 在 Agent Evals 研究中强调，应根据任务类型设计适当的验证器，并建立可靠的评估集。 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" rel="noopener noreferrer" target="_blank">原文</a></p>
+<p>这里需要特别注意实验公平性：规格编写与人工确认所消耗的时间必须计入 L3 成本，不能只对比最终 Agent 写代码的速度。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-12">本章开头</a><a href="#chapter-13">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-13">十三、L3 完整工程实战：KYB 大版本功能升级</h1>
+<p>下面将前面十个工程模块真正串联起来。</p>
+<p>选择 KYB 审核拒绝后重新提交作为案例，是因为它同时包含了业务规则、领域状态机、复杂表单、API 契约、并发控制、数据一致性和验收测试，非常适合作为 Spec-driven Coding 的完整实践项目。</p>
+<h2 id="section-73">1. 原始需求</h2>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>ISSUE-KYB-231
+
+当前企业认证审核拒绝后，用户需要重复填写大量资料。
+
+本次升级需要支持修改指定资料后重新提交，
+降低用户重复操作成本，并保留必要的历史审核记录。
+</pre></div>
+</div>
+<p>这个需求不能直接交给 AI 开始编码。</p>
+<h2 id="section-74">2. Step 1：需求分析与澄清</h2>
+<p>工程师调用 Requirement Analysis Skill，读取 L2 领域知识、状态机、现有代码及接口契约。</p>
+<p>形成如下待决策事项：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>决策问题</th>
+<th>示例确认结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q-001</td>
+<td>是否复用原申请单？</td>
+<td>复用原申请单</td>
+</tr>
+<tr>
+<td>Q-002</td>
+<td>哪些字段允许修改？</td>
+<td>服务端明确标记为可编辑的字段</td>
+</tr>
+<tr>
+<td>Q-003</td>
+<td>是否保留已通过的资料？</td>
+<td>保留未受本次变更影响的审核结果</td>
+</tr>
+<tr>
+<td>Q-004</td>
+<td>如何处理关联资料变化？</td>
+<td>根据领域规则重新计算审核范围</td>
+</tr>
+<tr>
+<td>Q-005</td>
+<td>如何处理多操作员编辑？</td>
+<td>使用申请版本进行乐观并发控制</td>
+</tr>
+<tr>
+<td>Q-006</td>
+<td>如何处理重复提交？</td>
+<td>使用服务端幂等机制</td>
+</tr>
+<tr>
+<td>Q-007</td>
+<td>如何处理超时？</td>
+<td>使用相同提交意图重试并查询结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些确认结果是为本次教学案例设定的假设，不是真实交易所的业务规则。</p>
+<p>在真实项目中，需要相应的产品、业务及合规负责人进行确认。</p>
+<h2 id="section-75">3. Step 2：建立功能规格</h2>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="gh"># SPEC-KYB-231</span>
+
+<span class="gu">## Business Goal</span>
+
+减少审核拒绝后用户的重复资料填写操作。
+
+<span class="gu">## Functional Requirements</span>
+
+FR-001:
+系统应展示审核拒绝原因及可编辑资料。
+
+FR-002:
+系统应限制用户只能修改经服务端授权的字段。
+
+FR-003:
+系统应支持在原申请单上重新提交有效资料。
+
+FR-004:
+系统应拒绝基于过期申请版本的提交。
+
+FR-005:
+系统应保证同一次提交意图不会产生重复业务效果。
+
+<span class="gu">## Business Rules</span>
+
+BR-001:
+客户端不得绕过服务端权限及字段校验。
+
+BR-002:
+申请状态必须满足已批准的状态转换规则。
+
+BR-003:
+审核结果由服务端统一管理。
+
+<span class="gu">## Non-goals</span>
+
+<span class="k">-</span><span class="w"> </span>不重新设计整个审核平台。
+<span class="k">-</span><span class="w"> </span>不迁移所有历史认证流程。
+<span class="k">-</span><span class="w"> </span>不擅自改变合规审核规则。
+</pre></div>
+</div>
+<h2 id="section-76">4. Step 3：建立 Acceptance Criteria</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>验收标准</th>
+<th>关联需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-001</td>
+<td>用户能够查看被拒绝的资料</td>
+<td>FR-001</td>
+</tr>
+<tr>
+<td>AC-002</td>
+<td>可以修改授权的可编辑资料</td>
+<td>FR-002</td>
+</tr>
+<tr>
+<td>AC-003</td>
+<td>非法字段修改被服务端拒绝</td>
+<td>FR-002、BR-001</td>
+</tr>
+<tr>
+<td>AC-004</td>
+<td>合法提交后更新原申请单</td>
+<td>FR-003</td>
+</tr>
+<tr>
+<td>AC-005</td>
+<td>版本冲突时不覆盖已有资料</td>
+<td>FR-004</td>
+</tr>
+<tr>
+<td>AC-006</td>
+<td>并发相同提交意图只产生一次业务效果</td>
+<td>FR-005</td>
+</tr>
+<tr>
+<td>AC-007</td>
+<td>超时重试能够获取对应的幂等结果</td>
+<td>FR-005</td>
+</tr>
+<tr>
+<td>AC-008</td>
+<td>非法状态提交被拒绝</td>
+<td>BR-002</td>
+</tr>
+<tr>
+<td>AC-009</td>
+<td>前端展示服务端确认后的最新审核状态</td>
+<td>BR-003</td>
+</tr>
+</tbody>
+</table></div>
+<p>这份示例覆盖主要功能，但生产级规格还需要补充性能、安全、可访问性、审核范围重算、数据迁移和兼容性等要求。</p>
+<h2 id="section-77">5. Step 4：生成技术设计</h2>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>DESIGN-KYB-231
+
+DES-001  前端动态可编辑字段表单
+DES-002  KYB 领域规则及状态转换
+DES-003  API 契约与申请版本控制
+DES-004  服务端事务与幂等机制
+DES-005  客户端异常处理与状态恢复
+DES-006  测试策略与发布方案
+</pre></div>
+</div>
+<p>这里应该基于 L2 已有架构约束，优先复用已有的 Form、API Client、Domain Service、Query Cache 和安全基础设施。</p>
+<h2 id="section-78">6. Step 5：拆解实施任务</h2>
+<section class="widget checklist" data-kind="tasks" data-total="8"><h3 id="section-79">KYB · Implementation Tasks</h3><div class="stats"><div><small>任务完成度</small><b class="percent">0%</b></div><div><small>已完成任务</small><b class="count">0/8</b></div></div><div class="track"><div class="progress" style="width:0%"></div></div><div class="checkgroup"><label class="check"><input type="checkbox"/><span>T001 · 定义申请状态与接口契约<small>依赖：无 · 关联：FR-001 ~ FR-005</small></span></label><label class="check"><input type="checkbox"/><span>T002 · 实现领域规则及状态转换测试<small>依赖：T001 · 关联：FR-002、BR-002</small></span></label><label class="check"><input type="checkbox"/><span>T003 · 完善数据库版本与幂等约束<small>依赖：T001 · 关联：FR-004、FR-005</small></span></label><label class="check"><input type="checkbox"/><span>T004 · 实现重新提交服务与集成测试<small>依赖：T002、T003 · 关联：FR-002 ~ FR-005</small></span></label><label class="check"><input type="checkbox"/><span>T005 · 实现前端修改与提交流程<small>依赖：T001、T002 · 关联：FR-001 ~ FR-003</small></span></label><label class="check"><input type="checkbox"/><span>T006 · 实现版本冲突及超时恢复<small>依赖：T004、T005 · 关联：FR-004、FR-005</small></span></label><label class="check"><input type="checkbox"/><span>T007 · 执行完整验收与回归测试<small>依赖：T004 ~ T006 · 关联：AC-001 ~ AC-009</small></span></label><label class="check"><input type="checkbox"/><span>T008 · 审核、文档更新及提交<small>依赖：T007 · 关联：全部适用规格</small></span></label></div><button class="reset" type="button">重置任务清单</button><p class="desc">示例任务管理工具。勾选仅记录人工确认的进度，不会实际执行开发任务或验证依赖关系。</p></section>
+<h2 id="section-80">7. Step 6：交给 Coding Agent 执行</h2>
+<p>此时提供给 Agent 的不再是一段非常长、包含所有工程细节的 Prompt。</p>
+<p>可以使用一个非常简洁的任务入口：</p>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>请执行 KYB-231 的 TASK-004。
+
+<span class="gu">## Required Artifacts</span>
+
+<span class="k">-</span><span class="w"> </span>specs/KYB-231/spec.md
+<span class="k">-</span><span class="w"> </span>specs/KYB-231/design.md
+<span class="k">-</span><span class="w"> </span>specs/KYB-231/tasks.md
+<span class="k">-</span><span class="w"> </span>specs/KYB-231/acceptance.feature
+
+<span class="gu">## Execution Rules</span>
+
+<span class="k">1.</span> 阅读项目 AGENTS.md 与相关领域知识。
+<span class="k">2.</span> 确认 TASK-004 的依赖已完成。
+<span class="k">3.</span> 检查实现范围和相关需求。
+<span class="k">4.</span> 按照技术设计完成最小必要修改。
+<span class="k">5.</span> 编写并执行适用测试。
+<span class="k">6.</span> 检查是否满足 AC-004 至 AC-007。
+<span class="k">7.</span> 记录实际验证结果和未决风险。
+
+如果发现规格冲突、缺失业务决策或不可实现约束，
+停止相关实现并报告问题。
+
+不得擅自修改已批准的验收标准。
+</pre></div>
+</div>
+<p>此时 L1、L2、L3 三个阶段的能力已经真正组合起来。</p>
+<figure class="diagram flow"><div class="tiles"><div>L1：开发指令与 SOP</div><div>L2：项目知识与约束</div><div>L3：规格、设计与验收</div></div><div class="arrow">↓</div><div class="node"><strong>Coding Agent</strong></div><div class="arrow">↓</div><div class="node"><strong>Spec-aligned Implementation</strong><div class="desc">符合项目约束和目标规格的软件实现</div></div></figure>
+<h2 id="section-81">8. Step 7：独立规格审核</h2>
+<p>开发完成后，由工程师或独立 AI 会话执行审核：</p>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="gh"># Specification Compliance Review</span>
+
+请以已批准的 spec.md 和 acceptance.feature
+作为本次审核依据。
+
+不要修改代码或验收标准。
+
+逐项检查：
+
+<span class="k">1.</span> 每一项 Requirement 是否存在对应实现。
+<span class="k">2.</span> 每一项 Acceptance Criteria 是否存在验证证据。
+<span class="k">3.</span> 是否实现了规格明确排除的功能。
+<span class="k">4.</span> 是否破坏 L2 已有领域不变量。
+<span class="k">5.</span> 是否存在未授权的业务规则变更。
+<span class="k">6.</span> 是否存在未执行或被跳过的关键测试。
+
+输出：
+
+<span class="k">-</span><span class="w"> </span>Requirement ID
+<span class="k">-</span><span class="w"> </span>Implementation Evidence
+<span class="k">-</span><span class="w"> </span>Verification Evidence
+<span class="k">-</span><span class="w"> </span>Status: PASS / FAIL / NOT_VERIFIED
+<span class="k">-</span><span class="w"> </span>Findings
+</pre></div>
+</div>
+<p>最终生成 Verification Report。</p>
+<div class="codebox"><div class="codehead"><span>MARKDOWN</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="gh"># Verification Report: KYB-231</span>
+
+| Requirement | Status | Evidence |
+|-------------|--------|----------|
+| FR-001 | PASS | Test report reference |
+| FR-002 | PASS | Test report reference |
+| FR-003 | PASS | Integration test reference |
+| FR-004 | NOT_VERIFIED | Pending concurrency test |
+| FR-005 | NOT_VERIFIED | Pending idempotency test |
+
+<span class="gu">## Acceptance Decision</span>
+
+Not accepted.
+
+Reason:
+FR-004 and FR-005 do not yet have sufficient
+verification evidence.
+</pre></div>
+</div>
+<p>这里使用了一份故意未通过验收的示例报告，目的是说明工程系统应该如何表达不完整的验证，而不是让 AI 总结一句“功能已全部完成”。</p>
+<h2 id="section-82">9. Step 8：最终 PR 与知识归档</h2>
+<p>最终交付资产包括：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>资产</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spec.md</td>
+<td>本次业务需求</td>
+</tr>
+<tr>
+<td>design.md</td>
+<td>技术方案</td>
+</tr>
+<tr>
+<td>tasks.md</td>
+<td>开发任务记录</td>
+</tr>
+<tr>
+<td>acceptance.feature</td>
+<td>行为验收规格</td>
+</tr>
+<tr>
+<td>contracts/</td>
+<td>接口与数据契约</td>
+</tr>
+<tr>
+<td>traceability.yaml</td>
+<td>需求追踪关系</td>
+</tr>
+<tr>
+<td>verification.md</td>
+<td>验证结果与证据</td>
+</tr>
+<tr>
+<td>Source Code</td>
+<td>业务实现</td>
+</tr>
+<tr>
+<td>Automated Tests</td>
+<td>长期回归保障</td>
+</tr>
+<tr>
+<td>Git PR</td>
+<td>审核、提交与变更记录</td>
+</tr>
+<tr>
+<td>Updated Domain Docs</td>
+<td>更新 L2 领域知识</td>
+</tr>
+</tbody>
+</table></div>
+<p>这才构成一个相对完整的 Spec-driven Coding 功能交付闭环。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-13">本章开头</a><a href="#chapter-14">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-14">十四、企业级 L3 技术选型</h1>
+<h2 id="section-83">1. 最小可行技术栈</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工程能力</th>
+<th>最小实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求管理</td>
+<td>GitHub Issue / Jira</td>
+</tr>
+<tr>
+<td>规格编写</td>
+<td>Markdown</td>
+</tr>
+<tr>
+<td>结构化需求</td>
+<td>EARS</td>
+</tr>
+<tr>
+<td>行为描述</td>
+<td>Gherkin / Markdown Scenario</td>
+</tr>
+<tr>
+<td>业务模型</td>
+<td>状态图、决策表</td>
+</tr>
+<tr>
+<td>技术设计</td>
+<td>Markdown + Mermaid + ADR</td>
+</tr>
+<tr>
+<td>接口契约</td>
+<td>OpenAPI / JSON Schema</td>
+</tr>
+<tr>
+<td>任务管理</td>
+<td>tasks.md / Issue</td>
+</tr>
+<tr>
+<td>AI Coding</td>
+<td>Claude Code / Codex</td>
+</tr>
+<tr>
+<td>单元测试</td>
+<td>Vitest</td>
+</tr>
+<tr>
+<td>用户行为验证</td>
+<td>Playwright</td>
+</tr>
+<tr>
+<td>规格治理</td>
+<td>Git + PR + CODEOWNERS</td>
+</tr>
+<tr>
+<td>需求追踪</td>
+<td>Requirement ID + YAML / Markdown</td>
+</tr>
+<tr>
+<td>质量检查</td>
+<td>企业现有 CI</td>
+</tr>
+</tbody>
+</table></div>
+<p>对于中小型团队，这套技术栈已经可以实现完整的 L3 基础能力。</p>
+<h2 id="section-84">2. 不同规模的企业架构</h2>
+<h3 id="section-85">方案 A · Repository-native SDD</h3>
+<figure class="diagram flow"><div class="node"><strong>Developer + Coding Agent</strong></div><div class="arrow">↓</div><div class="node"><strong>Git Repository</strong><div class="tiles"><div>L2 Knowledge</div><div>spec.md</div><div>design.md</div><div>tasks.md</div><div>Contracts</div><div>Tests</div></div></div><div class="arrow">↓</div><div class="node"><strong>Git PR + CI + Human Review</strong></div></figure>
+<p><em>适合小型团队和单仓库项目。无需新增服务。</em></p>
+<h3 id="section-86">方案 B · Shared SDD Toolkit</h3>
+<figure class="diagram flow"><div class="node"><strong>AI Coding Agents</strong></div><div class="arrow">↓</div><div class="node"><strong>Shared Specification Toolkit</strong><div class="tiles"><div>Spec Templates</div><div>Design Templates</div><div>SDD Skills</div><div>Validation Scripts</div><div>Traceability Tools</div><div>Review Checklists</div></div></div><div class="arrow">↓</div><div class="tiles"><div>Project A：Specs + Code</div><div>Project B：Specs + Code</div><div>Project C：Specs + Code</div></div></figure>
+<p><em>适合多个研发团队。统一规格标准与验证工具，业务规格仍由各项目维护。</em></p>
+<h3 id="section-87">方案 C · Enterprise Specification Management</h3>
+<figure class="diagram flow"><div class="node"><strong>Product / Engineering / QA / AI Agents</strong></div><div class="arrow">↓</div><div class="node"><strong>Specification Management Layer</strong><div class="tiles"><div>Requirement Registry</div><div>Version Management</div><div>Approval Records</div><div>Dependency Graph</div><div>Traceability Matrix</div><div>Impact Analysis</div></div></div><div class="arrow">↓</div><div class="tiles"><div>ALM / Jira：需求管理</div><div>Git Platform：规格与代码</div><div>Test Platform：验证证据</div><div>L2 Knowledge：企业生产知识</div></div></figure>
+<p><em>适合跨系统、高合规、复杂需求追踪的大型企业。应优先复用已有 ALM 和需求管理工具。</em></p>
+<p>不建议在 L3 建设初期直接研发一个企业级 Spec Management Platform。</p>
+<p>如果团队还没有形成成熟的需求规格编写习惯，那么再好的管理平台也只会管理大量低质量规格。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-14">本章开头</a><a href="#chapter-15">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-15">十五、企业从零到一的 L3 建设路线图</h1>
+<p>假设企业已经完成 L1、L2 基础建设，具备项目知识库、AI 开发工具、安全规范、基础测试和人工审核能力。</p>
+<p>选择一个 5～10 人的试点团队和一个具有一定业务复杂度的项目，可以采用六周建设计划。</p>
+<figure class="diagram"><h3 id="section-88">L3 Spec Engineering Roadmap</h3><div class="desc">建议实施周期 · 6 周试点</div><svg class="vector" role="img" viewbox="0 0 360 318" xmlns="http://www.w3.org/2000/svg"><defs><marker id="rda" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker><marker id="rdg" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><rect fill="#8793a4" height="282" opacity="0.07" rx="3" width="34" x="136" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="153" y="17">W1</text><rect fill="#8793a4" height="282" opacity="0.12" rx="3" width="34" x="172" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="189" y="17">W2</text><rect fill="#8793a4" height="282" opacity="0.07" rx="3" width="34" x="208" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="225" y="17">W3</text><rect fill="#8793a4" height="282" opacity="0.12" rx="3" width="34" x="244" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="261" y="17">W4</text><rect fill="#8793a4" height="282" opacity="0.07" rx="3" width="34" x="280" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="297" y="17">W5</text><rect fill="#8793a4" height="282" opacity="0.12" rx="3" width="34" x="316" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="333" y="17">W6</text><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="43">需求工程规范</text><rect fill="#7970a1" height="15" rx="3" width="44.800000000000004" x="136" y="31"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="65">Spec 模板与分级</text><rect fill="#7970a1" height="15" rx="3" width="55.6" x="150.4" y="53"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="87">EARS / BDD 实践</text><rect fill="#526ca7" height="15" rx="3" width="59.199999999999996" x="164.8" y="75"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="109">状态模型与契约</text><rect fill="#526ca7" height="15" rx="3" width="70" x="172" y="97"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="131">技术设计体系</text><rect fill="#647caa" height="15" rx="3" width="62.8" x="172" y="119"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="153">任务拆解标准</text><rect fill="#647caa" height="15" rx="3" width="59.199999999999996" x="197.2" y="141"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="175">SDD 工具接入</text><rect fill="#267b9e" height="15" rx="3" width="55.6" x="193.6" y="163"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="197">规格驱动验证</text><rect fill="#267b9e" height="15" rx="3" width="77.2" x="208" y="185"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="219">需求追踪体系</text><rect fill="#267b9e" height="15" rx="3" width="73.6" x="226.0" y="207"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="241">规格治理</text><rect fill="#168579" height="15" rx="3" width="156.4" x="193.6" y="229"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="263">真实任务试点</text><rect fill="#168579" height="15" rx="3" width="102.39999999999999" x="247.60000000000002" y="251"></rect><text fill="currentColor" font-size="9.5" font-weight="400" text-anchor="start" x="3" y="285">效能评估与发布</text><rect fill="#168579" height="15" rx="3" width="52.0" x="298.0" y="273"></rect></svg></figure>
+<h2 id="section-89">Week 1：需求工程与规格标准</h2>
+<p>目标：建立团队共同认可的规格编写规范。</p>
+<p>主要建设需求分级、需求分析模板、DoR、功能规格模板、需求 ID 制度以及业务决策确认机制。</p>
+<p>**交付物：**Requirements Engineering Guide、Spec Standard V0.1、DoR Checklist。</p>
+<h2 id="section-90">Week 2：行为规格与形式化表达</h2>
+<p>目标：让业务行为可以被明确表达和验证。</p>
+<p>开展 EARS、BDD、Example Mapping 实践，建立决策表、状态转换表、验收场景和契约模板。</p>
+<p>**交付物：**Behavior Specification Guide、Gherkin Templates、State Model Templates。</p>
+<h2 id="section-91">Week 3：技术设计、任务分解与工具接入</h2>
+<p>目标：建立从 Spec 到代码实现的桥梁。</p>
+<p>建设 Technical Design 模板、任务标准、需求映射关系，选择 Spec Kit、OpenSpec 或自定义 SDD Toolkit 进行 POC。</p>
+<p>**交付物：**Design Templates、Task Schema、SDD Toolkit、Spec-driven SOP。</p>
+<h2 id="section-92">Week 4：规格验证与需求追踪</h2>
+<p>目标：建立独立、可验证的验收体系。</p>
+<p>实现需求与测试 ID 映射、RTM、Verification Report、关键验收测试审核规则，并接入已有 CI。</p>
+<p>**交付物：**Acceptance Test Guide、Traceability Matrix、Spec Review Checklist。</p>
+<h2 id="section-93">Week 5：真实业务需求试点</h2>
+<p>目标：检验工程体系在实际开发中的有效性。</p>
+<p>选择多个不同风险等级的真实功能，执行完整 SDD 流程，记录规格澄清成本、遗漏问题、测试覆盖及返工情况。</p>
+<p>**交付物：**真实业务 Spec、Design、Tasks、Code PR、Acceptance Evidence。</p>
+<h2 id="section-94">Week 6：效能评估与正式发布</h2>
+<p>目标：形成组织级可持续维护的工程能力。</p>
+<p>完成 L2/L3 对照评估、优化规格分级、更新模板、建立规格版本及变更制度，并开展团队培训。</p>
+<p>**交付物：**L3 Evaluation Report、SDD Handbook V1.0。</p>
+<p>六周是已有基础设施下的参考试点周期。复杂业务的领域确认、遗留系统改造和测试建设可能需要更长时间。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-15">本章开头</a><a href="#chapter-16">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-16">十六、L3 工程资产仓库设计</h1>
+<p>延续前两个阶段的独立工程资产仓库建设思路，可以建立：</p>
+<p><strong>ai-coding-spec-engineering</strong></p>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>ai-coding-spec-engineering/
+│
+├── README.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+│
+├── 01-requirements-engineering/
+│   ├── requirements-guide.md
+│   ├── requirement-analysis.md
+│   ├── requirement-classification.md
+│   ├── definition-of-ready.md
+│   └── open-questions-template.md
+│
+├── 02-specification/
+│   ├── specification-standard.md
+│   ├── requirement-id-standard.md
+│   ├── ears-guide.md
+│   ├── lite-spec-template.md
+│   ├── standard-spec-template.md
+│   └── critical-spec-template.md
+│
+├── 03-behavior-specification/
+│   ├── bdd-guide.md
+│   ├── example-mapping-guide.md
+│   ├── gherkin-standard.md
+│   └── acceptance.feature
+│
+├── 04-machine-readable-spec/
+│   ├── decision-table-template.md
+│   ├── state-machine-template.yaml
+│   ├── contract-guidelines.md
+│   └── schemas/
+│
+├── 05-technical-design/
+│   ├── design-standard.md
+│   ├── design-template.md
+│   ├── rfc-template.md
+│   ├── adr-template.md
+│   └── design-review-checklist.md
+│
+├── 06-task-planning/
+│   ├── task-decomposition-guide.md
+│   ├── task.schema.json
+│   ├── tasks-template.md
+│   └── dependency-template.yaml
+│
+├── 07-sdd-toolkit/
+│   ├── spec-kit/
+│   ├── openspec/
+│   ├── custom-skills/
+│   └── development-sop.md
+│
+├── 08-verification/
+│   ├── acceptance-testing-guide.md
+│   ├── contract-testing-guide.md
+│   ├── specification-review.md
+│   ├── verification-report-template.md
+│   └── evaluator-skills/
+│
+├── 09-spec-governance/
+│   ├── spec-lifecycle.md
+│   ├── change-request-template.md
+│   ├── traceability-template.yaml
+│   ├── approval-policy.md
+│   └── validation-scripts/
+│
+├── 10-evaluation/
+│   ├── metric-definition.md
+│   ├── spec-quality-checklist.md
+│   ├── benchmark-tasks/
+│   └── reports/
+│
+└── examples/
+    ├── lite-bug-fix/
+    ├── standard-feature/
+    └── critical-kyb-resubmission/
+</pre></div>
+</div>
+<p>这个共享工程资产仓库负责维护通用方法、模板、Skills 和检查工具。</p>
+<p>真正的功能 Spec 则应该优先存放在对应业务项目中，与业务代码建立版本关联。</p>
+<h2 id="section-95">业务仓库中的最终结构</h2>
+<div class="codebox"><div class="codehead"><span>TEXT</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span>enterprise-app/
+│
+├── AGENTS.md
+├── CLAUDE.md
+│
+├── docs/                       # L2 当前生产知识
+│   ├── domain/
+│   ├── architecture/
+│   ├── engineering/
+│   ├── contracts/
+│   └── decisions/
+│
+├── specs/                      # L3 功能规格
+│   ├── index.md
+│   ├── templates/
+│   └── KYB-231-resubmission/
+│       ├── spec.md
+│       ├── clarification.md
+│       ├── design.md
+│       ├── data-model.md
+│       ├── tasks.md
+│       ├── contracts/
+│       ├── acceptance.feature
+│       ├── traceability.yaml
+│       └── verification.md
+│
+├── apps/
+├── packages/
+├── services/
+├── tests/
+└── .github/
+</pre></div>
+</div>
+<p>这个结构是企业自定义的参考方案。使用 Spec Kit、Kiro 或 OpenSpec 时，应尽量遵循相应工具的原生目录机制，避免重复维护两套规格。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-16">本章开头</a><a href="#chapter-17">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-17">十七、组织角色与职责划分</h1>
+<p>L3 相比 L2，一个更加显著的变化是，产品、研发、QA 和业务领域负责人需要围绕同一份规格进行协作。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>L3 中的核心职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product Owner</td>
+<td>定义业务目标、优先级与产品范围</td>
+</tr>
+<tr>
+<td>Business Analyst</td>
+<td>需求分析、规则提炼与歧义识别</td>
+</tr>
+<tr>
+<td>Domain Owner</td>
+<td>确认领域行为、状态与业务不变量</td>
+</tr>
+<tr>
+<td>Software Architect</td>
+<td>技术设计、架构约束及重要决策</td>
+</tr>
+<tr>
+<td>Tech Lead</td>
+<td>任务拆解、设计审核、实现质量</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>根据规格实现代码并提供验证证据</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>独立定义验收实例与测试策略</td>
+</tr>
+<tr>
+<td>Security / Compliance</td>
+<td>确认安全、隐私及合规约束</td>
+</tr>
+<tr>
+<td>Engineering Productivity</td>
+<td>维护 SDD 模板、工具与效能指标</td>
+</tr>
+<tr>
+<td>Coding Agent</td>
+<td>辅助分析、生成规格、设计、代码及测试</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-96">核心 RACI 职责矩阵</h2>
+<p>R 表示负责执行，A 表示最终负责，C 表示参与协商，I 表示知会。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工程活动</th>
+<th style="text-align:center">产品/领域</th>
+<th style="text-align:center">Tech Lead</th>
+<th style="text-align:center">研发</th>
+<th style="text-align:center">QA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务意图定义</td>
+<td style="text-align:center">A/R</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">C</td>
+</tr>
+<tr>
+<td>需求规格编写</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">R</td>
+<td style="text-align:center">C</td>
+</tr>
+<tr>
+<td>业务规则确认</td>
+<td style="text-align:center">A/R</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">C</td>
+</tr>
+<tr>
+<td>技术设计</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">R</td>
+<td style="text-align:center">C</td>
+</tr>
+<tr>
+<td>实施任务拆解</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">R</td>
+<td style="text-align:center">C</td>
+</tr>
+<tr>
+<td>验收标准确认</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">R</td>
+</tr>
+<tr>
+<td>代码实现</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">R</td>
+<td style="text-align:center">C</td>
+</tr>
+<tr>
+<td>测试执行与验证</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">R</td>
+<td style="text-align:center">A</td>
+</tr>
+<tr>
+<td>业务验收</td>
+<td style="text-align:center">A</td>
+<td style="text-align:center">C</td>
+<td style="text-align:center">I</td>
+<td style="text-align:center">R</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是示例组织分工，不是通用固定制度。涉及合规的业务还需要增加对应授权角色。</p>
+<p>最核心的原则是：AI 可以承担大量执行工作，但业务意图的决定权、工程标准的制定权以及交付责任不能变得模糊。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-17">本章开头</a><a href="#chapter-18">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-18">十八、L3 工程成熟度验收标准</h1>
+<p>以下将十个工程建设模块转化为可操作的验收清单。</p>
+<section class="widget checklist" data-kind="acceptance" data-total="20"><h3 id="section-97">L3 Spec Engineering 验收工具</h3><div class="stats"><div><small>建设完成度</small><b class="percent">0%</b></div><div><small>已确认验收项</small><b class="count">0/20</b></div></div><div class="track"><div class="progress" style="width:0%"></div></div><div class="checkgroup"><h4>需求工程<span class="groupcount">0/4</span></h4><label class="check"><input type="checkbox"/><span>建立需求分析与澄清标准</span></label><label class="check"><input type="checkbox"/><span>关键业务决策具有明确负责人</span></label><label class="check"><input type="checkbox"/><span>建立分级 Definition of Ready</span></label><label class="check"><input type="checkbox"/><span>真实任务能够记录并解决需求歧义</span></label></div><div class="checkgroup"><h4>规格体系<span class="groupcount">0/4</span></h4><label class="check"><input type="checkbox"/><span>建立分级软件规格模板</span></label><label class="check"><input type="checkbox"/><span>功能需求具有稳定的需求 ID</span></label><label class="check"><input type="checkbox"/><span>核心业务规则具备明确行为实例</span></label><label class="check"><input type="checkbox"/><span>复杂状态与接口具备结构化契约</span></label></div><div class="checkgroup"><h4>设计与任务<span class="groupcount">0/4</span></h4><label class="check"><input type="checkbox"/><span>建立技术设计与审核规范</span></label><label class="check"><input type="checkbox"/><span>技术方案能够追溯对应需求</span></label><label class="check"><input type="checkbox"/><span>任务具备明确范围、依赖和完成标准</span></label><label class="check"><input type="checkbox"/><span>Coding Agent 能根据规格执行任务</span></label></div><div class="checkgroup"><h4>验证与质量<span class="groupcount">0/4</span></h4><label class="check"><input type="checkbox"/><span>开发前已经确认关键验收标准</span></label><label class="check"><input type="checkbox"/><span>需求能够映射至对应验证方法</span></label><label class="check"><input type="checkbox"/><span>关键验收标准不能被普通 Agent 自行弱化</span></label><label class="check"><input type="checkbox"/><span>真实交付具备独立验证证据</span></label></div><div class="checkgroup"><h4>治理与效能<span class="groupcount">0/4</span></h4><label class="check"><input type="checkbox"/><span>建立需求与设计、任务、测试的追踪机制</span></label><label class="check"><input type="checkbox"/><span>建立规格版本及变更审核制度</span></label><label class="check"><input type="checkbox"/><span>交付后的长期知识能够反馈至 L2</span></label><label class="check"><input type="checkbox"/><span>完成 L2/L3 实际试点效果对照</span></label></div><div class="node"><strong>验收判断</strong><div class="judgment">尚有 20 项能力需要确认。应优先解决关键需求歧义、验收标准与规格一致性问题。</div></div><button class="reset" type="button">重置验收清单</button><p class="desc">本文设计的内部自评模型，不是正式行业认证标准。完成度不代表实际质量达标。</p></section>
+<h2 id="section-98">试点量化验收指标</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>内部目标示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关键业务需求确认率</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>关键需求可追踪率</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>高风险需求验收验证率</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>未批准的关键规格偏差</td>
+<td>0</td>
+</tr>
+<tr>
+<td>未经确认的关键业务假设</td>
+<td>0</td>
+</tr>
+<tr>
+<td>规格与实现不一致率</td>
+<td>较 L2 基线下降</td>
+</tr>
+<tr>
+<td>需求原因导致的返工</td>
+<td>较 L2 基线下降</td>
+</tr>
+<tr>
+<td>首次验收通过率</td>
+<td>较 L2 基线提升</td>
+</tr>
+<tr>
+<td>综合研发成本</td>
+<td>在质量不降低的前提下改善</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些数值是内部试点目标建议，而非经过统计验证的行业平均水平。</p>
+<p>尤其对于核心业务需求，不能用平均验收通过率来抵消某一条关键业务规则验证失败的问题。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-18">本章开头</a><a href="#chapter-19">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-19">十九、L3 工程建设的十大反模式</h1>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>反模式</th>
+<th>推荐实践</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>让 AI 自己生成 Spec，再无条件执行</td>
+<td>关键业务决策由授权人员确认</td>
+</tr>
+<tr>
+<td>所有需求都编写几十页规格</td>
+<td>根据风险采用 Lite / Standard / Critical</td>
+</tr>
+<tr>
+<td>将需求、设计与代码细节混杂</td>
+<td>区分 What、How、Tasks</td>
+</tr>
+<tr>
+<td>规格只描述正常路径</td>
+<td>补充异常、并发、权限及失败恢复</td>
+</tr>
+<tr>
+<td>Spec 只是自然语言文档</td>
+<td>按需增加状态机、决策表、Schema</td>
+</tr>
+<tr>
+<td>先实现代码，再补验收标准</td>
+<td>尽可能先确认可验证的完成条件</td>
+</tr>
+<tr>
+<td>允许 AI 修改测试使代码通过</td>
+<td>实施独立验证和受控测试修改</td>
+</tr>
+<tr>
+<td>只检查任务是否完成</td>
+<td>检查需求是否获得实际验收证据</td>
+</tr>
+<tr>
+<td>需求变化后只修改代码</td>
+<td>从 Spec 源头更新相关工程资产</td>
+</tr>
+<tr>
+<td>认为安装 Spec Kit 就完成 L3</td>
+<td>同时建设需求工程、验证与治理能力</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-99">最值得警惕的反模式：规格形式主义</h2>
+<figure class="diagram"><div class="compare"><div class="node"><strong>错误的 SDD 模式</strong><div class="node"><strong>AI 生成大量文档</strong></div><div class="arrow">↓</div><div class="node"><strong>没有认真确认需求</strong></div><div class="arrow">↓</div><div class="node"><strong>AI 根据文档编码</strong></div><div class="arrow">↓</div><div class="node"><strong>生成与实现一致的测试</strong></div><div class="arrow">↓</div><div class="node"><strong>宣称全部完成</strong></div> <div class="desc">文档数量增加，但需求风险没有真正降低。</div></div><div class="node"><strong>正确的 SDD 模式</strong><div class="node"><strong>明确业务目标</strong></div><div class="arrow">↓</div><div class="node"><strong>确认真实规则与边界</strong></div><div class="arrow">↓</div><div class="node"><strong>建立可验证规格</strong></div><div class="arrow">↓</div><div class="node"><strong>基于规格实现</strong></div><div class="arrow">↓</div><div class="node"><strong>独立验收与反馈</strong></div> <div class="desc">规格真正成为协作协议和质量判断依据。</div></div></div></figure>
+<p>AI 的出现让编写文档变得非常容易，但没有让业务决策变得同样容易。</p>
+<p>企业不应该把低成本生成的大量规格文档，误认为高质量需求工程能力。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-19">本章开头</a><a href="#chapter-20">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-20">二十、L3 工业界参考资料与学习体系</h1>
+<h2 id="section-100">1. AI 原生规格驱动开发实践</h2>
+<figure class="diagram"><div class="steps"><div class="node"><strong><a href="https://github.com/github/spec-kit" rel="noopener noreferrer" target="_blank">GitHub Spec Kit</a></strong><div class="desc">核心实践资料</div><div class="desc">重点学习 Constitution、Specify、Clarify、Plan、Tasks、Analyze、Implement、Converge，以及不同规格持久化方式。</div></div><div class="node"><strong><a href="https://kiro.dev/docs/specs/" rel="noopener noreferrer" target="_blank">Kiro Specs Documentation</a></strong><div class="desc">产品化 SDD 实践</div><div class="desc">重点学习 EARS、需求与设计分离、任务拆解和集成式规格开发体验。</div></div><div class="node"><strong><a href="https://github.com/Fission-AI/OpenSpec" rel="noopener noreferrer" target="_blank">OpenSpec</a></strong><div class="desc">已有系统的增量规格管理</div><div class="desc">重点学习 Current Spec、Delta Spec、Change Proposal 和 Archive。</div></div><div class="node"><strong><a href="https://www.anthropic.com/research/harness-design-long-running-apps" rel="noopener noreferrer" target="_blank">Harness Design for Long-running Application Development</a></strong><div class="desc">Anthropic · 2026-03-24</div><div class="desc">本阶段重点学习 Planner 如何生成规格、Generator 如何实现以及 Evaluator 如何进行独立验证。</div></div><div class="node"><strong><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" rel="noopener noreferrer" target="_blank">Demystifying Evals for AI Agents</a></strong><div class="desc">Anthropic · 2026-01-09</div><div class="desc">重点学习评估任务、验证器、验收结果与 Agent 执行质量之间的关系。</div></div><div class="node"><strong><a href="https://openai.com/index/harness-engineering/" rel="noopener noreferrer" target="_blank">Harness Engineering: Leveraging Codex in an Agent-first World</a></strong><div class="desc">OpenAI · 工程案例</div><div class="desc">本阶段重点研究如何将复杂目标分解为设计、实现、测试和验证等可理解的工程活动。</div></div></div></figure>
+<h2 id="section-101">2. 传统软件工业实践</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>原始资料</th>
+<th>学习重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.iso.org/standard/72089.html" rel="noopener noreferrer" target="_blank">ISO/IEC/IEEE 29148</a></td>
+<td>软件需求工程与需求质量</td>
+</tr>
+<tr>
+<td><a href="https://alistairmavin.com/ears/" rel="noopener noreferrer" target="_blank">EARS Official Guide</a></td>
+<td>结构化需求语言</td>
+</tr>
+<tr>
+<td><a href="https://martinfowler.com/bliki/SpecificationByExample.html" rel="noopener noreferrer" target="_blank">Specification by Example</a></td>
+<td>使用实例定义软件行为</td>
+</tr>
+<tr>
+<td><a href="https://cucumber.io/docs/bdd/example-mapping/" rel="noopener noreferrer" target="_blank">Cucumber Example Mapping</a></td>
+<td>协作式业务规则发现</td>
+</tr>
+<tr>
+<td><a href="https://cucumber.io/docs/gherkin/reference/" rel="noopener noreferrer" target="_blank">Gherkin Reference</a></td>
+<td>可结构化执行的行为描述</td>
+</tr>
+<tr>
+<td><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability" rel="noopener noreferrer" target="_blank">NASA Requirements Traceability</a></td>
+<td>双向需求追踪</td>
+</tr>
+<tr>
+<td><a href="https://spec.openapis.org/oas/" rel="noopener noreferrer" target="_blank">OpenAPI Specification</a></td>
+<td>机器可读接口规格</td>
+</tr>
+<tr>
+<td><a href="https://docs.pact.io/" rel="noopener noreferrer" target="_blank">Pact Documentation</a></td>
+<td>消费者驱动契约测试</td>
+</tr>
+<tr>
+<td><a href="https://playwright.dev/docs/best-practices" rel="noopener noreferrer" target="_blank">Playwright Best Practices</a></td>
+<td>用户行为验证</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-102">3. 推荐精读的经典书籍</h2>
+<figure class="diagram"><div class="steps"><div class="node"><strong>Software Requirements</strong><div class="desc">Karl Wiegers、Joy Beatty</div><div class="desc">L3 最基础的理论书籍，重点理解需求获取、分析、规格化、验证、变更管理及需求工程实践。</div></div><div class="node"><strong>Specification by Example</strong><div class="desc">Gojko Adzic</div><div class="desc">学习如何将业务需求转化为具体实例、可执行规格和持续维护的活文档。</div></div><div class="node"><strong>Test-Driven Development: By Example</strong><div class="desc">Kent Beck</div><div class="desc">理解如何以测试作为反馈机制，逐步完成代码设计与实现。</div></div><div class="node"><strong>Domain-Driven Design</strong><div class="desc">Eric Evans</div><div class="desc">理解领域语言、业务建模和领域不变量，建立复杂业务规格的认知基础。</div></div></div></figure>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-20">本章开头</a><a href="#chapter-21">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-21">二十一、个人工程实战项目建设建议</h1>
+<p>结合你之前的 KYC/KYB 大版本升级、React、TypeScript、Monorepo 和工程效能建设经验，我建议不要只拿一个简单 Todo List 学习 Spec-driven Development。</p>
+<p>可以直接选择具有真实工程复杂度的业务项目。</p>
+<p>建议命名为：</p>
+<p><strong>AI Coding Specification Engineering Lab</strong></p>
+<p>以 <code>mini-exchange</code> 或独立的 KYB Demo 作为业务承载项目，完成下面六个递进式实验。</p>
+<figure class="diagram"><div class="steps"><div class="node"><strong>实验一：建立 Lite Spec 开发模式</strong><div class="desc">选择一个实际 Bug，使用结构化需求和验收标准，完成最小规格驱动开发闭环。</div><div class="desc">产物：Lite Spec + Regression Test + PR</div></div><div class="node"><strong>实验二：使用 Spec Kit 开发完整业务功能</strong><div class="desc">建设 Constitution、Spec、Plan、Tasks，体验需求到实现的完整过程。</div><div class="desc">产物：完整 Spec Kit 功能目录</div></div><div class="node"><strong>实验三：建设复杂领域行为规格</strong><div class="desc">针对 KYB 表单、股东关系、认证状态转换建立 EARS、Gherkin、决策表和状态模型。</div><div class="desc">产物：Domain Behavior Specification</div></div><div class="node"><strong>实验四：建设可执行规格体系</strong><div class="desc">使用 Vitest、Playwright、MSW、Schema 校验与适当的后端集成测试验证规格。</div><div class="desc">产物：Executable Specification Suite</div></div><div class="node"><strong>实验五：OpenSpec 增量变更管理</strong><div class="desc">在已经实现的业务系统中引入新的功能需求，实践 Delta Spec、变更影响分析与规格归档。</div><div class="desc">产物：Current Spec + Delta Spec + Archive</div></div><div class="node"><strong>实验六：建设需求追踪与规格质量检查工具</strong><div class="desc">使用 TypeScript 编写简单脚本，检查需求 ID、任务引用、验收标准和测试映射是否完整。</div><div class="desc">产物：Spec Validator + Traceability Report</div></div></div></figure>
+<p>其中第六项尤其适合作为工程效能建设方向的实践成果。</p>
+<p>例如实现一个企业自己的 <code>spec-check</code> CLI：</p>
+<div class="codebox"><div class="codehead"><span>BASH</span><button class="copy" type="button">复制代码</button></div><div class="highlight"><pre><span></span><span class="c1"># 校验规格格式及必填字段</span>
+spec-check<span class="w"> </span>validate
+
+<span class="c1"># 检查需求 ID 是否唯一</span>
+spec-check<span class="w"> </span>requirements
+
+<span class="c1"># 检查需求与任务映射</span>
+spec-check<span class="w"> </span>traceability
+
+<span class="c1"># 检查验收测试关联</span>
+spec-check<span class="w"> </span>coverage
+
+<span class="c1"># 生成规格质量报告</span>
+spec-check<span class="w"> </span>report
+</pre></div>
+</div>
+<p>上述命令是建议自研工具的接口设计，不是已经存在的 npm 包，也不是已完成的工具。</p>
+<p>它不需要进行复杂的 LLM 推理，第一版完全可以使用 TypeScript、Markdown AST、YAML Parser 和 JSON Schema Validator 实现确定性检查。</p>
+<p>可以逐步扩展到跨文档一致性分析，但需要区分确定性错误与模型推断出的疑似问题。</p>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-21">本章开头</a><a href="#chapter-22">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-22">二十二、总结：L3 到底建设了什么？</h1>
+<figure class="diagram"><h3 id="section-103">L3 · Spec-driven Coding</h3><div class="desc">Intent-to-Implementation Engineering System</div><svg class="vector" role="img" viewbox="0 0 350 390" xmlns="http://www.w3.org/2000/svg"><defs><marker id="huba" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker><marker id="hubg" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="5" y="5"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="62.0" y="21">需求工程</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="62.0" y="36">Requirements</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="231" y="5"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="288.0" y="21">规格标准</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="288.0" y="36">Specification</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="5" y="82"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="62.0" y="98">行为规格</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="62.0" y="113">BDD / SBE</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="231" y="82"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="288.0" y="98">形式化规格</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="288.0" y="113">Contracts / Models</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="5" y="159"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="62.0" y="175">技术设计</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="62.0" y="190">Technical Design</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="231" y="159"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="288.0" y="175">任务分解</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="288.0" y="190">Task Planning</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="5" y="236"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="62.0" y="252">SDD 工具</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="62.0" y="267">Development SOP</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="231" y="236"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="288.0" y="252">规格验证</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="288.0" y="267">Verification</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="5" y="313"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="62.0" y="329">需求追踪</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="62.0" y="344">Traceability</text><rect fill="#8793a418" height="61" rx="5" stroke="#8793a4" width="114" x="231" y="313"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="288.0" y="329">质量评估</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="288.0" y="344">Evaluation</text><path d="M119 35.5 L128 190 M231 35.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.4"></path><path d="M119 112.5 L128 190 M231 112.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.4"></path><path d="M119 189.5 L128 190 M231 189.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.4"></path><path d="M119 266.5 L128 190 M231 266.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.4"></path><path d="M119 343.5 L128 190 M231 343.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.4"></path><rect fill="#166b65" height="105" rx="10" width="96" x="127" y="138"></rect><text fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle" x="175" y="161">Spec-driven</text><text fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle" x="175" y="180">Development</text><text fill="#ffffff" font-size="10" font-weight="400" text-anchor="middle" x="175" y="201">业务意图到实现</text><text fill="#ffffff" font-size="10" font-weight="400" text-anchor="middle" x="175" y="216">的工程体系</text></svg></figure>
+<p>最终，L3 实现了十项工程化转变。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>建设前</th>
+<th>建设后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始需求直接交给 AI</td>
+<td>先进行结构化需求分析</td>
+</tr>
+<tr>
+<td>需求规则存在大量歧义</td>
+<td>明确且可审核的软件规格</td>
+</tr>
+<tr>
+<td>产品与研发理解不一致</td>
+<td>使用行为实例建立共识</td>
+</tr>
+<tr>
+<td>复杂规则全部用自然语言描述</td>
+<td>状态机、决策表与机器可读契约</td>
+</tr>
+<tr>
+<td>AI 直接决定技术方案</td>
+<td>基于项目上下文的技术设计</td>
+</tr>
+<tr>
+<td>一次生成大量代码</td>
+<td>按可验证任务实施</td>
+</tr>
+<tr>
+<td>每个人开发方式不同</td>
+<td>标准 SDD 开发方法</td>
+</tr>
+<tr>
+<td>根据代码生成验收标准</td>
+<td>根据规格独立验证实现</td>
+</tr>
+<tr>
+<td>需求、代码、测试相互脱节</td>
+<td>双向需求追踪</td>
+</tr>
+<tr>
+<td>需求变化直接修改代码</td>
+<td>受控规格变更与持续治理</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-104">最核心的四项建设优先级</h2>
+<p>如果企业资源有限，我建议首先建设以下四项能力。</p>
+<figure class="diagram"><div class="steps"><div class="node"><strong>01 · Requirement Analysis &amp; Specification</strong><div class="desc">将模糊业务意图转化为经过确认的、结构化的软件需求。</div></div><div class="node"><strong>02 · Technical Design &amp; Task Planning</strong><div class="desc">将需求规格转化为符合企业架构约束、可以逐步实施的工程方案。</div></div><div class="node"><strong>03 · Executable Acceptance Specification</strong><div class="desc">将关键业务行为转化为可以独立执行、具有客观证据的验收机制。</div></div><div class="node"><strong>04 · Traceability &amp; Spec Governance</strong><div class="desc">建立需求、设计、代码、测试之间的追踪关系，并维护规格生命周期。</div></div></div></figure>
+<hr/>
+<nav class="chapter-end"><a href="#chapter-22">本章开头</a><a href="#chapter-23">下一章 →</a><a href="#intro">返回导读</a></nav><h1 id="chapter-23">二十三、L1、L2、L3 工程体系的阶段性整合</h1>
+<p>到这里，我们已经完整拆解了前三个成熟度阶段。</p>
+<p>可以将它们理解为三个相互协作的软件生产子系统。</p>
+<figure class="diagram flow"><div class="node"><strong>L1 · AI Coding Foundation</strong><div class="desc">标准化开发能力</div><div class="tiles"><div>Prompt Standard</div><div>Prompt Library</div><div>Development SOP</div><div>Quality Assurance</div></div></div><div class="arrow">+</div><div class="node"><strong>L2 · Context Engineering</strong><div class="desc">企业生产知识体系</div><div class="tiles"><div>Domain Knowledge</div><div>Architecture Knowledge</div><div>Rules / Skills</div><div>Context Retrieval</div><div>Contracts</div><div>Knowledge Lifecycle</div></div></div><div class="arrow">+</div><div class="node"><strong>L3 · Specification Engineering</strong><div class="desc">业务意图形式化体系</div><div class="tiles"><div>Requirements</div><div>Specification</div><div>Technical Design</div><div>Task Planning</div><div>Acceptance Tests</div><div>Traceability</div></div></div><div class="arrow">↓</div><div class="node"><strong>Spec-driven AI-assisted Software Development</strong><div class="desc">正确的开发方法 + 正确的生产知识 + 明确的目标规格</div></div><div class="arrow">↓</div><div class="node"><strong>Verified Software Delivery</strong><div class="desc">具有需求、实现和验收证据的软件交付</div></div></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>核心能力</th>
+<th>L1</th>
+<th>L2</th>
+<th>L3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建设对象</td>
+<td>开发方法</td>
+<td>生产知识</td>
+<td>业务意图</td>
+</tr>
+<tr>
+<td>核心工程资产</td>
+<td>Prompt、SOP</td>
+<td>Knowledge、Rules</td>
+<td>Spec、Design、Tests</td>
+</tr>
+<tr>
+<td>解决的问题</td>
+<td>AI 如何正确开展编码</td>
+<td>AI 如何理解项目</td>
+<td>AI 应该实现怎样的软件</td>
+</tr>
+<tr>
+<td>主要质量依据</td>
+<td>工程规范</td>
+<td>项目知识与约束</td>
+<td>目标规格与验收标准</td>
+</tr>
+<tr>
+<td>复用对象</td>
+<td>优秀开发经验</td>
+<td>组织生产知识</td>
+<td>可复用的业务规格</td>
+</tr>
+<tr>
+<td>人类核心职责</td>
+<td>指导与验证</td>
+<td>知识维护</td>
+<td>业务决策与设计</td>
+</tr>
+<tr>
+<td>AI 主要定位</td>
+<td>编码助手</td>
+<td>上下文感知的开发者</td>
+<td>规格驱动的实现者</td>
+</tr>
+</tbody>
+</table></div>
+<p>本文的十大模块、规格分级制度、六周路线图、技术架构及验收指标，是基于传统软件工业与当前 AI Coding 实践综合设计的参考方法，并非某个机构已经认证的统一成熟度标准。示例代码、业务规则及工程效果数据没有在实际项目中运行验证。</p>
+<hr/>
+<h2 id="conclusion">最后：从第一性原理理解 L3 的长期价值</h2>
+<p>随着大模型不断增强，编写代码、查找代码、生成测试乃至生成技术方案的成本，都有可能持续下降。</p>
+<p>但是，以下几类成本不一定会随模型能力同步消失。</p>
+<figure class="diagram"><div class="steps"><div class="node"><strong>01 · Intent Definition</strong><div class="desc">定义软件真正需要解决的问题。</div></div><div class="node"><strong>02 · Business Decision</strong><div class="desc">在多个可能的业务规则之间做出选择。</div></div><div class="node"><strong>03 · Trade-off</strong><div class="desc">在性能、成本、复杂度、安全性和交付周期之间进行取舍。</div></div><div class="node"><strong>04 · Correctness Definition</strong><div class="desc">确定什么样的软件行为才是正确的。</div></div><div class="node"><strong>05 · Verification</strong><div class="desc">获得足够证据，证明实际系统满足已经确认的目标。</div></div></div></figure>
+<p>这些恰恰是 Spec-driven Development 需要解决的问题。</p>
+<p>因此，L3 的长期价值不在于让 AI 生成更多规格文档，而在于将软件工程中原本大量依赖隐性理解、个人经验和临时沟通的需求与设计决策，转化为可以共同理解、准确执行、客观验证和持续维护的工程资产。</p>
+<p><strong>L1 建设的是开发方法，L2 建设的是生产知识，L3 建设的是软件生产的意图表达与正确性标准。</strong></p>
+<p>从某种意义上讲，AI 越擅长实现软件，能够准确描述软件应该是什么样子、以及怎样证明它正确的人，就越具有重要的工程价值。</p>
+<p>这也是资深软件工程师向 AI Native Software Architect 演进时，最值得建设的一项核心能力。</p>
+</article><section class="archive-note" id="archive-note"><h2>归档与还原说明</h2><p>本文件根据当前会话可见的 L3 原始回答进行人工转录与 HTML 重建，保留原回答 23 章、导读与结语的顺序；原提问见封面之后。正文代码及示例按原内容录入，未对技术案例进行实际项目验证。</p><p>结构检查：23 章、45 张表格、35 个代码块、46 处图形/图文组件、4 个公式、3 个主要交互工具。CSS、JS、SVG 与语法高亮均内嵌。外部参考资料仅为可选链接，不参与离线渲染。</p><p>还原限制：未取得平台原始消息导出文件、引用弹窗的完整来源元数据或原界面截图，无法证明全文逐字符零差异、逐像素视觉一致。原引用卡片以可定位的资料链接或第二十章索引替代；图标、工具卡片、状态图、时序图和交互控件采用等义 HTML/SVG/JS 重建，部分布局、颜色及换行与原界面不同。原聊天中的进度提示、工具搜索状态和个性化引用标记不属于技术正文，未重建其平台行为。交互控件在单页内可运行，不连接实际项目。</p><p>检查结果：已核对全部 35 个代码块与转录源一致（忽略末尾换行），全部章节链接有效，断网模拟下没有外部 HTTP 请求或 JavaScript 异常；效能模拟器、任务清单、20 项验收工具、主题切换及目录跳转通过功能测试。已检查桌面与 390px 移动端封面、业务状态机及模拟器的渲染截图，移动端无整页横向溢出。测试环境限制直接 file:// 导航，因此采用将完整 HTML 内容注入离线 Chromium 页面测试；实际用户设备的本地文件打开行为未直接测试。视觉检查为代表性抽查，不是每一张图与原界面的像素比较。<br>本说明为归档过程新增内容，不属于原始技术回答。</p></section><footer>AI Coding 工程化落地 · L3 · Offline Edition</footer></main></div><script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+$('#theme').onclick=()=>{document.body.classList.toggle('dark');$('#theme').textContent=document.body.classList.contains('dark')?'浅色':'深色'};
+$('#print').onclick=()=>window.print();
+function onScroll(){let max=document.documentElement.scrollHeight-innerHeight;$('.read-progress').style.width=(max?scrollY/max*100:0)+'%';let active='intro';for(const h of $$('article h1, #conclusion'))if(h.getBoundingClientRect().top<140)active=h.id;for(const a of $$('aside a'))a.classList.toggle('active',a.getAttribute('href')==='#'+active)}addEventListener('scroll',onScroll,{passive:true});onScroll();
+for(const b of $$('.copy'))b.onclick=async()=>{let t=$('pre',b.closest('.codebox')).innerText;try{await navigator.clipboard.writeText(t)}catch(e){let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='已复制';setTimeout(()=>b.textContent='复制代码',1500)};
+for(const w of $$('.checklist')){let boxes=$$('input[type=checkbox]',w);function update(){let n=boxes.filter(b=>b.checked).length,t=boxes.length,p=Math.round(n/t*100);$('.percent',w).textContent=p+'%';$('.count',w).textContent=n+'/'+t;$('.progress',w).style.width=p+'%';for(const g of $$('.checkgroup',w)){let c=$('.groupcount',g);if(c)c.textContent=$$('input:checked',g).length+'/'+$$('input',g).length}let j=$('.judgment',w);if(j)j.textContent=n===t?'已覆盖建议的 L3 建设项。仍需确认每项对应的真实工程证据，以及实际交付结果。':'尚有 '+(t-n)+' 项能力需要确认。应优先解决关键需求歧义、验收标准与规格一致性问题。'}boxes.forEach(b=>b.onchange=update);$('.reset',w).onclick=()=>{boxes.forEach(b=>b.checked=false);update()};update()}
+const cols=['#7970a1','#647caa','#267b9e','#168579','#c66a55'];function sim(){let a=[],b=[];for(let i=0;i<5;i++)for(const [k,arr] of [['a',a],['b',b]]){let v=+$('#'+k+i).value;arr.push(v);$('#'+k+i+'o').textContent=v+'h'}let A=a.reduce((x,y)=>x+y,0),B=b.reduce((x,y)=>x+y,0),M=Math.max(A,B,1);$('#suma').textContent=A+'h';$('#sumb').textContent=B+'h';$('#saving').textContent=A?((A-B)/A*100).toFixed(1)+'%':'—';for(const [k,arr,total] of [['a',a,A],['b',b,B]]){$('#'+k+'label').textContent=total+'h';$('#'+k+'bar').innerHTML=arr.map((v,i)=>'<div style="width:'+(v/M*100)+'%;background:'+cols[i]+'">'+(v>=3?v+'h':'')+'</div>').join('')};$('#simresult').textContent=A>B?'当前参数下，L3 净节省 '+(A-B)+' 人时。':A<B?'当前参数下，L3 额外增加 '+(B-A)+' 人时。需要检查规格是否过重，或任务本身是否适合完整 SDD。':'当前两种模式的总投入相同。'}$$('#simulator input').forEach(x=>x.oninput=sim);sim();
+</script></body></html>

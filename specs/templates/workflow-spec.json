@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "SPEC-EXAMPLE",
+  "revision": "1.0.0",
+  "goal": "",
+  "risk": "low",
+  "scope": [],
+  "nonGoals": [],
+  "constraints": [],
+  "exceptions": [],
+  "risks": [],
+  "requirements": [
+    {
+      "id": "FR-001",
+      "text": ""
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-001",
+      "requirementIds": ["FR-001"],
+      "given": "",
+      "when": "",
+      "then": "",
+      "verification": ""
+    }
+  ],
+  "openQuestions": []
+}

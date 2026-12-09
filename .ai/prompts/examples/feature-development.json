@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "task_id": "EX-001-prompt-example",
+  "template": "feature-development",
+  "risk": "low",
+  "goal": "在现有模拟行情列表增加涨跌幅筛选，并与币种搜索组合生效。",
+  "context": [
+    "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+    "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+  ],
+  "related_files": [
+    "src/features/markets/components/market-dashboard.tsx",
+    "src/domain/market/filter-markets.ts",
+    "src/domain/market/types.ts",
+    "tests/e2e/smoke.spec.ts"
+  ],
+  "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+  "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+  "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+  "examples": ["涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"],
+  "verification": [
+    "切换全部/上涨/下跌后结果满足符号条件。",
+    "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+    "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+  ],
+  "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+  "inputs": {
+    "acceptance_criteria": "支持全部、上涨、下跌三个条件；和现有大小写不敏感搜索组合，空结果可恢复。"
+  }
+}

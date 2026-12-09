@@ -1,0 +1,169 @@
+schema_version: 1
+library_version: 1.0.0
+status: pilot
+owner: project-maintainer-unassigned
+base_fragments:
+  - fragments/base.md
+  - fragments/react-next.md
+  - fragments/exchange.md
+templates:
+  - id: feature-development
+    name: 业务功能开发
+    path: templates/development/feature-development.md
+    version: 1.0.0
+    status: pilot
+    category: development
+    access: write
+    default_mode: standard
+    required_inputs:
+      - acceptance_criteria
+  - id: component-development
+    name: React 组件开发
+    path: templates/development/component-development.md
+    version: 1.0.0
+    status: pilot
+    category: development
+    access: write
+    default_mode: standard
+    required_inputs:
+      - component_contract
+      - ui_states
+  - id: api-integration
+    name: API 与 Mock 集成
+    path: templates/development/api-integration.md
+    version: 1.0.0
+    status: pilot
+    category: development
+    access: write
+    default_mode: standard
+    required_inputs:
+      - api_contract
+      - failure_cases
+  - id: utility-function
+    name: 纯函数与领域规则
+    path: templates/development/utility-function.md
+    version: 1.0.0
+    status: pilot
+    category: development
+    access: write
+    default_mode: quick
+    required_inputs:
+      - input_output_examples
+  - id: bug-analysis
+    name: 缺陷定位分析
+    path: templates/debugging/bug-analysis.md
+    version: 1.0.0
+    status: pilot
+    category: debugging
+    access: read-only
+    default_mode: diagnostic
+    required_inputs:
+      - reproduction_steps
+      - expected_behavior
+      - actual_behavior
+  - id: bug-fix
+    name: 最小缺陷修复
+    path: templates/debugging/bug-fix.md
+    version: 1.0.0
+    status: pilot
+    category: debugging
+    access: write
+    default_mode: diagnostic
+    required_inputs:
+      - reproduction_steps
+      - expected_behavior
+      - actual_behavior
+  - id: unit-test
+    name: 单元测试补齐
+    path: templates/testing/unit-test.md
+    version: 1.0.0
+    status: pilot
+    category: testing
+    access: write
+    default_mode: quick
+    required_inputs:
+      - behavior_cases
+  - id: integration-test
+    name: 模块与接口集成测试
+    path: templates/testing/integration-test.md
+    version: 1.0.0
+    status: pilot
+    category: testing
+    access: write
+    default_mode: standard
+    required_inputs:
+      - integration_boundary
+      - behavior_cases
+  - id: edge-case-analysis
+    name: 边界与失败场景分析
+    path: templates/testing/edge-case-analysis.md
+    version: 1.0.0
+    status: pilot
+    category: testing
+    access: read-only
+    default_mode: standard
+    required_inputs:
+      - behavior_contract
+  - id: code-review
+    name: 代码审核
+    path: templates/review/code-review.md
+    version: 1.0.0
+    status: pilot
+    category: review
+    access: read-only
+    default_mode: standard
+    required_inputs:
+      - review_target
+  - id: security-review
+    name: 前端安全审核
+    path: templates/review/security-review.md
+    version: 1.0.0
+    status: pilot
+    category: review
+    access: read-only
+    default_mode: controlled
+    required_inputs:
+      - trust_boundaries
+  - id: performance-review
+    name: React 与 Next.js 性能审核
+    path: templates/review/performance-review.md
+    version: 1.0.0
+    status: pilot
+    category: review
+    access: read-only
+    default_mode: standard
+    required_inputs:
+      - performance_symptom
+      - measurement_plan
+  - id: behavior-preserving
+    name: 保持行为的重构
+    path: templates/refactoring/behavior-preserving.md
+    version: 1.0.0
+    status: pilot
+    category: refactoring
+    access: write
+    default_mode: standard
+    required_inputs:
+      - invariants
+      - regression_checks
+  - id: code-explanation
+    name: 代码与调用链解释
+    path: templates/documentation/code-explanation.md
+    version: 1.0.0
+    status: pilot
+    category: documentation
+    access: read-only
+    default_mode: quick
+    required_inputs:
+      - questions
+  - id: api-documentation
+    name: 接口文档维护
+    path: templates/documentation/api-documentation.md
+    version: 1.0.0
+    status: pilot
+    category: documentation
+    access: write
+    default_mode: standard
+    required_inputs:
+      - api_surface
+      - documentation_target

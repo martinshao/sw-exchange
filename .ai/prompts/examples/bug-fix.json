@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "task_id": "DEMO-bug-fix",
+  "template": "bug-fix",
+  "risk": "low",
+  "goal": "先核实未知代码查询是否误返回匹配项，若成立再修复。",
+  "context": [
+    "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+    "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+  ],
+  "related_files": [
+    "src/domain/market/filter-markets.ts",
+    "src/domain/market/filter-markets.test.ts"
+  ],
+  "scope": ["src/", "tests/", "docs/api/"],
+  "non_goals": ["不实现真实业务服务。"],
+  "constraints": ["保持现有公共协议，不为示例制造缺陷或无关修改。"],
+  "examples": ["依据指定文件和场景输入核对实际行为。"],
+  "verification": [
+    "验证场景输入中的可观察结果，运行 pnpm check；未复现问题则报告无需修复。"
+  ],
+  "deliverables": ["范围内结果及实际验证证据。"],
+  "inputs": {
+    "reproduction_steps": "用查询 no-such-coin 调用 filterMarkets，记录实际返回；不得假定缺陷已存在。",
+    "expected_behavior": "返回空数组。",
+    "actual_behavior": "待实际复现；当前实现可能已正确，不要为示例制造 Bug。"
+  }
+}

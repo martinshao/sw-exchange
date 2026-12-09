@@ -1,0 +1,1738 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="L1 Prompt-driven Coding 工程化建设指南，完整对话离线知识小册子"><title>L1：Prompt-driven Coding 工程化建设指南</title><style>
+:root{color-scheme:light;--bg:#f3f5f7;--paper:#fff;--ink:#182735;--muted:#64748b;--line:#dbe2e8;--soft:#f1f5f8;--teal:#166b65;--link:#166b65;--code:#f6f8fa;--sidebar:290px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-size:16px;line-height:1.85}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}button,select,textarea,input{font:inherit}button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:.25rem .75rem;cursor:pointer}button:hover{border-color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #267b9e;outline-offset:3px}#topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;min-height:56px}#topbar .brand{font-size:14px;font-weight:700;letter-spacing:.02em}#topbar .actions{display:flex;gap:6px;align-items:center}#topbar button{font-size:12px}#readprogress{height:3px;background:var(--teal);position:absolute;bottom:-1px;left:0;width:0}aside{position:fixed;left:0;top:58px;bottom:0;width:var(--sidebar);overflow:auto;padding:24px 18px;background:var(--paper);border-right:1px solid var(--line)}aside .toc-label{font-size:12px;letter-spacing:.18em;color:var(--muted);margin:0 0 12px}aside nav a{display:block;font-size:13px;line-height:1.55;color:var(--muted);padding:6px 8px;border-left:2px solid transparent;overflow-wrap:anywhere}aside nav a.toc-h1{font-weight:650;color:var(--ink);margin-top:8px}aside nav a.toc-h2{padding-left:20px;font-size:12px}aside nav a.active{color:var(--teal);border-left-color:var(--teal);background:var(--soft)}main{margin-left:var(--sidebar);padding:28px 32px 70px}article{max-width:940px;margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #172b4d0a;padding:40px 58px}header.cover{padding:55px 0 40px;border-bottom:1px solid var(--line);margin-bottom:34px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.19em;color:var(--teal)}.cover .cover-title{font-size:clamp(30px,4vw,49px);line-height:1.25;font-weight:750;letter-spacing:-.03em;margin:18px 0 14px}.cover .cover-sub{font-size:20px;color:var(--muted);margin:0}.cover .rule{width:65px;height:4px;background:var(--teal);margin:30px 0}.meta{font-size:13px;color:var(--muted)}.original-question{background:var(--soft);border-left:3px solid var(--teal);padding:18px 22px;margin:24px 0}.original-question p{white-space:pre-line;margin:0}.book-toc{margin:22px 0 34px;columns:2;column-gap:28px}.book-toc a{display:block;break-inside:avoid;padding:6px 0;font-size:14px;line-height:1.5}h1,h2,h3{line-height:1.4;overflow-wrap:anywhere}h1{font-size:27px;letter-spacing:-.015em;margin:46px 0 22px;border-bottom:2px solid var(--line);padding-bottom:14px}h1#answer-title{font-size:32px;margin-top:26px;border:0}h2{font-size:21px;margin:34px 0 15px}h3{font-size:17px;margin:20px 0 12px}p{margin:12px 0}ul,ol{padding-left:1.6em;margin:12px 0}li{margin:5px 0}blockquote{margin:20px 0;border-left:4px solid var(--teal);padding:10px 18px;background:var(--soft);color:var(--ink)}blockquote p{margin:0}hr{border:0;border-top:1px solid var(--line);margin:26px 0}.table-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 40%,transparent)}code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.88em}p code,td code{background:var(--soft);padding:.15em .35em;border-radius:4px;overflow-wrap:anywhere}.codeframe{border:1px solid var(--line);border-radius:9px;margin:20px 0;overflow:hidden;background:var(--code)}.codehead{display:flex;align-items:center;justify-content:space-between;padding:6px 13px;color:var(--muted);border-bottom:1px solid var(--line);font-size:12px;line-height:1.5}.codehead button{font-size:12px}.codeblock,.prompt-output{margin:0;padding:16px;overflow:auto;white-space:pre;line-height:1.65;background:var(--code);tab-size:2}.codeblock code{font-size:13px}.visual{border:1px solid var(--line);border-radius:12px;padding:18px;margin:20px 0;background:var(--paper);font-size:14px;line-height:1.65;overflow:hidden}.visual h3{margin:0 0 8px;font-size:19px}.node{border:1px solid var(--line);border-radius:7px;padding:12px 9px;text-align:center;min-width:0;overflow-wrap:anywhere}.node small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.node strong{font-weight:650}.node.left{text-align:left}.node.left span{display:block;margin-top:4px}.soft{background:var(--soft)}.caption,small{color:var(--muted);font-size:12px;line-height:1.6}.caption{margin:5px 0}.visual>.caption{text-align:center;margin:10px 0 0}.arrow{text-align:center;color:#8793a4;font-size:21px;line-height:1.2;padding:5px 0}.diagram-grid{display:grid;gap:10px;align-items:stretch}.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols1{grid-template-columns:1fr}.panel{border:1px solid var(--line);border-radius:7px;padding:12px;min-width:0}.panel>.diagram-grid,.panel>.node{margin-top:9px}.panel p{margin:8px 0}.panel hr{margin:9px 0}.visual>.panel+.panel{margin-top:12px}.entry{display:flex;align-items:flex-start;gap:13px;border-bottom:1px solid var(--line);padding:12px 0}.entry:first-child{padding-top:0}.entry:last-child{border-bottom:0;padding-bottom:0}.entry.no-border{border:0;padding:0 0 8px}.entry p{margin:5px 0}.entry>div{flex:1;min-width:0}.index{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:var(--soft);color:var(--muted);font-weight:650;font-size:13px}.index.symbol{width:43px;height:43px;font-size:18px}.good{color:#168579}.warn{color:#a16c24}.bad{color:#bd5148}.good-bg{background:#16857915}.bad-bg{background:#c66a5517}.split{display:flex;justify-content:space-between;align-items:center;gap:12px}.split>*{min-width:0}.big{font-size:26px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}.pyramid{color:white;margin:8px auto;border-radius:7px;text-align:center;padding:12px 8px}.pyramid small{display:block;color:white;opacity:.94}.diagram{display:block;width:100%;height:auto;max-width:620px;margin:6px auto;overflow:visible;font-family:inherit}.formula{padding:16px 10px;text-align:center;overflow-x:auto;white-space:nowrap;font-size:20px;font-family:Georgia,"Noto Serif CJK SC",serif}.formula sub{font-size:.65em}.citation{margin-left:3px;color:var(--link);font-size:10px;line-height:0}.interactive label:not(.check){display:block;font-weight:600;font-size:13px;margin-top:12px}.interactive textarea,.interactive select{display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);resize:vertical}.prompt-output{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:10px;border-radius:6px}.progress{height:7px;background:var(--soft);border-radius:10px;overflow:hidden;margin:15px 0}.progress>div{height:100%;background:#168579;border-radius:10px;transition:width .15s}.interactive fieldset{border:0;border-bottom:1px solid var(--line);padding:10px 0 13px;margin:10px 0;min-width:0;position:relative}.interactive legend{font-weight:650;font-size:14px;padding:0}.check{display:flex;align-items:flex-start;gap:10px;margin:7px 0;cursor:pointer}.check input{margin-top:5px;width:17px;height:17px;flex:none;accent-color:#168579}.groupcount{position:absolute;right:0;top:-24px}.interactive button{margin-top:8px}.interactive input[type=range]{display:block;width:100%;accent-color:#168579;margin:12px 0 17px}.bartrack{height:25px;border-radius:4px;background:var(--soft);overflow:hidden;margin:4px 0 12px}.bartrack>div{height:100%;display:flex}.bartrack span{height:100%}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px}.qa{margin-top:48px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:14px}.qa h2{margin:0 0 12px}.qa p{margin:8px 0}footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}#menu{display:none}.dark{color-scheme:dark;--bg:#111820;--paper:#19232e;--ink:#e4e9ef;--muted:#a8b3c2;--line:#344251;--soft:#23313f;--teal:#69c5b8;--link:#91d5cc;--code:#121b25}.dark .codeblock{filter:invert(.86) hue-rotate(180deg);background:#e2e8f0;color:#111}.dark .codehead{background:var(--soft)}
+@media(max-width:1100px){:root{--sidebar:250px}article{padding:30px 36px}main{padding:20px}}@media(max-width:820px){#menu{display:inline-block}aside{display:none;width:min(320px,90vw);z-index:19;box-shadow:10px 0 30px #0002}aside.open{display:block}main{margin-left:0;padding:12px}article{padding:24px 25px}.book-toc{columns:1}.cover{padding-top:20px!important}#topbar{padding:9px 12px}#topbar .brand{font-size:12px}.actions button{padding:3px 6px}}@media(max-width:480px){body{font-size:15px}article{padding:18px 14px}main{padding:5px}.visual{padding:12px}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.node{padding:8px 5px;font-size:12px}.node small{font-size:11px}.panel{padding:9px}.visual .cols2 .panel .cols2{grid-template-columns:1fr}.visual .cols2{gap:7px}.visual .caption{font-size:11px}h1{font-size:23px}h2{font-size:19px}h1#answer-title{font-size:26px}.formula{font-size:16px}.cover .cover-sub{font-size:16px}.table-wrap th,.table-wrap td{padding:8px;font-size:13px}.big{font-size:21px}.entry{gap:8px}.entry p{font-size:13px}}@media print{body{background:white;color:black;font-size:11pt}#topbar,aside,button{display:none!important}main{margin:0;padding:0}article{border:0;box-shadow:none;max-width:none;padding:0}a{color:inherit}.cover{break-after:page}.visual,.table-wrap,.codeframe{break-inside:avoid}h1,h2{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codeblock .hll { background-color: #ffffcc }
+.codeblock { background: #f8f8f8; }
+.codeblock .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codeblock .err { border: 1px solid #F00 } /* Error */
+.codeblock .k { color: #008000; font-weight: bold } /* Keyword */
+.codeblock .o { color: #666 } /* Operator */
+.codeblock .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codeblock .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codeblock .cp { color: #9C6500 } /* Comment.Preproc */
+.codeblock .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codeblock .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codeblock .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codeblock .gd { color: #A00000 } /* Generic.Deleted */
+.codeblock .ge { font-style: italic } /* Generic.Emph */
+.codeblock .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codeblock .gr { color: #E40000 } /* Generic.Error */
+.codeblock .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codeblock .gi { color: #008400 } /* Generic.Inserted */
+.codeblock .go { color: #717171 } /* Generic.Output */
+.codeblock .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codeblock .gs { font-weight: bold } /* Generic.Strong */
+.codeblock .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codeblock .gt { color: #04D } /* Generic.Traceback */
+.codeblock .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codeblock .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codeblock .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codeblock .kp { color: #008000 } /* Keyword.Pseudo */
+.codeblock .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codeblock .kt { color: #B00040 } /* Keyword.Type */
+.codeblock .m { color: #666 } /* Literal.Number */
+.codeblock .s { color: #BA2121 } /* Literal.String */
+.codeblock .na { color: #687822 } /* Name.Attribute */
+.codeblock .nb { color: #008000 } /* Name.Builtin */
+.codeblock .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codeblock .no { color: #800 } /* Name.Constant */
+.codeblock .nd { color: #A2F } /* Name.Decorator */
+.codeblock .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codeblock .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codeblock .nf { color: #00F } /* Name.Function */
+.codeblock .nl { color: #767600 } /* Name.Label */
+.codeblock .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codeblock .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codeblock .nv { color: #19177C } /* Name.Variable */
+.codeblock .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codeblock .w { color: #BBB } /* Text.Whitespace */
+.codeblock .mb { color: #666 } /* Literal.Number.Bin */
+.codeblock .mf { color: #666 } /* Literal.Number.Float */
+.codeblock .mh { color: #666 } /* Literal.Number.Hex */
+.codeblock .mi { color: #666 } /* Literal.Number.Integer */
+.codeblock .mo { color: #666 } /* Literal.Number.Oct */
+.codeblock .sa { color: #BA2121 } /* Literal.String.Affix */
+.codeblock .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codeblock .sc { color: #BA2121 } /* Literal.String.Char */
+.codeblock .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codeblock .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codeblock .s2 { color: #BA2121 } /* Literal.String.Double */
+.codeblock .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codeblock .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codeblock .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codeblock .sx { color: #008000 } /* Literal.String.Other */
+.codeblock .sr { color: #A45A77 } /* Literal.String.Regex */
+.codeblock .s1 { color: #BA2121 } /* Literal.String.Single */
+.codeblock .ss { color: #19177C } /* Literal.String.Symbol */
+.codeblock .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codeblock .fm { color: #00F } /* Name.Function.Magic */
+.codeblock .vc { color: #19177C } /* Name.Variable.Class */
+.codeblock .vg { color: #19177C } /* Name.Variable.Global */
+.codeblock .vi { color: #19177C } /* Name.Variable.Instance */
+.codeblock .vm { color: #19177C } /* Name.Variable.Magic */
+.codeblock .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><div id="topbar"><button id="menu" aria-expanded="false" aria-controls="sidebar" type="button">目录</button><a class="brand" href="#original-question">AI CODING / L1</a><div class="actions"><button id="theme" type="button">深色</button><button id="print" type="button">打印</button><a href="#contents" style="font-size:12px">目录</a></div><div id="readprogress"></div></div><aside id="sidebar"><div class="toc-label">CHAPTER NAVIGATION</div><nav aria-label="章节导航"><a href="#original-question">原始提问</a><a href="#contents">目录</a><a class="toc-h1" href="#ch-01">一、重新定义 L1 的工程建设目标</a><a class="toc-h2" href="#ch-01-01">1. L1 不等于简单的 Prompt Engineering</a><a class="toc-h2" href="#ch-01-02">2. L1 的能力边界</a><a class="toc-h2" href="#ch-01-03">3. L1 的第一性原理</a><a class="toc-h1" href="#ch-02">二、L1 工程建设的总体架构</a><a class="toc-h1" href="#ch-03">三、建设模块一：AI Coding 工具接入与选型</a><a class="toc-h2" href="#ch-03-01">1. 建设目标</a><a class="toc-h2" href="#ch-03-02">2. 工具形态分类</a><a class="toc-h2" href="#ch-03-03">3. 企业工具选型评估模型</a><a class="toc-h2" href="#ch-03-04">4. 如何进行工具 POC？</a><a class="toc-h2" href="#ch-03-05">5. 需要交付的工程资产</a><a class="toc-h1" href="#ch-04">四、建设模块二：AI Coding 安全与使用治理</a><a class="toc-h2" href="#ch-04-01">1. 数据分级与 AI 使用策略</a><a class="toc-h2" href="#ch-04-02">2. Agent 操作权限规范</a><a class="toc-h2" href="#ch-04-03">3. Prompt 约束与硬性约束的区别</a><a class="toc-h2" href="#ch-04-04">4. 企业 AI Coding 安全规范的交付内容</a><a class="toc-h1" href="#ch-05">五、建设模块三：AI Coding 场景体系（Use Case Catalog）</a><a class="toc-h2" href="#ch-05-01">1. 为什么企业应该建设场景库？</a><a class="toc-h2" href="#ch-05-02">2. 软件研发场景全景图</a><a class="toc-h2" href="#ch-05-03">3. AI Coding 场景风险矩阵</a><a class="toc-h2" href="#ch-05-04">4. 场景标准化描述</a><a class="toc-h1" href="#ch-06">六、建设模块四：Prompt Engineering Standard（提示词工程规范）</a><a class="toc-h2" href="#ch-06-01">1. 工业界成熟实践的共识</a><a class="toc-h2" href="#ch-06-02">2. AI Coding Prompt 七要素模型</a><a class="toc-h2" href="#ch-06-03">3. 企业统一 Prompt 基础模板</a><a class="toc-h2" href="#ch-06-04">4. Prompt 优化实战：从低质量指令到工程任务</a><a class="toc-h2" href="#ch-06-05">5. 六种值得掌握的 Prompt 工程模式</a><a class="toc-h2" href="#ch-06-06">6. 不推荐的 Prompt Anti-patterns（反模式）</a><a class="toc-h1" href="#ch-07">七、建设模块五：Prompt Library（提示词生产资产库）</a><a class="toc-h2" href="#ch-07-01">1. 为什么要将 Prompt 作为工程资产？</a><a class="toc-h2" href="#ch-07-02">2. Prompt Library 的目录设计</a><a class="toc-h2" href="#ch-07-03">3. 一个标准 Prompt 资产的结构</a><a class="toc-h2" href="#ch-07-04">4. 可实际使用的 Prompt 生成器</a><a class="toc-h2" href="#ch-07-05">5. Prompt 资产的生命周期</a><a class="toc-h1" href="#ch-08">八、建设模块六：AI Coding 标准操作流程（SOP）</a><a class="toc-h2" href="#ch-08-01">1. Anthropic 的核心开发实践</a><a class="toc-h2" href="#ch-08-02">2. AI Coding Standard Operating Procedure</a><a class="toc-h2" href="#ch-08-03">3. 各阶段的 Input / Process / Output</a><a class="toc-h2" href="#ch-08-04">4. 不同任务采用不同 SOP</a><a class="toc-h2" href="#ch-08-05">5. Git 工程实践：以小步变更为原则</a><a class="toc-h2" href="#ch-08-06">6. AI Coding 会话管理规范</a><a class="toc-h1" href="#ch-09">九、建设模块七：AI Coding 代码质量保障体系</a><a class="toc-h2" href="#ch-09-01">1. 五层质量保障模型</a><a class="toc-h2" href="#ch-09-02">2. 确定性检查优先于模型判断</a><a class="toc-h2" href="#ch-09-03">3. 如何避免 AI 编写的测试失去意义？</a><a class="toc-h2" href="#ch-09-04">4. Code Review 工程规范</a><a class="toc-h2" href="#ch-09-05">5. Definition of Done（完成定义）</a><a class="toc-h1" href="#ch-10">十、L1 完整工程实战：从一个 Bug 到代码提交</a><a class="toc-h2" href="#ch-10-01">1. 原始任务</a><a class="toc-h2" href="#ch-10-02">2. 原始实现</a><a class="toc-h2" href="#ch-10-03">3. 使用标准 SOP 处理任务</a><a class="toc-h2" href="#ch-10-04">4. 示例修复代码</a><a class="toc-h2" href="#ch-10-05">5. 测试场景</a><a class="toc-h2" href="#ch-10-06">6. 最终交付物</a><a class="toc-h1" href="#ch-11">十一、建设模块八：AI Coding 工程效能度量与推广</a><a class="toc-h2" href="#ch-11-01">1. 为什么必须建设效能度量？</a><a class="toc-h2" href="#ch-11-02">2. 建立四维效能度量体系</a><a class="toc-h2" href="#ch-11-03">3. 核心指标定义</a><a class="toc-h2" href="#ch-11-04">4. AI Coding 效能计算器</a><a class="toc-h2" href="#ch-11-05">5. 如何开展真实的效能实验？</a><a class="toc-h2" href="#ch-11-06">6. 企业效能数据表设计</a><a class="toc-h1" href="#ch-12">十二、企业从零到一的 L1 建设路线图</a><a class="toc-h2" href="#ch-12-01">Week 1：基础设施与安全准入</a><a class="toc-h2" href="#ch-12-02">Week 2：场景标准化与 Prompt 资产建设</a><a class="toc-h2" href="#ch-12-03">Week 3：真实业务试点与质量验证</a><a class="toc-h2" href="#ch-12-04">Week 4：效能评估与组织推广</a><a class="toc-h1" href="#ch-13">十三、L1 工程资产仓库设计</a><a class="toc-h1" href="#ch-14">十四、组织角色与职责划分</a><a class="toc-h1" href="#ch-15">十五、L1 工程成熟度验收标准</a><a class="toc-h1" href="#ch-16">十六、L1 阶段工业界参考资料</a><a class="toc-h1" href="#ch-17">十七、总结：L1 到底建设了什么？</a><a class="toc-h2" href="#ch-17-01">最核心的三个建设优先级</a><a class="toc-h1" href="#archive-check">归档检查与还原说明</a></nav></aside><main><article><header class="cover"><div class="eyebrow">AI CODING 工程化落地 · L1</div><div class="cover-title">Prompt-driven Coding<br>提示词驱动开发</div><div class="cover-sub">工程化建设指南 · 独立离线知识小册子</div><div class="rule"></div><div class="meta">完整对话归档 · 17 章 · 8 个建设模块</div><div class="meta">单文件 HTML / SVG / 原生 JavaScript</div></header><section id="original-question" class="original-question"><div class="eyebrow">原始提问</div><p>接下来，我们聊一下每一个阶段可以建设的内容，并且这个内容是软件开发工业界比较成熟的落地实践，具备在任何公司从零开始实操的指导意义！
+首先，我们聊一下：L1：Prompt-driven Coding（提示词驱动开发）！
+其他阶段暂且不聊！</p></section><section id="contents"><h2>目录</h2><nav class="book-toc" aria-label="章节目录"><a href="#ch-01">一、重新定义 L1 的工程建设目标</a><a href="#ch-02">二、L1 工程建设的总体架构</a><a href="#ch-03">三、建设模块一：AI Coding 工具接入与选型</a><a href="#ch-04">四、建设模块二：AI Coding 安全与使用治理</a><a href="#ch-05">五、建设模块三：AI Coding 场景体系（Use Case Catalog）</a><a href="#ch-06">六、建设模块四：Prompt Engineering Standard（提示词工程规范）</a><a href="#ch-07">七、建设模块五：Prompt Library（提示词生产资产库）</a><a href="#ch-08">八、建设模块六：AI Coding 标准操作流程（SOP）</a><a href="#ch-09">九、建设模块七：AI Coding 代码质量保障体系</a><a href="#ch-10">十、L1 完整工程实战：从一个 Bug 到代码提交</a><a href="#ch-11">十一、建设模块八：AI Coding 工程效能度量与推广</a><a href="#ch-12">十二、企业从零到一的 L1 建设路线图</a><a href="#ch-13">十三、L1 工程资产仓库设计</a><a href="#ch-14">十四、组织角色与职责划分</a><a href="#ch-15">十五、L1 工程成熟度验收标准</a><a href="#ch-16">十六、L1 阶段工业界参考资料</a><a href="#ch-17">十七、总结：L1 到底建设了什么？</a></nav></section><section class="meta" aria-label="原始答复前的说明">原始答复前说明：我会把 L1 单独拆成一套可落地的工程建设方案，重点区分成熟的软件工程实践、AI 特有的操作规范，以及团队从零开始需要建设的最小能力。</section><div id="original-answer"><h1 id="answer-title">L1：Prompt-driven Coding 工程化建设指南</h1>
+<blockquote>
+<p>建设目标：让团队中的每一位工程师，都能够以标准化、安全、可验证、可复用的方式使用 AI 完成日常编码任务。</p>
+</blockquote>
+<p>这一阶段，我们不讨论复杂的 Agent 编排、企业知识库、RAG、Spec-driven Development 或 Harness 平台建设。</p>
+<p>我们只研究一个问题：</p>
+<p><strong>一家此前没有任何 AI Coding 工程化经验的公司，如何从零开始，将 AI 编码能力规范化地融入现有研发体系，并且能够稳定地产生实际业务价值。</strong></p>
+<p>我希望这一系列五阶段的研究，最终形成一套可以直接用于企业建设的 AI Coding 工程化方法论。因此，每一个阶段都应该明确：</p>
+<ul>
+<li>建设目标与能力边界。</li>
+<li>需要建设的工程模块。</li>
+<li>工业界已有的成熟实践。</li>
+<li>具体的技术方案与实施步骤。</li>
+<li>可以沉淀的工程资产。</li>
+<li>建设完成后的验收标准。</li>
+<li>投入产出与工程效能评估。</li>
+</ul>
+<p>本文主要参考 Anthropic、OpenAI、GitHub 的 AI Coding 官方实践，并结合传统软件工业中已经相对成熟的 Code Review、Git、自动化测试、安全开发与工程效能管理方法。</p>
+<p>需要区分的是：这些基础实践已经相当成熟，但将它们组合成下面这套 L1 建设体系，是我们自己的工程化设计，并不是一个已经获得行业认证的标准。</p>
+<hr/>
+<h1 id="ch-01">一、重新定义 L1 的工程建设目标</h1>
+<h2 id="ch-01-01">1. L1 不等于简单的 Prompt Engineering</h2>
+<p>很多企业引入 AI Coding 的过程是这样的：</p>
+<div class="visual"><div class="node"><strong>采购 Cursor / Claude Code / GitHub Copilot</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>为研发人员开通账号</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>组织一次 AI 工具使用培训</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>工程师自行探索使用方式</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>统计 AI 工具使用率</strong></div><div class="caption">典型的工具引入模式：完成了工具普及，却没有建立工程能力。</div></div>
+<p>这样做当然可以获得一定收益，但是会出现一个明显的问题：</p>
+<p>同样的模型、同样的工具、同样的业务项目，不同工程师使用 AI Coding 的效果可能相差很大。</p>
+<p>有的人能够快速完成需求、修复 Bug、补充测试，有的人却不断重复生成代码、修改错误、处理回归问题，最终耗费的时间甚至超过手动开发。</p>
+<p>这说明企业建设的重点不能只是工具普及，还需要将优秀工程师的 AI 使用经验转化为组织级的标准实践。</p>
+<h2 id="ch-01-02">2. L1 的能力边界</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>L1 是否建设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Coding 工具接入与选型</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Prompt 编写标准</td>
+<td>是</td>
+</tr>
+<tr>
+<td>编码任务分类</td>
+<td>是</td>
+</tr>
+<tr>
+<td>场景化 Prompt 模板库</td>
+<td>是</td>
+</tr>
+<tr>
+<td>人工主导的 AI Coding SOP</td>
+<td>是</td>
+</tr>
+<tr>
+<td>单元测试与代码验证</td>
+<td>是</td>
+</tr>
+<tr>
+<td>AI 生成代码审核规范</td>
+<td>是</td>
+</tr>
+<tr>
+<td>基础安全、隐私与权限规范</td>
+<td>是</td>
+</tr>
+<tr>
+<td>AI Coding 效能度量</td>
+<td>是</td>
+</tr>
+<tr>
+<td>企业知识库与动态上下文系统</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>完整的 Spec-driven 系统</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>自动化 Agent 工作流编排</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>企业级 Harness 平台</td>
+<td>暂不建设</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里不意味着 L1 不允许使用项目上下文、测试或 CI/CD，而是说：</p>
+<p>L1 可以充分利用公司现有的工程基础设施，由工程师主动提供上下文、组织任务并执行质量验证，但暂时不针对 AI 建设复杂的自动化管理系统。</p>
+<h2 id="ch-01-03">3. L1 的第一性原理</h2>
+<div class="visual"><div class="node"><strong>Human Engineer</strong><small>人类工程师 · 软件生产控制中心</small></div><div class="diagram-grid cols2"><div class="caption">↓ 任务、约束、指令</div><div class="caption">↑ 结果、问题、证据</div></div><div class="node soft"><strong>AI Coding Assistant / Agent</strong><small>代码理解 · 推理 · 生成 · 修改 · 辅助验证</small></div><div aria-hidden="true" class="arrow">↕</div><div class="diagram-grid cols3"><div class="node"><strong>代码仓库</strong></div><div class="node"><strong>开发环境</strong></div><div class="node"><strong>测试工具</strong></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Git Diff + Test Evidence</strong><small>由工程师审核并承担交付责任</small></div></div>
+<p>L1 的核心不是实现 AI 自主软件生产，而是建立可靠的 <strong>Human-in-the-loop AI-assisted Development（人类主导的 AI 辅助开发模式）</strong>。</p>
+<p>无论使用代码补全工具还是具备自主工具调用能力的 Coding Agent，任务的定义权、决策权、验收权和交付责任都仍由工程师及其所在团队承担。</p>
+<hr/>
+<h1 id="ch-02">二、L1 工程建设的总体架构</h1>
+<p>我建议将 L1 拆解为八个可以独立建设、独立验收的工程模块。</p>
+<div class="visual"><div class="node"><strong>L1 · AI-assisted Development System</strong><small>企业级 AI 辅助开发基础体系</small></div><div class="panel"><strong>基础设施层 · Infrastructure</strong><div class="diagram-grid cols2"><div class="node soft"><strong>工具接入与选型</strong><small>Tool Management</small></div><div class="node soft"><strong>安全与使用治理</strong><small>Security &amp; Governance</small></div></div></div><div aria-hidden="true" class="arrow">↕</div><div class="panel"><strong>生产能力层 · Productivity</strong><div class="diagram-grid cols3"><div class="node soft"><strong>编码任务场景库</strong><small>Use Case Catalog</small></div><div class="node soft"><strong>Prompt 编写规范</strong><small>Prompt Standard</small></div><div class="node soft"><strong>Prompt 模板资产库</strong><small>Prompt Library</small></div></div></div><div aria-hidden="true" class="arrow">↕</div><div class="panel"><strong>研发实践层 · Engineering</strong><div class="diagram-grid cols2"><div class="node soft"><strong>标准开发操作流程</strong><small>Development SOP</small></div><div class="node soft"><strong>代码质量保障体系</strong><small>Quality Assurance</small></div></div></div><div aria-hidden="true" class="arrow">↕</div><div class="panel"><strong>运营改进层 · Operation</strong><div class="diagram-grid cols1"><div class="node soft"><strong>效能度量与推广机制</strong><small>Measurement &amp; Adoption</small></div></div></div></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>建设模块</th>
+<th>最终工程资产</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 工具接入与选型</td>
+<td>工具选型报告、接入指南</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>02 安全与使用治理</td>
+<td>AI Coding 使用管理规范</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>03 编码任务场景库</td>
+<td>AI Coding 场景清单</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>04 Prompt 编写规范</td>
+<td>Prompt Engineering Guide</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>05 Prompt 模板资产库</td>
+<td>可版本化的 Prompt Library</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>06 标准开发操作流程</td>
+<td>AI Coding SOP</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>07 代码质量保障体系</td>
+<td>Review Checklist、DoD</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>08 效能度量与推广</td>
+<td>效能看板、培训体系</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table></div>
+<p>P0 是首次企业试点所需要的基础能力，P1 是在试点过程中逐步完善的能力。</p>
+<p>下面逐一展开。</p>
+<hr/>
+<h1 id="ch-03">三、建设模块一：AI Coding 工具接入与选型</h1>
+<h2 id="ch-03-01">1. 建设目标</h2>
+<p>建立公司统一批准的 AI Coding 工具使用体系，避免研发人员自行采购、自行配置、自行向未经批准的模型服务传输企业代码。</p>
+<p>工具选型不应该只比较模型的代码生成能力，而应该从软件生产环境出发。</p>
+<h2 id="ch-03-02">2. 工具形态分类</h2>
+<div class="visual"><div class="entry"><span class="index symbol">⌨</span><div><strong>代码补全型 · Inline Completion</strong><p>在工程师编写代码时提供行级、函数级建议。</p><div class="caption">代表工具：GitHub Copilot 等</div><div class="caption">适用场景：重复代码、类型定义、常规函数</div></div></div><div class="entry"><span class="index symbol">◇</span><div><strong>对话辅助型 · Chat-based Coding</strong><p>通过多轮对话分析问题并生成解决方案。</p><div class="caption">代表工具：ChatGPT、Claude 等</div><div class="caption">适用场景：代码解释、技术方案、Bug 分析</div></div></div><div class="entry"><span class="index symbol">▤</span><div><strong>IDE 集成型 · IDE-integrated Agent</strong><p>在编辑器内读取项目文件并修改多个文件。</p><div class="caption">代表工具：Cursor、GitHub Copilot 等</div><div class="caption">适用场景：组件开发、模块修改、局部重构</div></div></div><div class="entry"><span class="index symbol">&gt;_</span><div><strong>CLI Agent 型 · Terminal-based Coding Agent</strong><p>具备文件操作、命令执行、测试运行等能力。</p><div class="caption">代表工具：Claude Code、Codex CLI 等</div><div class="caption">适用场景：Bug 修复、完整功能实现、测试补充</div></div></div></div>
+<p>这些是使用形态，而不是互斥的产品类别。许多工具同时具备其中多项能力。</p>
+<p>L1 完全可以直接采用 Coding Agent，并不需要从最基础的代码补全工具开始。成熟度由组织的工程能力决定，而不是由工具的先进程度决定。</p>
+<h2 id="ch-03-03">3. 企业工具选型评估模型</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>评估维度</th>
+<th style="text-align:right">建议权重</th>
+<th>具体考察内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码任务完成能力</td>
+<td style="text-align:right">25%</td>
+<td>Bug Fix、功能实现、代码理解</td>
+</tr>
+<tr>
+<td>安全与数据治理</td>
+<td style="text-align:right">20%</td>
+<td>数据留存、训练政策、权限、审计</td>
+</tr>
+<tr>
+<td>质量验证能力</td>
+<td style="text-align:right">15%</td>
+<td>测试执行、Diff 审核、错误反馈</td>
+</tr>
+<tr>
+<td>项目适配能力</td>
+<td style="text-align:right">15%</td>
+<td>技术栈、Monorepo、已有代码库</td>
+</tr>
+<tr>
+<td>开发体验</td>
+<td style="text-align:right">10%</td>
+<td>IDE 集成、响应速度、使用门槛</td>
+</tr>
+<tr>
+<td>综合使用成本</td>
+<td style="text-align:right">10%</td>
+<td>席位、Token、返工与审核成本</td>
+</tr>
+<tr>
+<td>企业管理能力</td>
+<td style="text-align:right">5%</td>
+<td>账号管理、策略配置、用量管理</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些权重是建议值。对于金融、医疗、交易所等行业，安全与合规应首先作为硬性准入条件，而不是一个可以被其他高分抵消的评分项。</p>
+<h2 id="ch-03-04">4. 如何进行工具 POC？</h2>
+<p>不要拿几个 LeetCode 题目让不同工具生成代码，然后判断哪个模型更强。</p>
+<p>应该直接从企业真实项目中选择一组具有代表性的任务，使用隔离环境、统一测试条件进行验证。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>测试任务</th>
+<th style="text-align:right">数量示例</th>
+<th>评估重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务组件开发</td>
+<td style="text-align:right">5</td>
+<td>功能正确性、复用能力</td>
+</tr>
+<tr>
+<td>真实历史 Bug 修复</td>
+<td style="text-align:right">5</td>
+<td>根因定位、回归问题</td>
+</tr>
+<tr>
+<td>单元测试补充</td>
+<td style="text-align:right">5</td>
+<td>测试有效性</td>
+</tr>
+<tr>
+<td>代码重构</td>
+<td style="text-align:right">3</td>
+<td>行为一致性</td>
+</tr>
+<tr>
+<td>API 集成</td>
+<td style="text-align:right">3</td>
+<td>接口契约与异常处理</td>
+</tr>
+<tr>
+<td>代码审核</td>
+<td style="text-align:right">3</td>
+<td>缺陷发现能力、误报率</td>
+</tr>
+<tr>
+<td>遗留代码理解</td>
+<td style="text-align:right">3</td>
+<td>分析准确性</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个工具应使用相同的任务描述、代码基线、验证标准和近似的执行预算，并记录工具及模型版本。</p>
+<p>对于通过安全准入的候选工具，评估最终验收通过率、完整交付耗时、人工修正成本和生成质量，而不是单纯比较生成代码的速度。</p>
+<h2 id="ch-03-05">5. 需要交付的工程资产</h2>
+<div class="codeframe"><div class="codehead"><span>text</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>01-tooling/
+├── tool-evaluation.md
+├── approved-tools.md
+├── model-selection-guide.md
+├── installation-guide.md
+├── account-management.md
+├── permission-baseline.md
+└── poc/
+    ├── test-cases/
+    └── evaluation-report.md
+</code></pre></div>
+<p>小型团队可以将这些内容合并到一份接入手册，不需要为了目录完整性而过度建设。</p>
+<hr/>
+<h1 id="ch-04">四、建设模块二：AI Coding 安全与使用治理</h1>
+<p>安全治理必须在工具正式推广之前完成。</p>
+<p>传统安全开发规范仍然适用，但 AI Coding 引入了新的风险：源代码向外部服务传输、Agent 执行命令、读取本地凭证，以及自动引入不安全依赖等。</p>
+<p>NIST 的 Secure Software Development Framework（SSDF）提供了成熟的安全软件开发基础实践，可以作为企业制定 AI Coding 安全规范的参考基线。<sup class="citation" title="原引用标识：turn567135search3, turn567135search2"><a href="https://csrc.nist.gov/projects/SSDF" rel="noopener" target="_blank">[1]</a></sup></p>
+<h2 id="ch-04-01">1. 数据分级与 AI 使用策略</h2>
+<div class="visual"><div class="entry"><span class="index good">◆</span><div><strong>A级 · 常规允许</strong><p>公开代码、通用算法、公开技术文档、合成测试数据。</p><div class="caption">可通过公司批准的工具处理。</div></div></div><div class="entry"><span class="index warn">◆</span><div><strong>B级 · 受控允许</strong><p>企业内部源码、业务逻辑、内部 API、脱敏日志。</p><div class="caption">仅允许在经过审核的数据处理环境中使用。</div></div></div><div class="entry"><span class="index bad">◆</span><div><strong>C级 · 默认禁止</strong><p>生产密钥、真实用户身份证件、支付数据、未脱敏个人信息、生产数据库凭证。</p><div class="caption">不得输入普通 AI Coding 工具。</div></div></div></div>
+<p>这些是示例分类，实施时应映射到公司的现有信息安全分级制度。</p>
+<h2 id="ch-04-02">2. Agent 操作权限规范</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Agent 操作</th>
+<th>L1 默认策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取已授权的项目源代码</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>搜索项目文件</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>修改任务范围内的代码</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>运行本地测试</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>执行 Lint / TypeCheck</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>安装第三方依赖</td>
+<td>检查或审批</td>
+</tr>
+<tr>
+<td>执行外部下载脚本</td>
+<td>默认审批或拒绝</td>
+</tr>
+<tr>
+<td>修改 Git 历史</td>
+<td>默认禁止</td>
+</tr>
+<tr>
+<td>删除重要文件</td>
+<td>人工确认</td>
+</tr>
+<tr>
+<td>读取密钥和生产配置</td>
+<td>禁止</td>
+</tr>
+<tr>
+<td>推送受保护分支</td>
+<td>禁止</td>
+</tr>
+<tr>
+<td>操作生产数据库</td>
+<td>禁止</td>
+</tr>
+<tr>
+<td>发布生产环境</td>
+<td>禁止直接授权给普通 Coding Agent</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ch-04-03">3. Prompt 约束与硬性约束的区别</h2>
+<p>Anthropic 的 Claude Code 官方最佳实践明确区分了非确定性指令和由运行环境强制执行的确定性约束。模型可能理解并遵循指令，但这并不等于指令具有强制执行能力。<sup class="citation" title="原引用标识：turn227475view0"><a href="https://code.claude.com/docs/en/best-practices" rel="noopener" target="_blank">[2]</a></sup></p>
+<div class="visual"><div class="diagram-grid cols2"><div class="panel"><strong>软约束</strong><div class="caption">Prompt-based</div><hr/><p>请不要读取 .env 文件。</p><p>请不要修改生产配置。</p><p>请不要执行危险命令。</p><hr/><p class="bad">依赖模型正确理解与遵循</p></div><div class="panel"><strong>硬约束</strong><div class="caption">Environment-based</div><hr/><p>文件读取权限限制</p><p>沙箱和命令拒绝规则</p><p>Git 分支保护机制</p><hr/><p class="good">由工程系统执行与拦截</p></div></div></div>
+<p>L1 不需要自行研发权限治理平台，但应该使用现有工具提供的权限配置、操作系统访问控制、隔离开发环境和企业账号管理能力。</p>
+<p>同时，不能把 <code>.gitignore</code> 或单一工具的文件排除功能视为完整的安全边界。例如，GitHub 官方文档指出，部分 Agent 文件排除机制可能无法检测间接的文件访问。<sup class="citation" title="原引用标识：turn567135search8">[3 · 原来源卡片不可恢复]</sup></p>
+<h2 id="ch-04-04">4. 企业 AI Coding 安全规范的交付内容</h2>
+<p>至少覆盖数据分类、批准工具、外部服务使用限制、Agent 权限、第三方依赖审查、开源许可证、代码审核责任以及安全事件上报。</p>
+<p>这部分建设优先级甚至高于 Prompt 模板库。</p>
+<hr>
+<h1 id="ch-05">五、建设模块三：AI Coding 场景体系（Use Case Catalog）</h1>
+<h2 id="ch-05-01">1. 为什么企业应该建设场景库？</h2>
+<p>AI Coding 不同场景的任务输入、执行方式、风险和验收标准都不同。</p>
+<p>让 AI 生成一个日期格式化函数，与让 AI 修改身份认证状态机，是完全不同的工程任务。</p>
+<p>如果公司不进行场景分类，就很容易出现两个极端：要么所有事情都交给 AI，要么由于高风险任务的失败而否定 AI 在所有场景中的价值。</p>
+<h2 id="ch-05-02">2. 软件研发场景全景图</h2>
+<div class="visual"><div class="panel"><strong>01 · 代码理解</strong><div class="diagram-grid cols2"><div class="node soft"><strong>代码解释</strong></div><div class="node soft"><strong>调用链分析</strong></div><div class="node soft"><strong>遗留代码阅读</strong></div><div class="node soft"><strong>技术债分析</strong></div></div></div><div class="panel"><strong>02 · 功能开发</strong><div class="diagram-grid cols2"><div class="node soft"><strong>工具函数</strong></div><div class="node soft"><strong>组件开发</strong></div><div class="node soft"><strong>API 集成</strong></div><div class="node soft"><strong>业务逻辑实现</strong></div></div></div><div class="panel"><strong>03 · 问题修复</strong><div class="diagram-grid cols2"><div class="node soft"><strong>Bug 定位</strong></div><div class="node soft"><strong>异常分析</strong></div><div class="node soft"><strong>类型修复</strong></div><div class="node soft"><strong>回归修复</strong></div></div></div><div class="panel"><strong>04 · 测试工程</strong><div class="diagram-grid cols2"><div class="node soft"><strong>单元测试</strong></div><div class="node soft"><strong>集成测试</strong></div><div class="node soft"><strong>边界测试</strong></div><div class="node soft"><strong>Mock 数据</strong></div></div></div><div class="panel"><strong>05 · 代码治理</strong><div class="diagram-grid cols2"><div class="node soft"><strong>Code Review</strong></div><div class="node soft"><strong>代码重构</strong></div><div class="node soft"><strong>性能优化</strong></div><div class="node soft"><strong>安全检查</strong></div></div></div><div class="panel"><strong>06 · 文档工程</strong><div class="diagram-grid cols2"><div class="node soft"><strong>代码注释</strong></div><div class="node soft"><strong>API 文档</strong></div><div class="node soft"><strong>README</strong></div><div class="node soft"><strong>变更说明</strong></div></div></div></div>
+<p>建议企业第一阶段优先从可控、易验证、容易形成反馈闭环的任务开始。</p>
+<h2 id="ch-05-03">3. AI Coding 场景风险矩阵</h2>
+<div class="visual"><svg class="diagram" role="img" viewbox="0 0 340 317" xmlns="http://www.w3.org/2000/svg"><rect fill="#c58b4320" height="132" rx="0" stroke="none" width="145" x="37" y="13"></rect><rect fill="#c66a5520" height="132" rx="0" stroke="none" width="145" x="182" y="13"></rect><rect fill="#16857916" height="132" rx="0" stroke="none" width="145" x="37" y="145"></rect><rect fill="#647caa18" height="132" rx="0" stroke="none" width="145" x="182" y="145"></rect><path d="M37 13 V277 H327 M182 13 V277 M37 145 H327" fill="none" stroke="#8793a4" stroke-dasharray="3 2"></path><text fill="#b98134" font-size="10" font-weight="600" text-anchor="start" x="45" y="29">谨慎试点</text><text fill="#c66a55" font-size="10" font-weight="600" text-anchor="start" x="190" y="29">专项审核</text><text fill="#168579" font-size="10" font-weight="600" text-anchor="start" x="45" y="161">优先推广</text><text fill="#647caa" font-size="10" font-weight="600" text-anchor="start" x="190" y="161">受控推广</text><circle cx="72" cy="244" fill="#168579" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="79" y="247">工具函数</text><circle cx="119" cy="210" fill="#168579" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="126" y="213">单元测试</text><circle cx="85" cy="185" fill="#168579" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="92" y="188">代码解释</text><circle cx="143" cy="254" fill="#168579" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="150" y="257">文档生成</text><circle cx="214" cy="235" fill="#168579" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="221" y="238">组件开发</text><circle cx="264" cy="192" fill="#168579" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="271" y="195">模块重构</text><circle cx="229" cy="261" fill="#168579" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="236" y="264">API 集成</text><circle cx="266" cy="67" fill="#b16a4b" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="273" y="70">支付核心</text><circle cx="229" cy="104" fill="#b16a4b" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="236" y="107">权限认证</text><circle cx="270" cy="134" fill="#b16a4b" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="277" y="137">数据库迁移</text><circle cx="86" cy="62" fill="#b16a4b" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="93" y="65">敏感日志</text><circle cx="120" cy="107" fill="#b16a4b" r="3.5"></circle><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="127" y="110">关键配置</text><text fill="currentColor" font-size="11" text-anchor="middle" transform="rotate(-90 15 145)" x="15" y="145">业务风险 →</text><text fill="currentColor" font-size="11" font-weight="400" text-anchor="middle" x="182" y="310">任务复杂度 →</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="37" y="291">低</text><text fill="currentColor" font-size="9" font-weight="400" text-anchor="start" x="318" y="291">高</text></svg><div class="caption">概念性场景分布。实际风险需根据模块关键性、数据敏感度、变更范围和可回滚性重新评估。</div></div>
+<h2 id="ch-05-04">4. 场景标准化描述</h2>
+<p>每一种场景都应该形成统一的场景卡片。</p>
+<p>例如：</p>
+<div class="visual"><div class="split"><strong>场景卡片：Bug Fix</strong><small>UC-003</small></div><div class="table-wrap"><table><tr><th>属性</th><th>定义</th></tr><tr><td>场景名称</td><td>缺陷定位与修复</td></tr><tr><td>输入</td><td>Bug 描述、复现步骤、日志、相关代码</td></tr><tr><td>前置条件</td><td>可复现问题或具备可信的问题证据</td></tr><tr><td>风险等级</td><td>根据影响模块动态评估</td></tr><tr><td>执行方式</td><td>先分析、后修复、再验证</td></tr><tr><td>推荐工具</td><td>IDE Agent / CLI Agent</td></tr><tr><td>输出</td><td>修复代码、回归测试、根因说明</td></tr><tr><td>验收标准</td><td>问题消失且已有功能无已知回归</td></tr><tr><td>人工职责</td><td>确认修复范围、审核代码</td></tr></table></div><hr/><strong>关联资产</strong><div class="caption">bug-fix.prompt.md · bug-fix.checklist.md</div></div>
+<p>场景库是整个 L1 的一个重要入口。</p>
+<p>有了场景分类，团队才能进一步为不同任务建立对应的 Prompt 模板、操作规范和质量标准。</p>
+<hr>
+<h1 id="ch-06">六、建设模块四：Prompt Engineering Standard（提示词工程规范）</h1>
+<p>这是 L1 的核心建设内容之一。</p>
+<p>但是，我们需要摒弃一个误区：Prompt Engineering 并不是研究各种复杂的提示词技巧，也不是要求每个工程师都学会编写上千字的 Prompt。</p>
+<p>对于软件开发而言，Prompt 的本质是 <strong>人类工程师向 AI 传递编码任务的接口协议</strong>。</p>
+<h2 id="ch-06-01">1. 工业界成熟实践的共识</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>实践原则</th>
+<th style="text-align:center">Anthropic</th>
+<th style="text-align:center">OpenAI</th>
+<th style="text-align:center">GitHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明确任务目标</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>提供相关代码与上下文</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>描述具体约束</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>复杂任务先规划</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>提供示例或参考实现</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>定义完成标准</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>验证生成结果</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+<tr>
+<td>控制任务范围</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+<td style="text-align:center">✓</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里是对三家官方指导资料的归纳，而非它们共同制定的规范。<sup class="citation" title="原引用标识：turn227475view0, turn942733search2, turn942733search21, turn942733search8"><a href="https://code.claude.com/docs/en/best-practices" rel="noopener" target="_blank">[4a]</a> <a href="https://learn.chatgpt.com/guides/best-practices" rel="noopener" target="_blank">[4b]</a> <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering" rel="noopener" target="_blank">[4c]</a></sup></p>
+<h2 id="ch-06-02">2. AI Coding Prompt 七要素模型</h2>
+<p>结合这些实践，可以为企业建立一套工具无关的 Prompt Standard。</p>
+<div class="visual"><svg class="diagram" role="img" viewbox="0 0 340 332" xmlns="http://www.w3.org/2000/svg"><rect fill="#8793a418" height="316" rx="5" stroke="#8793a4" width="326" x="7" y="7"></rect><text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="170" y="28">Coding Task Prompt</text><rect fill="#64748b12" height="33" rx="4" stroke="none" width="302" x="19" y="41"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="29" y="61">01</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="54" y="61">Goal</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="153" y="61">任务目标 · 要做什么</text><rect fill="#64748b12" height="33" rx="4" stroke="none" width="302" x="19" y="80"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="29" y="100">02</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="54" y="100">Context</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="153" y="100">相关信息 · 基于什么做</text><rect fill="#64748b12" height="33" rx="4" stroke="none" width="302" x="19" y="119"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="29" y="139">03</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="54" y="139">Scope</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="153" y="139">变更范围 · 可以改哪里</text><rect fill="#64748b12" height="33" rx="4" stroke="none" width="302" x="19" y="158"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="29" y="178">04</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="54" y="178">Constraints</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="153" y="178">工程约束 · 必须遵守什么</text><rect fill="#64748b12" height="33" rx="4" stroke="none" width="302" x="19" y="197"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="29" y="217">05</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="54" y="217">Examples</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="153" y="217">参考示例 · 结果应该怎样</text><rect fill="#16857922" height="33" rx="4" stroke="none" width="302" x="19" y="236"></rect><text fill="#168579" font-size="11" font-weight="600" text-anchor="start" x="29" y="256">06</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="54" y="256">Verification</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="153" y="256">验证方式 · 如何证明正确</text><rect fill="#64748b12" height="33" rx="4" stroke="none" width="302" x="19" y="275"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="29" y="295">07</text><text fill="currentColor" font-size="11" font-weight="600" text-anchor="start" x="54" y="295">Deliverables</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="153" y="295">交付结果 · 最终输出什么</text></svg></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>要素</th>
+<th>重要程度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>必需</td>
+<td>明确预期行为或需要解决的问题</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>按需</td>
+<td>相关文件、日志、调用关系</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>修改任务必需</td>
+<td>影响范围与非目标</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>按需</td>
+<td>技术限制、兼容性、业务约束</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>可选</td>
+<td>已有实现、输入输出、设计稿</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>修改任务必需</td>
+<td>测试、构建、行为验收标准</td>
+</tr>
+<tr>
+<td>Deliverables</td>
+<td>按需</td>
+<td>代码、测试、问题说明</td>
+</tr>
+</tbody>
+</table></div>
+<p>不需要所有 Prompt 都机械地填写七个字段。简单代码查询只需要清晰的问题；复杂任务才需要更加完整的描述。</p>
+<h2 id="ch-06-03">3. 企业统一 Prompt 基础模板</h2>
+<div class="codeframe"><div class="codehead"><span>markdown</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code><span class="gu">## Goal</span>
+[描述需要完成的任务以及预期行为]
+
+<span class="gu">## Context</span>
+[相关文件、已有实现、技术栈、错误信息]
+
+<span class="gu">## Scope</span>
+[允许修改的模块和明确的非目标]
+
+<span class="gu">## Constraints</span>
+[业务规则、兼容性要求、技术约束]
+
+<span class="gu">## Examples</span>
+[参考实现、输入输出、复现步骤，可选]
+
+<span class="gu">## Verification</span>
+[运行哪些测试、满足哪些验收条件]
+
+<span class="gu">## Deliverables</span>
+[代码修改、测试、变更说明及已知风险]
+</code></pre></div>
+<h2 id="ch-06-04">4. Prompt 优化实战：从低质量指令到工程任务</h2>
+<p>假设现在要修复一个 React 页面重复提交的问题。</p>
+<div class="visual"><strong class="bad">低质量 Prompt</strong><p>帮我解决表单重复提交的问题，注意代码质量，使用最佳实践。</p><hr/><div class="caption">主要缺陷</div><p>不知道重复提交的触发条件，不知道修改边界，不知道现有组件结构，也没有可验证的完成标准。</p></div><div class="visual"><strong class="good">工程化 Prompt</strong><p><strong>Goal</strong></p><p>修复 KYC 表单在网络请求尚未结束时连续点击提交按钮，导致重复发送请求的问题。</p><p><strong>Context</strong></p><p>相关组件：<code>src/features/kyc/SubmitForm.tsx</code><br/>相关接口：<code>submitApplication()</code><br/>当前仅依赖 React 的 loading 状态控制按钮。</p><p><strong>Scope</strong></p><p>仅修改表单提交逻辑及对应测试。</p><p><strong>Constraints</strong></p><p>不修改后端接口，不引入新依赖，不改变现有表单校验行为。明确说明前端防重无法保证服务端业务幂等。</p><p><strong>Verification</strong></p><p>模拟连续点击、请求失败、请求成功等场景，验证请求进行期间不会重复调用提交接口，并且失败后可以重试。</p><p><strong>Deliverables</strong></p><p>提交逻辑修改、回归测试、问题根因和测试结果。</p></div>
+<p>后者之所以更好，不是因为文字更多，而是因为它降低了 AI 对任务意图的猜测成本，并建立了客观的完成条件。</p>
+<h2 id="ch-06-05">5. 六种值得掌握的 Prompt 工程模式</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>核心方式</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct Instruction</td>
+<td>直接描述目标</td>
+<td>简单函数、类型定义</td>
+</tr>
+<tr>
+<td>Example-guided</td>
+<td>提供参考实现</td>
+<td>同类组件、接口开发</td>
+</tr>
+<tr>
+<td>Constraint-driven</td>
+<td>明确范围与限制</td>
+<td>遗留项目、兼容性修改</td>
+</tr>
+<tr>
+<td>Plan-first</td>
+<td>先分析和提出方案</td>
+<td>多文件变更、复杂 Bug</td>
+</tr>
+<tr>
+<td>Test-first</td>
+<td>先建立可验证的测试</td>
+<td>Bug Fix、业务逻辑</td>
+</tr>
+<tr>
+<td>Review &amp; Refine</td>
+<td>基于审核结果迭代</td>
+<td>代码审核、质量优化</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些模式不必相互排斥。一个复杂 Bug Fix 可以同时使用 Plan-first、Constraint-driven 和 Test-first。</p>
+<h3>模式一：Example-guided Coding</h3>
+<div class="codeframe"><div class="codehead"><span>text</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>参考 src/features/order/OrderList.tsx 的实现模式，
+开发 TradeHistoryList 组件。
+
+复用现有 Table、Pagination、EmptyState 组件。
+
+保留现有数据请求和错误处理模式，
+但不要复制与订单列表无关的业务逻辑。
+
+完成后执行相关测试与 TypeCheck。
+</code></pre></div>
+<p>对于公司内部已有大量成熟业务代码的项目，这种方式非常实用。它可以减少不必要的架构创新和重复实现。</p>
+<h3>模式二：Plan-first Coding</h3>
+<div class="codeframe"><div class="codehead"><span>text</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>暂时不要修改代码。
+
+先阅读相关实现，分析：
+1. 当前模块的职责和调用链。
+2. 问题出现的可能原因及对应证据。
+3. 可选解决方案及其优劣。
+4. 推荐方案和需要修改的文件。
+5. 潜在回归风险与验证计划。
+
+如果关键信息不足，请明确指出。
+
+待方案确认后再进入实现阶段。
+</code></pre></div>
+<p>适合具有一定复杂度、架构影响或不确定性的任务。</p>
+<h3>模式三：Test-first Coding</h3>
+<div class="codeframe"><div class="codehead"><span>text</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>根据提供的复现步骤定位问题。
+
+先编写能够复现该问题的回归测试，
+并确认测试因目标缺陷而失败。
+
+随后实施最小必要修复。
+
+确认回归测试通过，并执行相关已有测试。
+
+不得通过降低断言要求、跳过测试、
+修改预期结果等方式掩盖缺陷。
+</code></pre></div>
+<p>这是传统 Test-driven Development（TDD）思想在 AI Coding 中的应用。</p>
+<p>对于可以自动复现的 Bug，先有失败测试再修复，通常比让 AI 根据错误描述直接猜测解决方案更加可靠。</p>
+<h3>模式四：Review &amp; Refine</h3>
+<div class="codeframe"><div class="codehead"><span>text</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>作为独立代码审核者，检查当前 Git Diff。
+
+本轮只做审核，不修改文件。
+
+重点检查：
+- 功能正确性和边界条件。
+- 并发、异常与资源清理。
+- 安全和数据隐私风险。
+- 是否存在不必要的复杂度。
+- 测试是否足以覆盖新增行为。
+
+每个问题提供严重程度、文件位置、
+问题证据及修复建议。
+
+不要将个人编码偏好视为阻塞问题。
+</code></pre></div>
+<p>这里建议在一个新的 AI 会话中执行审核，再由工程师判断审核结论是否成立。</p>
+<p>新的会话有助于减少前一轮实现思路带来的偏差，但不能消除模型本身的共同盲点。</p>
+<h2 id="ch-06-06">6. 不推荐的 Prompt Anti-patterns（反模式）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>反模式</th>
+<th>示例</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模糊目标</td>
+<td>帮我优化整个项目</td>
+<td>无法定义完成条件</td>
+</tr>
+<tr>
+<td>角色堆砌</td>
+<td>你是全球最顶尖的程序员</td>
+<td>无法替代真实工程信息</td>
+</tr>
+<tr>
+<td>超大任务</td>
+<td>一次实现整个商城</td>
+<td>变更难以审核</td>
+</tr>
+<tr>
+<td>缺少验证</td>
+<td>实现完告诉我</td>
+<td>容易将生成当作完成</td>
+</tr>
+<tr>
+<td>过度限制</td>
+<td>规定每一步实现细节</td>
+<td>增加不必要的约束</td>
+</tr>
+<tr>
+<td>盲目纠错</td>
+<td>不对，再改一次</td>
+<td>没有提供有效失败信号</td>
+</tr>
+<tr>
+<td>无限对话</td>
+<td>所有任务放在同一会话</td>
+<td>无关信息不断积累</td>
+</tr>
+<tr>
+<td>伪安全指令</td>
+<td>不允许你犯任何错误</td>
+<td>缺少真正的验证与控制</td>
+</tr>
+<tr>
+<td>泛化质量要求</td>
+<td>使用所有最佳实践</td>
+<td>容易引发过度工程化</td>
+</tr>
+</tbody>
+</table></div>
+<p>更强的模型往往能够从简单、自然的任务描述中取得较好的结果。因此，企业 Prompt Standard 的目标应该是确保必要信息不缺失，而不是强制所有工程师编写复杂提示词。</p>
+<hr>
+<h1 id="ch-07">七、建设模块五：Prompt Library（提示词生产资产库）</h1>
+<h2 id="ch-07-01">1. 为什么要将 Prompt 作为工程资产？</h2>
+<p>传统软件工程中存在大量可复用资产：</p>
+<p>脚手架、组件库、工具函数库、代码模板、测试模板、CI 配置等。</p>
+<p>Prompt 同样可以成为一种生产资产。</p>
+<div class="visual"><div class="diagram-grid cols2"><div class="node"><strong>传统工程资产</strong><small>函数、组件、脚手架</small></div><div class="node"><strong>AI 工程资产</strong><small>任务模式、Prompt 模板</small></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node soft"><strong>封装重复的生产经验</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>降低重复劳动与人员能力差异</strong></div></div>
+<p>但是 Prompt 与代码函数存在本质区别：代码函数有相对确定的执行语义，而 Prompt 具有非确定性。因此，Prompt 的复用必须伴随结果验证。</p>
+<h2 id="ch-07-02">2. Prompt Library 的目录设计</h2>
+<p>建议第一阶段直接采用 Markdown + Git，而不是自行开发 Prompt 管理平台。</p>
+<div class="codeframe"><div class="codehead"><span>text</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>prompt-library/
+├── README.md
+├── standard/
+│   └── coding-task-template.md
+│
+├── development/
+│   ├── feature-development.md
+│   ├── component-development.md
+│   ├── api-integration.md
+│   └── utility-function.md
+│
+├── debugging/
+│   ├── bug-analysis.md
+│   ├── bug-fix.md
+│   └── regression-fix.md
+│
+├── testing/
+│   ├── unit-test.md
+│   ├── integration-test.md
+│   └── edge-case-analysis.md
+│
+├── review/
+│   ├── code-review.md
+│   ├── security-review.md
+│   └── performance-review.md
+│
+├── refactoring/
+│   ├── behavior-preserving.md
+│   └── legacy-code-analysis.md
+│
+├── documentation/
+│   ├── code-explanation.md
+│   └── api-documentation.md
+│
+└── examples/
+    ├── react-component/
+    ├── api-integration/
+    └── bug-fix/
+</code></pre></div>
+<h2 id="ch-07-03">3. 一个标准 Prompt 资产的结构</h2>
+<p>建议每一个可复用 Prompt 包含元数据、使用说明、任务指令、输入参数、验证要求和典型案例。</p>
+<p>以 Bug Fix 为例：</p>
+<div class="codeframe"><div class="codehead"><span>markdown</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>---
+id: PROMPT-BUGFIX-001
+name: Bug Fix
+version: 1.0.0
+owner: engineering-productivity
+<span class="gu">risk: task-dependent</span>
+<span class="gu">---</span>
+
+<span class="gh"># Applicable Scenarios</span>
+
+用于已有系统中可复现缺陷的定位与修复。
+
+<span class="gh"># Required Inputs</span>
+
+<span class="k">-</span><span class="w"> </span>bug_description
+<span class="k">-</span><span class="w"> </span>reproduction_steps
+<span class="k">-</span><span class="w"> </span>expected_behavior
+<span class="k">-</span><span class="w"> </span>actual_behavior
+<span class="k">-</span><span class="w"> </span>related_files
+<span class="k">-</span><span class="w"> </span>test_commands
+
+<span class="gh"># Instructions</span>
+
+<span class="k">1.</span> 阅读相关实现和复现信息。
+<span class="k">2.</span> 分析问题并给出根因证据。
+<span class="k">3.</span> 尽可能先建立失败的回归测试。
+<span class="k">4.</span> 实施最小必要修复。
+<span class="k">5.</span> 执行回归测试及相关已有测试。
+<span class="k">6.</span> 输出变更说明和验证结果。
+
+<span class="gh"># Constraints</span>
+
+<span class="k">-</span><span class="w"> </span>不进行无关重构。
+<span class="k">-</span><span class="w"> </span>不擅自引入新依赖。
+<span class="k">-</span><span class="w"> </span>不删除或弱化已有测试。
+<span class="k">-</span><span class="w"> </span>不掩盖失败的验证结果。
+
+<span class="gh"># Output</span>
+
+<span class="k">-</span><span class="w"> </span>Root Cause
+<span class="k">-</span><span class="w"> </span>Changed Files
+<span class="k">-</span><span class="w"> </span>Implementation Summary
+<span class="k">-</span><span class="w"> </span>Test Results
+<span class="k">-</span><span class="w"> </span>Remaining Risks
+</code></pre></div>
+<p>这里的 YAML Front Matter 是建议的资产管理格式，不要求 AI 工具必须支持特定的模板引擎。</p>
+<h2 id="ch-07-04">4. 可实际使用的 Prompt 生成器</h2>
+<p>下面这个交互式示例展示了企业 Prompt Library 如何通过场景模板和任务变量，组合出一条可以直接交给 Coding Agent 的指令。</p>
+<div class="visual interactive"><div id="prompt-builder"><h3>AI Coding Prompt Builder</h3><div class="caption">选择场景、填写任务信息，生成标准化工程指令。</div><label for="pb-kind">任务场景</label><select id="pb-kind"><option value="bug">Bug 修复</option><option value="feature">功能开发</option><option value="test">单元测试</option><option value="review">代码审核</option><option value="refactor">代码重构</option></select><label for="pb-goal">任务目标</label><textarea id="pb-goal" rows="2">修复表单连续点击导致的重复提交问题</textarea><label for="pb-ctx">任务上下文</label><textarea id="pb-ctx" rows="2">React + TypeScript；相关文件：src/features/kyc/SubmitForm.tsx</textarea><label for="pb-extra">额外工程约束</label><textarea id="pb-extra" rows="2">保持现有接口和表单校验行为</textarea><label for="pb-verify">验证命令或验收标准</label><textarea id="pb-verify" rows="2">运行相关单元测试及 TypeCheck</textarea><hr/><div class="split"><strong>生成的 Prompt</strong><button id="pb-copy" type="button">复制</button></div><pre class="prompt-output" id="pb-result"></pre></div></div>
+<h2 id="ch-07-05">5. Prompt 资产的生命周期</h2>
+<div class="visual"><div class="node"><strong>实际研发场景</strong><small>工程师发现高频、重复的 AI 编码任务</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>提炼 Prompt 模板</strong><small>抽象任务模式、输入参数与验收条件</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>真实任务验证</strong><small>使用多个代表性案例检验模板</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>团队审核与发布</strong><small>通过 Git PR 审核，记录版本</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>团队复用</strong><small>在实际研发任务中使用</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>反馈与维护</strong><small>记录失败案例，修订或废弃低价值模板</small></div><div class="caption">↻ 持续维护与版本迭代</div></div>
+<p>这里可以借鉴组件库的治理思路，但不建议从一开始就建设几百个 Prompt。</p>
+<p>第一阶段维护 10～15 个高频模板，通常比建设一个无人使用的大型提示词仓库更有价值。</p>
+<hr>
+<h1 id="ch-08">八、建设模块六：AI Coding 标准操作流程（SOP）</h1>
+<p>这是我认为 L1 最重要的工程建设内容。</p>
+<p>如果只建设了 Prompt Standard 和 Prompt Library，却没有建设实际开发流程，那么 AI Coding 依然停留在提示词技巧层面。</p>
+<h2 id="ch-08-01">1. Anthropic 的核心开发实践</h2>
+<p>Anthropic 早期的 Claude Code 最佳实践提出 Explore、Plan、Code、Commit 的开发模式；后续官方指南进一步强调为 Agent 提供可以运行的检查，并使用确定性机制执行不可违反的规则。<sup class="citation" title="原引用标识：turn942733search0, turn227475view0"><a href="https://www.anthropic.com/research/claude-code-best-practices" rel="noopener" target="_blank">[5a]</a> <a href="https://code.claude.com/docs/en/best-practices" rel="noopener" target="_blank">[5b]</a></sup></p>
+<p>结合传统软件工程实践，可以将其扩展为一套人工主导的七阶段操作流程。</p>
+<h2 id="ch-08-02">2. AI Coding Standard Operating Procedure</h2>
+<div class="visual"><div class="panel"><div class="entry no-border"><span class="index">01</span><div><strong>Define · 定义任务</strong><div class="caption">明确目标、范围、约束与完成标准</div></div></div><div class="split"><small>阶段产物</small><span class="good">Task Prompt</span></div></div><div aria-hidden="true" class="arrow">↓</div><div class="panel"><div class="entry no-border"><span class="index">02</span><div><strong>Explore · 探索代码</strong><div class="caption">阅读代码、分析依赖、定位相关实现</div></div></div><div class="split"><small>阶段产物</small><span class="good">Context &amp; Findings</span></div></div><div aria-hidden="true" class="arrow">↓</div><div class="panel"><div class="entry no-border"><span class="index">03</span><div><strong>Plan · 制定方案</strong><div class="caption">提出方案、识别风险、确认变更范围</div></div></div><div class="split"><small>阶段产物</small><span class="good">Implementation Plan</span></div></div><div aria-hidden="true" class="arrow">↓</div><div class="panel"><div class="entry no-border"><span class="index">04</span><div><strong>Implement · 代码实现</strong><div class="caption">按照确认后的方向进行小步修改</div></div></div><div class="split"><small>阶段产物</small><span class="good">Code Diff</span></div></div><div aria-hidden="true" class="arrow">↓</div><div class="panel"><div class="entry no-border"><span class="index">05</span><div><strong>Verify · 执行验证</strong><div class="caption">运行测试、静态检查、构建与行为验证</div></div></div><div class="split"><small>阶段产物</small><span class="good">Test Evidence</span></div></div><div aria-hidden="true" class="arrow">↓</div><div class="panel"><div class="entry no-border"><span class="index">06</span><div><strong>Review · 代码审核</strong><div class="caption">人工审核与独立 AI 辅助审核</div></div></div><div class="split"><small>阶段产物</small><span class="good">Review Result</span></div></div><div aria-hidden="true" class="arrow">↓</div><div class="panel"><div class="entry no-border"><span class="index">07</span><div><strong>Commit · 代码提交</strong><div class="caption">整理变更、提交 Git、进入现有 PR 流程</div></div></div><div class="split"><small>阶段产物</small><span class="good">Commit / PR</span></div></div></div>
+<p>注意，这七个阶段是逻辑阶段，不代表每次开发都需要经历七轮独立对话。</p>
+<p>简单任务可以用一个 Prompt 完成探索、实现和验证；复杂任务则应该在方案确认、验证和审核等关键节点增加人工介入。</p>
+<h2 id="ch-08-03">3. 各阶段的 Input / Process / Output</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>输入 Input</th>
+<th>过程 Process</th>
+<th>输出 Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Define</td>
+<td>Issue、Bug、需求</td>
+<td>明确任务</td>
+<td>Task Prompt</td>
+</tr>
+<tr>
+<td>Explore</td>
+<td>代码、日志</td>
+<td>搜索、阅读、分析</td>
+<td>相关代码及问题证据</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>任务和分析结果</td>
+<td>技术决策、影响分析</td>
+<td>实现方案</td>
+</tr>
+<tr>
+<td>Implement</td>
+<td>确认后的方案</td>
+<td>编写代码与测试</td>
+<td>Git Diff</td>
+</tr>
+<tr>
+<td>Verify</td>
+<td>代码变更</td>
+<td>执行测试和检查</td>
+<td>验证结果</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Diff、验证结果</td>
+<td>独立审核</td>
+<td>问题与审核结论</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>审核通过的代码</td>
+<td>整理与提交</td>
+<td>Commit / PR</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里体现的是非常传统而成熟的软件工程思想：每一个生产活动都应该具有明确的输入、处理过程和输出。</p>
+<h2 id="ch-08-04">4. 不同任务采用不同 SOP</h2>
+<div class="visual"><div class="diagram-grid cols2"><div class="panel"><strong>Quick Mode</strong><div class="caption">简单、低风险任务</div><hr/><div class="node"><strong>Define</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Implement</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Verify</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Review &amp; Commit</strong></div></div><div class="panel"><strong>Standard Mode</strong><div class="caption">一般业务功能</div><hr/><div class="node"><strong>Define</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Explore &amp; Plan</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Implement</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Verify</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Review &amp; Commit</strong></div></div><div class="panel"><strong>Diagnostic Mode</strong><div class="caption">复杂 Bug 与故障</div><hr/><div class="node"><strong>Reproduce</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Explore</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Root Cause</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Fix</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Regression Test</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Review &amp; Commit</strong></div></div><div class="panel"><strong>Controlled Mode</strong><div class="caption">高风险业务变更</div><hr/><div class="node"><strong>Define</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Explore</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Plan</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Human Approval</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Implement</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Verify</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Specialist Review</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Commit</strong></div></div></div></div>
+<p>对于支付、鉴权、KYC 核心业务等高风险任务，Controlled Mode 并不意味着 L1 就应该允许 AI 实现所有关键逻辑。公司可以根据风险要求限制 AI 仅参与分析、测试或非核心部分的编码。</p>
+<h2 id="ch-08-05">5. Git 工程实践：以小步变更为原则</h2>
+<p>Google 的 Engineering Practices 中专门强调小型代码变更（Small CLs），因为小型变更通常更容易审核、验证、定位和回滚。<sup class="citation" title="原引用标识：turn227475search0, turn227475search4"><a href="https://google.github.io/eng-practices/" rel="noopener" target="_blank">[6]</a></sup></p>
+<p>这个原则在 AI Coding 中更加重要。</p>
+<p>AI 的代码生成速度非常快，如果没有控制机制，很容易一次产生几十个文件的修改，导致审核成本远远超过生成成本。</p>
+<div class="visual"><div class="diagram-grid cols2"><div class="panel"><strong><span class="bad">不推荐</span></strong><div class="node bad-bg"><strong>一个巨大 Diff</strong><div class="big bad">3,200</div><div class="caption">示例变更行数</div><small>多个业务目标混杂</small></div><p>审核困难、回归范围大、回滚成本高。</p></div><div class="panel"><strong><span class="good">推荐</span></strong><div class="node good-bg"><strong>PR 01 · 补充回归测试</strong></div><div class="node good-bg"><strong>PR 02 · 提取公共逻辑</strong></div><div class="node good-bg"><strong>PR 03 · 实现业务功能</strong></div><div class="node good-bg"><strong>PR 04 · 清理遗留代码</strong></div><p>单一目标、独立验证、清晰的变更历史。</p></div></div></div>
+<p>小步变更不需要强制规定每个 PR 只能修改 100 行或 200 行代码。真正需要控制的是逻辑复杂度和审核难度，而不是绝对行数。</p>
+<p>每一个合并的中间状态原则上都应该保持项目可用，并通过适用的质量检查。</p>
+<h2 id="ch-08-06">6. AI Coding 会话管理规范</h2>
+<p>这也是 L1 阶段容易被忽略的实践。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开始一个独立需求</td>
+<td>建立新的任务会话</td>
+</tr>
+<tr>
+<td>同一任务持续修复</td>
+<td>保持必要的当前上下文</td>
+</tr>
+<tr>
+<td>切换到不相关任务</td>
+<td>新建会话</td>
+</tr>
+<tr>
+<td>AI 连续出现错误</td>
+<td>重新检查目标、上下文和失败证据</td>
+</tr>
+<tr>
+<td>任务变得过于复杂</td>
+<td>拆分为多个可验证子任务</td>
+</tr>
+<tr>
+<td>进行独立审核</td>
+<td>使用新的会话</td>
+</tr>
+<tr>
+<td>AI 修改超出预期范围</td>
+<td>检查 Diff，必要时回退</td>
+</tr>
+<tr>
+<td>任务执行中断</td>
+<td>根据当前代码与测试状态重新确认进度</td>
+</tr>
+</tbody>
+</table></div>
+<p>此时还不需要专门研发 Session 管理系统，使用工具原生能力、Git 和任务记录即可。</p>
+<hr>
+<h1 id="ch-09">九、建设模块七：AI Coding 代码质量保障体系</h1>
+<p>AI Coding 最大的风险并不是生成错误的代码，而是生成了看起来正确、实际存在缺陷的代码。</p>
+<p>因此，L1 必须明确一条原则：</p>
+<p><strong>AI 生成代码与人工编写代码适用同一套质量标准，并承担同样的交付责任。</strong></p>
+<p>GitHub 的官方 Prompt Engineering 指南也建议像审核同事的代码一样，对 AI 生成的代码进行检查、测试和正确性确认。<sup class="citation" title="原引用标识：turn942733search21"><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering" rel="noopener" target="_blank">[7]</a></sup></p>
+<h2 id="ch-09-01">1. 五层质量保障模型</h2>
+<div class="visual"><div class="pyramid" style="width:100%;background:#166b65"><strong>05 · 人工审核</strong><small>Human Review</small><small>业务正确性、架构判断与最终责任</small></div><div class="pyramid" style="width:92%;background:#267b9e"><strong>04 · AI 辅助审核</strong><small>AI-assisted Review</small><small>缺陷扫描、遗漏场景、独立视角</small></div><div class="pyramid" style="width:84%;background:#526ca7"><strong>03 · 功能行为验证</strong><small>Behavioral Verification</small><small>集成测试、E2E、人工验收</small></div><div class="pyramid" style="width:76%;background:#7970a1"><strong>02 · 自动化代码检查</strong><small>Automated Checks</small><small>类型检查、Lint、单元测试、构建</small></div><div class="pyramid" style="width:68%;background:#747d8b"><strong>01 · 开发者自检</strong><small>Developer Self-check</small><small>阅读 Diff、确认范围、检查实现逻辑</small></div></div>
+<p>这些能力是互补关系，并不是任何任务都必须进行完全相同程度的五层验证。验证深度应该根据风险决定。</p>
+<h2 id="ch-09-02">2. 确定性检查优先于模型判断</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查内容</th>
+<th>推荐方法</th>
+<th>AI 能否单独决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语法与类型正确性</td>
+<td>Compiler / TypeScript</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>代码格式</td>
+<td>Formatter</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>基础代码规则</td>
+<td>ESLint 等静态检查</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>函数行为</td>
+<td>Unit Test</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>模块交互</td>
+<td>Integration Test</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>用户业务流程</td>
+<td>E2E Test / 人工验收</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>业务逻辑合理性</td>
+<td>领域专家与审核</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>架构设计合理性</td>
+<td>人工审核、架构规则</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>依赖安全</td>
+<td>SCA、安全审核</td>
+<td>不应</td>
+</tr>
+<tr>
+<td>潜在缺陷发现</td>
+<td>AI Review + 人工复核</td>
+<td>可辅助</td>
+</tr>
+</tbody>
+</table></div>
+<p>以 React + TypeScript 项目为例，可以统一基础验证命令：</p>
+<div class="codeframe"><div class="codehead"><span>bash</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>pnpm<span class="w"> </span>lint
+pnpm<span class="w"> </span>typecheck
+pnpm<span class="w"> </span>test:unit
+pnpm<span class="w"> </span>build
+</code></pre></div>
+<p>对于涉及页面交互的任务，还可以运行：</p>
+<div class="codeframe"><div class="codehead"><span>bash</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>pnpm<span class="w"> </span>test:e2e
+</code></pre></div>
+<p>这些是示例命令，需要在项目的 <code>package.json</code> 中配置对应脚本。</p>
+<p>L1 的重点不是让 AI 自动编排这些命令，而是让每位工程师和 Coding Agent 都知道该如何正确验证代码，并且必须如实报告结果。</p>
+<h2 id="ch-09-03">3. 如何避免 AI 编写的测试失去意义？</h2>
+<p>这是 AI Coding 特别值得重视的问题。</p>
+<p>AI 可以同时生成实现代码和测试代码，但测试可能只是复述实现逻辑，而不是验证业务要求。</p>
+<p>例如：</p>
+<div class="codeframe"><div class="codehead"><span>typescript</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code><span class="c1">// 待测试的函数</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">calculateDiscount</span><span class="p">(</span><span class="nx">price</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">price</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.8</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>低价值测试：</p>
+<div class="codeframe"><div class="codehead"><span>typescript</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code><span class="nx">expect</span><span class="p">(</span><span class="nx">calculateDiscount</span><span class="p">(</span><span class="mf">100</span><span class="p">)).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.8</span><span class="p">);</span>
+</code></pre></div>
+<p>这条测试可以作为基础行为检查，但它可能只是重复实现中的计算公式，无法证明业务要求是否真的规定八折。</p>
+<p>更有意义的测试应当来自已经确认的业务规则，并使用独立的预期结果。</p>
+<div class="codeframe"><div class="codehead"><span>typescript</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code><span class="nx">describe</span><span class="p">(</span><span class="s1">'calculateDiscount'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s1">'applies a 20% discount'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">calculateDiscount</span><span class="p">(</span><span class="mf">100</span><span class="p">)).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">80</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s1">'returns zero for a zero price'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">calculateDiscount</span><span class="p">(</span><span class="mf">0</span><span class="p">)).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s1">'calculates discount for decimal prices'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">calculateDiscount</span><span class="p">(</span><span class="mf">12.5</span><span class="p">)).</span><span class="nx">toBeCloseTo</span><span class="p">(</span><span class="mf">10</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">});</span>
+</code></pre></div>
+<p>真实金融场景还必须独立验证币种精度、金额舍入、负数处理与溢出等规则。</p>
+<div class="visual"><div class="diagram-grid cols2"><div class="panel"><strong><span class="bad">不可靠的验证方式</span></strong><div class="node"><strong>AI 实现代码</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>根据实现编写测试</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node bad-bg"><strong>可能共同继承错误假设</strong></div></div><div class="panel"><strong><span class="good">推荐的验证方式</span></strong><div class="node"><strong>已确认的业务规则</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="diagram-grid cols2"><div class="node"><strong>实现代码</strong></div><div class="node"><strong>验收测试</strong></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node good-bg"><strong>独立检查预期行为</strong></div></div></div></div>
+<p>这个思想在传统测试工程中被称为 Test Oracle 问题：我们不仅要知道测试是否通过，还要知道测试所使用的正确性标准来自哪里。</p>
+<h2 id="ch-09-04">4. Code Review 工程规范</h2>
+<p>Google 的代码审核指南长期关注设计、功能、复杂度、测试、命名、注释和文档等维度。这些成熟实践可以直接作为 AI Coding 审核规范的基础。<sup class="citation" title="原引用标识：turn227475search3"><a href="https://google.github.io/eng-practices/" rel="noopener" target="_blank">[8]</a></sup></p>
+<p>在此之上，需要增加针对 AI 生成代码的专项检查。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>审核维度</th>
+<th>重点检查内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness</td>
+<td>是否满足实际业务要求</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>是否存在无关变更</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>是否破坏原有架构边界</td>
+</tr>
+<tr>
+<td>Reusability</td>
+<td>是否重复实现已有能力</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>是否出现过度抽象</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>是否引入漏洞、敏感信息泄露</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>是否引入虚假或不安全依赖</td>
+</tr>
+<tr>
+<td>Error Handling</td>
+<td>异常、超时、边界条件是否处理</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>是否存在无效测试与遗漏场景</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>是否引入性能回归</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>是否破坏已有接口</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>团队成员是否能够理解和维护</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ch-09-05">5. Definition of Done（完成定义）</h2>
+<p>企业应当建立 AI Coding 通用的 DoD，明确什么情况下工程师才可以认为一个任务已经完成。</p>
+<div class="visual interactive"><div data-total="13" id="dod"><div class="split"><h3>AI Coding · DoD Checklist</h3><span class="big" id="dod-count">0/13</span></div><div class="progress"><div id="dod-bar" style="width:0%"></div></div><fieldset><legend>功能与范围</legend><label class="check"><input data-group="0" type="checkbox"/> <span>已经满足确认的任务目标</span></label><label class="check"><input data-group="0" type="checkbox"/> <span>没有未经批准的无关代码变更</span></label><label class="check"><input data-group="0" type="checkbox"/> <span>异常与边界条件已经检查</span></label></fieldset><fieldset><legend>工程质量</legend><label class="check"><input data-group="1" type="checkbox"/> <span>适用的 Lint 与 TypeCheck 已通过</span></label><label class="check"><input data-group="1" type="checkbox"/> <span>相关单元测试与回归测试已通过</span></label><label class="check"><input data-group="1" type="checkbox"/> <span>必要的构建与功能验证已通过</span></label><label class="check"><input data-group="1" type="checkbox"/> <span>没有未经批准的第三方依赖</span></label></fieldset><fieldset><legend>安全与审核</legend><label class="check"><input data-group="2" type="checkbox"/> <span>未引入已知敏感信息或安全漏洞</span></label><label class="check"><input data-group="2" type="checkbox"/> <span>工程师已理解并审核代码 Diff</span></label><label class="check"><input data-group="2" type="checkbox"/> <span>必需的独立审核和专项审批已经完成</span></label></fieldset><fieldset><legend>交付</legend><label class="check"><input data-group="3" type="checkbox"/> <span>验证结果和未验证事项已如实记录</span></label><label class="check"><input data-group="3" type="checkbox"/> <span>必要文档与变更说明已更新</span></label><label class="check"><input data-group="3" type="checkbox"/> <span>提交符合团队 Git 与 PR 规范</span></label></fieldset><div id="dod-status" role="status">尚有 13 项待确认</div><button id="dod-reset" type="button">重置</button><div class="caption">实际使用时可以按任务风险裁剪不适用的检查项。勾选清单不等于完成真实验证，也不能替代 CI 和审核证据。</div></div></div>
+<p>这套 DoD 应当纳入公司现有的研发提交制度，而不是另外建立一套与人工开发相互独立的质量体系。</p>
+<hr>
+<h1 id="ch-10">十、L1 完整工程实战：从一个 Bug 到代码提交</h1>
+<p>我们以一个真实的 React + TypeScript 开发场景，将前面的工程资产串联起来。</p>
+<h2 id="ch-10-01">1. 原始任务</h2>
+<p>KYC 表单在弱网环境下，用户连续点击提交按钮，可能触发多个并发提交请求。</p>
+<p>为了控制任务边界，本次只处理前端单组件内的并发请求防重，不将其误认为完整的分布式业务幂等方案。</p>
+<h2 id="ch-10-02">2. 原始实现</h2>
+<div class="codeframe"><div class="codehead"><span>tsx</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">loading</span><span class="p">,</span><span class="w"> </span><span class="nx">setLoading</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">handleSubmit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setLoading</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">submitApplication</span><span class="p">(</span><span class="nx">formData</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setLoading</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>仅设置 loading 状态，并没有在函数入口建立同步的并发保护。</p>
+<p>尤其是多次调用发生在 React 完成下一次渲染之前时，不能依赖按钮的下一次 disabled 状态来确保不会重复触发请求。</p>
+<h2 id="ch-10-03">3. 使用标准 SOP 处理任务</h2>
+<div class="visual"><div class="entry"><span class="index">01</span><div><strong>选择场景模板</strong><div class="caption">Bug Fix · PROMPT-BUGFIX-001</div></div></div><div class="entry"><span class="index">02</span><div><strong>定义任务目标</strong><div class="caption">同一组件实例内，避免前一个请求结束前发起重复请求</div></div></div><div class="entry"><span class="index">03</span><div><strong>探索相关代码</strong><div class="caption">分析事件处理、loading 状态和 API 调用链</div></div></div><div class="entry"><span class="index">04</span><div><strong>制定修复方案</strong><div class="caption">引入同步的 in-flight guard，同时保留 loading UI</div></div></div><div class="entry"><span class="index">05</span><div><strong>先编写回归测试</strong><div class="caption">并发调用提交函数，断言 API 只执行一次</div></div></div><div class="entry"><span class="index">06</span><div><strong>实施最小修改</strong><div class="caption">通过 useRef 保存请求进行状态</div></div></div><div class="entry"><span class="index">07</span><div><strong>执行验证</strong><div class="caption">并发、成功、失败重试、类型检查</div></div></div><div class="entry"><span class="index">08</span><div><strong>人工审核与提交</strong><div class="caption">确认变更范围和已知限制，提交 Git PR</div></div></div></div>
+<h2 id="ch-10-04">4. 示例修复代码</h2>
+<div class="codeframe"><div class="codehead"><span>tsx</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">loading</span><span class="p">,</span><span class="w"> </span><span class="nx">setLoading</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">submittingRef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useRef</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">handleSubmit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">submittingRef</span><span class="p">.</span><span class="nx">current</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nx">submittingRef</span><span class="p">.</span><span class="nx">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">setLoading</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">submitApplication</span><span class="p">(</span><span class="nx">formData</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">submittingRef</span><span class="p">.</span><span class="nx">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">setLoading</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>其中：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>submittingRef.current</code></td>
+<td>同步的并发请求保护</td>
+</tr>
+<tr>
+<td><code>loading</code></td>
+<td>负责 UI 渲染和交互反馈</td>
+</tr>
+<tr>
+<td><code>finally</code></td>
+<td>无论请求成功或失败，都释放请求锁</td>
+</tr>
+</tbody>
+</table></div>
+<p>该实现只解决当前组件实例在请求进行期间的重复调用，无法处理页面刷新、跨标签页、跨设备请求、客户端重试以及服务器已成功但客户端超时等情况。</p>
+<p>真正防止重复创建业务记录，仍然需要后端幂等机制和相应的业务唯一性约束。</p>
+<p>这也是为什么工程师必须理解 AI 所生成的代码，而不能仅凭测试通过就扩大对代码能力的判断。</p>
+<h2 id="ch-10-05">5. 测试场景</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>测试场景</th>
+<th>期望结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-001</td>
+<td>首次提交</td>
+<td>发起一次 API 请求</td>
+</tr>
+<tr>
+<td>TC-002</td>
+<td>请求未完成时再次提交</td>
+<td>不发起第二次请求</td>
+</tr>
+<tr>
+<td>TC-003</td>
+<td>连续多次调用</td>
+<td>只有一个进行中的请求</td>
+</tr>
+<tr>
+<td>TC-004</td>
+<td>请求成功</td>
+<td>正确结束 loading</td>
+</tr>
+<tr>
+<td>TC-005</td>
+<td>请求失败</td>
+<td>正确释放请求锁</td>
+</tr>
+<tr>
+<td>TC-006</td>
+<td>失败后重新提交</td>
+<td>允许正常重试</td>
+</tr>
+<tr>
+<td>TC-007</td>
+<td>表单原有校验失败</td>
+<td>不发起请求</td>
+</tr>
+<tr>
+<td>TC-008</td>
+<td>提交后的现有业务行为</td>
+<td>保持不变</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ch-10-06">6. 最终交付物</h2>
+<p>一个规范的 PR 应该包含：</p>
+<div class="visual"><strong>⑂ fix(kyc): prevent concurrent form submissions</strong><hr/><p><strong>Problem</strong></p><p>弱网环境下表单存在并发提交风险。</p><p><strong>Root Cause</strong></p><p>UI loading 状态不能作为同步的请求并发保护。</p><p><strong>Changes</strong></p><p>引入组件实例级请求锁，保留原有 loading 展示及表单校验机制。</p><p><strong>Verification</strong></p><p>记录实际执行的命令、测试结果和未执行的检查。</p><p><strong>Known Limitations</strong></p><p>不涉及跨设备、页面刷新及后端业务幂等问题。</p></div>
+<p>上述案例是工程流程演示，并非在你的真实 KYC 代码仓库上执行的修复，代码没有经过实际项目测试。</p>
+<p>通过这个例子，可以看到 L1 的核心价值已经远远超出了“帮我生成一段代码”：</p>
+<p>任务定义、场景分类、Prompt 复用、代码探索、实现约束、测试验证、人工审核、Git 提交共同组成了标准化的研发过程。</p>
+<p>只不过这个过程目前仍然由工程师主导，而非由专门的 AI 工作流系统自动编排。</p>
+<hr>
+<h1 id="ch-11">十一、建设模块八：AI Coding 工程效能度量与推广</h1>
+<h2 id="ch-11-01">1. 为什么必须建设效能度量？</h2>
+<p>企业引入 AI Coding 的目的不是提高 AI 工具使用率，而是提升软件研发效能。</p>
+<p>DORA 在 2025 年的 AI 辅助软件开发研究中指出，AI 更像一个组织能力的放大器：它既可能放大成熟研发体系的优势，也可能放大已有工程体系的问题。<sup class="citation" title="原引用标识：turn567135search0, turn567135search13"><a href="https://dora.dev/research/2025/dora-report/" rel="noopener" target="_blank">[9]</a></sup></p>
+<p>因此，不能简单地将代码生成速度等同于软件交付效率。</p>
+<h2 id="ch-11-02">2. 建立四维效能度量体系</h2>
+<div class="visual"><div class="diagram-grid cols2"><div class="panel"><strong>Efficiency · 效率</strong><hr/><p>任务完成耗时</p><p>PR 交付周期</p><p>问题定位耗时</p><p>人工操作耗时</p></div><div class="panel"><strong>Quality · 质量</strong><hr/><p>首次验收通过率</p><p>代码返工率</p><p>缺陷逃逸率</p><p>代码审核问题数</p></div><div class="panel"><strong>Cost · 成本</strong><hr/><p>AI 工具成本</p><p>Token 消耗</p><p>人工审核成本</p><p>缺陷修复成本</p></div><div class="panel"><strong>Adoption · 采用</strong><hr/><p>活跃使用比例</p><p>高频使用场景</p><p>模板复用情况</p><p>开发者满意度</p></div></div></div>
+<h2 id="ch-11-03">3. 核心指标定义</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>计算方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task Success Rate</td>
+<td>验收合格任务数 / AI 辅助任务总数</td>
+</tr>
+<tr>
+<td>First-pass Rate</td>
+<td>首次验收通过数 / 已验收任务总数</td>
+</tr>
+<tr>
+<td>Rework Rate</td>
+<td>发生返工的任务数 / 已交付任务数</td>
+</tr>
+<tr>
+<td>Task Time Saved</td>
+<td>可比基准任务耗时 − AI 辅助总耗时</td>
+</tr>
+<tr>
+<td>Defect Escape Rate</td>
+<td>生产阶段发现的缺陷数 / 统计范围内全部已发现缺陷数</td>
+</tr>
+<tr>
+<td>Cost per Accepted Task</td>
+<td>全部相关生产成本 / 验收合格任务数</td>
+</tr>
+<tr>
+<td>Prompt Reuse Rate</td>
+<td>使用共享模板的适用任务数 / 适用任务总数</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里最值得关注的是 <strong>Task Time Saved</strong>，因为它能够揭示 AI Coding 中容易被忽略的隐性成本。</p>
+<div aria-label="T AI = T 定义 + T 生成 + T 验证 + T 审核 + T 返工" class="formula"><i>T</i><sub>AI</sub> = <i>T</i><sub>定义</sub> + <i>T</i><sub>生成</sub> + <i>T</i><sub>验证</sub> + <i>T</i><sub>审核</sub> + <i>T</i><sub>返工</sub></div>
+<p>实际节省的时间：</p>
+<div class="formula">Time Saved = <i>T</i><sub>Baseline</sub> − <i>T</i><sub>AI</sub></div>
+<p>比较时应统一统计口径，避免将并行发生的活动重复计入总耗时，同时区分开发人员的实际投入时间与包含等待时间的交付周期。</p>
+<h2 id="ch-11-04">4. AI Coding 效能计算器</h2>
+<div class="visual interactive"><div id="calculator"><h3>AI Coding 时间效能评估</h3><div class="caption">调整各阶段耗时，评估一个任务的净效率收益。初始数据为示例，不是实测数据。</div><div class="split"><label for="cal-base">传统开发总耗时</label><output id="cal-base-val">120 分钟</output></div><input id="cal-base" max="300" min="15" step="5" type="range" value="120"/><hr/><div class="split"><label for="cal-prompt">任务定义与 Prompt</label><output id="cal-prompt-val">10 分钟</output></div><input id="cal-prompt" max="120" min="0" step="5" type="range" value="10"/><div class="split"><label for="cal-generate">AI 生成与修改</label><output id="cal-generate-val">15 分钟</output></div><input id="cal-generate" max="120" min="0" step="5" type="range" value="15"/><div class="split"><label for="cal-test">测试与验证</label><output id="cal-test-val">15 分钟</output></div><input id="cal-test" max="120" min="0" step="5" type="range" value="15"/><div class="split"><label for="cal-review">代码审核</label><output id="cal-review-val">20 分钟</output></div><input id="cal-review" max="120" min="0" step="5" type="range" value="20"/><div class="split"><label for="cal-rework">问题修复与返工</label><output id="cal-rework-val">10 分钟</output></div><input id="cal-rework" max="120" min="0" step="5" type="range" value="10"/><hr/><div class="diagram-grid cols2"><div><small>AI 辅助总耗时</small><div class="big" id="cal-total">70 分钟</div></div><div><small>净节省比例</small><div class="big good" id="cal-pct">41.7%</div></div></div><div class="split"><small>传统开发</small><small id="cal-base-label">120 min</small></div><div class="bartrack"><div id="cal-baseline-bar" style="background:#8793a4;width:100%"></div></div><div class="split"><small>AI 辅助开发</small><small id="cal-total-label">70 min</small></div><div class="bartrack"><div id="cal-ai-bar" style="width:58.333%"><span id="cal-seg-0" style="background:#7970a1"></span><span id="cal-seg-1" style="background:#267b9e"></span><span id="cal-seg-2" style="background:#168579"></span><span id="cal-seg-3" style="background:#b98b47"></span><span id="cal-seg-4" style="background:#c66a55"></span></div></div><div class="legend"><span><i style="background:#7970a1"></i>定义</span><span><i style="background:#267b9e"></i>生成</span><span><i style="background:#168579"></i>验证</span><span><i style="background:#b98b47"></i>审核</span><span><i style="background:#c66a55"></i>返工</span></div><p id="cal-result">当前参数下，AI 辅助开发净节省 <strong>50 分钟</strong>。</p></div></div>
+<p>这个计算方式的意义在于让企业看到：代码生成环节即使提速十倍，也不代表整个研发过程能够提速十倍。</p>
+<h2 id="ch-11-05">5. 如何开展真实的效能实验？</h2>
+<p>建议在试点阶段采用简单的对照实验：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>实验设计</th>
+<th>实施方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参与人员</td>
+<td>选择有代表性的研发工程师</td>
+</tr>
+<tr>
+<td>实验任务</td>
+<td>真实业务需求与历史缺陷</td>
+</tr>
+<tr>
+<td>对照方式</td>
+<td>相近难度的传统开发与 AI 辅助任务</td>
+</tr>
+<tr>
+<td>控制变量</td>
+<td>项目、任务复杂度、工程师经验</td>
+</tr>
+<tr>
+<td>质量标准</td>
+<td>使用相同的验收标准</td>
+</tr>
+<tr>
+<td>记录周期</td>
+<td>建议先开展 2～4 周</td>
+</tr>
+<tr>
+<td>输出结果</td>
+<td>效率、质量、成本与体验对比</td>
+</tr>
+</tbody>
+</table></div>
+<p>条件允许时，可以采用随机分配或者交叉实验，减少人员能力、任务选择和学习效应造成的偏差。</p>
+<p>不应只统计成功的 AI Coding 案例，也要记录放弃使用 AI、需要大量返工以及最终没有验收通过的任务。</p>
+<h2 id="ch-11-06">6. 企业效能数据表设计</h2>
+<p>第一阶段甚至不需要开发数据平台，一张共享表格就可以支撑试点。</p>
+<div class="codeframe"><div class="codehead"><span>text</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>Task ID
+Project
+Task Type
+Task Complexity
+Risk Level
+Developer
+AI Tool
+Model Version
+Prompt Template
+Baseline Duration
+AI Assisted Duration
+Review Duration
+Rework Duration
+Acceptance Result
+Defect Count
+AI Cost
+Notes
+</code></pre></div>
+<p>后续可以利用企业现有的 Git、PR、CI 和项目管理平台采集相应数据。</p>
+<p>不建议将 Prompt 使用次数、AI 生成代码行数、工具使用时长等指标直接用于个人绩效考核，这容易诱导开发者追求活动量而不是有效交付。</p>
+<hr>
+<h1 id="ch-12">十二、企业从零到一的 L1 建设路线图</h1>
+<p>假设现在是一家公司，希望从零开始推广 AI Coding。</p>
+<p>拥有一个 5～10 人的试点研发团队、已有 Git 仓库和基本的测试能力，我建议采用四周试点方案。</p>
+<div class="visual"><strong>L1 工程建设 Roadmap</strong><div class="caption">建议实施计划 · 4 周试点</div><svg class="diagram" role="img" viewbox="0 0 350 281" xmlns="http://www.w3.org/2000/svg"><rect fill="#8793a40c" height="248" rx="3" stroke="none" width="51" x="130" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="155" y="17">Week 1</text><rect fill="#8793a418" height="248" rx="3" stroke="none" width="51" x="183" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="208" y="17">Week 2</text><rect fill="#8793a40c" height="248" rx="3" stroke="none" width="51" x="236" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="261" y="17">Week 3</text><rect fill="#8793a418" height="248" rx="3" stroke="none" width="51" x="289" y="26"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="314" y="17">Week 4</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="44">工具选型与接入</text><rect fill="#647caa" height="16" rx="4" stroke="none" width="48.349999999999994" x="130" y="32"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="68">安全基线</text><rect fill="#647caa" height="16" rx="4" stroke="none" width="58.949999999999996" x="130" y="56"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="92">场景体系</text><rect fill="#7970a1" height="16" rx="4" stroke="none" width="61.599999999999994" x="156.5" y="80"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="116">Prompt 编写规范</text><rect fill="#7970a1" height="16" rx="4" stroke="none" width="56.29999999999999" x="172.4" y="104"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="140">Prompt 模板库</text><rect fill="#7970a1" height="16" rx="4" stroke="none" width="93.39999999999999" x="183" y="128"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="164">研发 SOP</text><rect fill="#267b9e" height="16" rx="4" stroke="none" width="66.89999999999999" x="183" y="152"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="188">代码质量保障</text><rect fill="#267b9e" height="16" rx="4" stroke="none" width="93.4" x="167.1" y="176"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="212">真实业务试点</text><rect fill="#168579" height="16" rx="4" stroke="none" width="135.8" x="204.2" y="200"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="236">效能评估</text><rect fill="#168579" height="16" rx="4" stroke="none" width="210" x="130" y="224"></rect><text fill="currentColor" font-size="10" font-weight="400" text-anchor="start" x="5" y="260">标准发布与培训</text><rect fill="#168579" height="16" rx="4" stroke="none" width="51" x="289" y="248"></rect></svg></div>
+<h2 id="ch-12-01">Week 1：基础设施与安全准入</h2>
+<p>主要工作：</p>
+<ul>
+<li>明确试点项目和负责人。</li>
+<li>制定工具评估标准，完成候选工具 POC。</li>
+<li>审核数据处理政策和企业安全要求。</li>
+<li>配置账号、权限和开发环境。</li>
+<li>收集现有研发效率与质量基线。</li>
+</ul>
+<p><strong>交付物：</strong>工具选型报告、安全规范、安装接入手册、试点任务基线。</p>
+<h2 id="ch-12-02">Week 2：场景标准化与 Prompt 资产建设</h2>
+<p>主要工作：</p>
+<ul>
+<li>梳理高频编码任务。</li>
+<li>定义风险等级和使用策略。</li>
+<li>建立统一 Prompt Standard。</li>
+<li>提炼首批 10～15 个高频模板。</li>
+<li>制定团队开发 SOP。</li>
+</ul>
+<p><strong>交付物：</strong>场景库、Prompt 编写规范、Prompt Library、SOP 初版。</p>
+<h2 id="ch-12-03">Week 3：真实业务试点与质量验证</h2>
+<p>主要工作：</p>
+<ul>
+<li>使用 AI 完成真实业务任务。</li>
+<li>实施小步代码修改和标准化验证。</li>
+<li>执行人工 Code Review。</li>
+<li>收集失败场景和常见问题。</li>
+<li>优化 Prompt、SOP 与质量检查清单。</li>
+</ul>
+<p><strong>交付物：</strong>真实项目 PR、质量审核记录、失败案例、迭代后的工程规范。</p>
+<h2 id="ch-12-04">Week 4：效能评估与组织推广</h2>
+<p>主要工作：</p>
+<ul>
+<li>对比传统研发与 AI 辅助研发的数据。</li>
+<li>分析适合 AI Coding 的任务类型。</li>
+<li>识别返工和审核成本。</li>
+<li>完善工程资产并正式发布。</li>
+<li>开展团队培训，制定推广策略。</li>
+</ul>
+<p><strong>交付物：</strong>试点评估报告、培训材料、L1 工程规范 V1.0。</p>
+<hr>
+<h1 id="ch-13">十三、L1 工程资产仓库设计</h1>
+<p>我建议将上述所有建设内容沉淀为一个独立的工程资产仓库：</p>
+<p><strong>ai-coding-foundation</strong></p>
+<p>这个仓库不是业务应用仓库，而是面向公司研发团队的 AI Coding 基础能力仓库。</p>
+<div class="codeframe"><div class="codehead"><span>text</span><button class="copy-code" type="button">复制代码</button></div><pre class="codeblock"><code>ai-coding-foundation/
+│
+├── README.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+│
+├── 01-tooling/
+│   ├── tool-evaluation.md
+│   ├── approved-tools.md
+│   ├── installation-guide.md
+│   ├── model-selection.md
+│   └── permission-baseline.md
+│
+├── 02-governance/
+│   ├── acceptable-use-policy.md
+│   ├── data-classification.md
+│   ├── security-guidelines.md
+│   └── incident-response.md
+│
+├── 03-use-cases/
+│   ├── use-case-catalog.md
+│   ├── risk-classification.md
+│   ├── feature-development.md
+│   ├── bug-fix.md
+│   ├── testing.md
+│   └── refactoring.md
+│
+├── 04-prompt-engineering/
+│   ├── prompt-standard.md
+│   ├── prompt-patterns.md
+│   ├── prompt-anti-patterns.md
+│   └── task-template.md
+│
+├── 05-prompt-library/
+│   ├── development/
+│   ├── debugging/
+│   ├── testing/
+│   ├── review/
+│   └── refactoring/
+│
+├── 06-development-sop/
+│   ├── standard-sop.md
+│   ├── quick-mode.md
+│   ├── diagnostic-mode.md
+│   ├── controlled-mode.md
+│   └── session-management.md
+│
+├── 07-quality/
+│   ├── definition-of-done.md
+│   ├── code-review-checklist.md
+│   ├── test-guidelines.md
+│   ├── security-checklist.md
+│   └── pull-request-template.md
+│
+├── 08-measurement/
+│   ├── metric-definition.md
+│   ├── task-record-template.csv
+│   ├── pilot-evaluation.md
+│   └── benchmark-tasks/
+│
+├── examples/
+│   ├── react-feature-development/
+│   ├── bug-fix/
+│   ├── unit-testing/
+│   └── code-refactoring/
+│
+└── training/
+    ├── quick-start.md
+    ├── engineer-handbook.md
+    ├── practice-exercises/
+    └── faq.md
+</code></pre></div>
+<p>对于小型创业公司，这个仓库完全可以收敛为十几个 Markdown 文件；对于大型企业，可以按团队和业务领域逐步扩充。</p>
+<p><strong>不要因为建设 AI Coding 工程体系，就一开始开发一个管理 AI Coding 的平台。</strong></p>
+<p>在 L1 阶段，Git + Markdown + 企业现有开发工具已经能够解决大量问题。</p>
+<hr>
+<h1 id="ch-14">十四、组织角色与职责划分</h1>
+<p>工程体系不仅包括工具、代码和文档，还包括组织角色、责任和协作机制。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engineering Manager</td>
+<td>确定建设目标、资源投入、推广策略</td>
+</tr>
+<tr>
+<td>Engineering Productivity</td>
+<td>维护工具链、Prompt、SOP、工程效能指标</td>
+</tr>
+<tr>
+<td>Tech Lead</td>
+<td>制定技术规范与质量要求</td>
+</tr>
+<tr>
+<td>Security / Compliance</td>
+<td>数据分级、工具准入、安全治理</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>定义任务、使用 AI、验证代码、承担提交责任</td>
+</tr>
+<tr>
+<td>Code Reviewer</td>
+<td>独立审核代码正确性与工程质量</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>提供业务验收与测试验证能力</td>
+</tr>
+<tr>
+<td>AI Champion</td>
+<td>推广优秀实践、收集问题、组织培训</td>
+</tr>
+</tbody>
+</table></div>
+<p>小型团队中，一个工程师可以承担多个角色，但相应的职责不能消失。高风险变更如果需要独立审批，则不能由同一个人或 Agent 自行替代。</p>
+<p>结合你之前在工程效能团队的工作经历，这实际上与传统前端工程化建设存在很强的共通性。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>传统工程效能建设</th>
+<th>L1 AI Coding 建设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>脚手架</td>
+<td>Prompt 模板与工具接入</td>
+</tr>
+<tr>
+<td>组件库</td>
+<td>可复用 AI 任务资产</td>
+</tr>
+<tr>
+<td>开发规范</td>
+<td>Prompt Standard</td>
+</tr>
+<tr>
+<td>研发流程规范</td>
+<td>AI Coding SOP</td>
+</tr>
+<tr>
+<td>ESLint / TypeScript</td>
+<td>确定性代码验证</td>
+</tr>
+<tr>
+<td>Code Review 规范</td>
+<td>AI 辅助审核与人工审核</td>
+</tr>
+<tr>
+<td>工程效能平台</td>
+<td>AI Coding 效能度量</td>
+</tr>
+<tr>
+<td>最佳实践推广</td>
+<td>AI Champion 与团队培训</td>
+</tr>
+</tbody>
+</table></div>
+<p>以前建设工程效能体系，是为了让工程师更加高效、规范地进行软件开发。</p>
+<p>现在建设 L1，是为了让工程师能够更加高效、规范地使用 AI 进行软件开发。</p>
+<p>底层的工程化思想并没有发生根本改变。</p>
+<hr>
+<h1 id="ch-15">十五、L1 工程成熟度验收标准</h1>
+<p>企业不应该在采购了 AI Coding 工具之后，就宣布 L1 建设完成。</p>
+<p>应该通过可检查的工程资产和实际研发结果进行验收。</p>
+<div class="visual interactive"><div data-total="15" id="acc"><h3>L1 工程建设验收工具</h3><div class="diagram-grid cols2"><div><small>能力建设完成度</small><div class="big" id="acc-pct">0%</div></div><div><small>验收项</small><div class="big" id="acc-count">0/15</div></div></div><div class="progress"><div id="acc-bar" style="width:0%"></div></div><fieldset><legend>工具与安全</legend><small class="groupcount" id="acc-group-0">0/3</small><label class="check"><input data-group="0" type="checkbox"/> <span>完成企业工具选型及安全准入</span></label><label class="check"><input data-group="0" type="checkbox"/> <span>建立统一工具接入指南</span></label><label class="check"><input data-group="0" type="checkbox"/> <span>完成权限限制与数据使用规范</span></label></fieldset><fieldset><legend>场景与 Prompt</legend><small class="groupcount" id="acc-group-1">0/3</small><label class="check"><input data-group="1" type="checkbox"/> <span>建立高频任务场景库及风险分类</span></label><label class="check"><input data-group="1" type="checkbox"/> <span>制定统一 Prompt Standard</span></label><label class="check"><input data-group="1" type="checkbox"/> <span>维护首批已验证的 Prompt 模板</span></label></fieldset><fieldset><legend>研发流程</legend><small class="groupcount" id="acc-group-2">0/3</small><label class="check"><input data-group="2" type="checkbox"/> <span>制定标准 AI Coding SOP</span></label><label class="check"><input data-group="2" type="checkbox"/> <span>建立不同风险任务的执行策略</span></label><label class="check"><input data-group="2" type="checkbox"/> <span>在真实业务开发中执行 SOP</span></label></fieldset><fieldset><legend>质量保障</legend><small class="groupcount" id="acc-group-3">0/3</small><label class="check"><input data-group="3" type="checkbox"/> <span>建立 AI Coding Definition of Done</span></label><label class="check"><input data-group="3" type="checkbox"/> <span>具备基础测试与代码检查能力</span></label><label class="check"><input data-group="3" type="checkbox"/> <span>实施人工审核和安全检查</span></label></fieldset><fieldset><legend>运营与效能</legend><small class="groupcount" id="acc-group-4">0/3</small><label class="check"><input data-group="4" type="checkbox"/> <span>建立工程效能指标与基线</span></label><label class="check"><input data-group="4" type="checkbox"/> <span>完成真实业务试点与效果评估</span></label><label class="check"><input data-group="4" type="checkbox"/> <span>明确资产维护人与团队培训机制</span></label></fieldset><div class="node soft left"><strong>验收判断</strong><span id="acc-status">仍处于基础建设阶段，应优先完善工具安全、开发规范和质量验证。</span></div><button id="acc-reset" type="button">重置验收清单</button><div class="caption">本文设计的内部建设验收模型，非正式行业认证。每一项验收均应有真实工程证据。</div></div></div>
+<p>除此之外，还需要制定试点效果的验收条件。</p>
+<p>例如，可以设定以下内部目标：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>验收指标</th>
+<th>示例目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具与安全准入</td>
+<td>100% 通过</td>
+</tr>
+<tr>
+<td>试点成员培训完成率</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>适用任务 SOP 执行率</td>
+<td>≥90%</td>
+</tr>
+<tr>
+<td>已交付任务人工审核率</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>高风险操作违规次数</td>
+<td>0</td>
+</tr>
+<tr>
+<td>适用场景任务耗时</td>
+<td>较基线有所降低</td>
+</tr>
+<tr>
+<td>生产缺陷与返工率</td>
+<td>不出现不可接受的恶化</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些比例是试点目标建议，不是行业统计值，也不是未经验证的收益承诺。</p>
+<hr>
+<h1 id="ch-16">十六、L1 阶段工业界参考资料</h1>
+<p>建议重点精读以下官方工程实践，将其作为公司制定 L1 规范的原始参考资料。</p>
+<div class="visual"><div class="entry"><span class="index symbol">A</span><div><div class="caption">Anthropic</div><strong>Best Practices for Claude Code</strong><p>核心必读。理解任务指令、验证反馈、权限限制、会话控制，以及确定性和非确定性指令的区别。</p><a href="https://code.claude.com/docs/en/best-practices" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a></div></div><div class="entry"><span class="index symbol">A</span><div><div class="caption">Anthropic</div><strong>Claude Code: Best Practices for Agentic Coding</strong><p>早期经典实践。理解 Explore、Plan、Code、Commit 等人工主导的开发模式。</p><a href="https://www.anthropic.com/research/claude-code-best-practices" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a></div></div><div class="entry"><span class="index symbol">O</span><div><div class="caption">OpenAI</div><strong>Codex Best Practices</strong><p>理解编码任务定义、规划、验证及工具操作实践。</p><a href="https://learn.chatgpt.com/guides/best-practices" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a></div></div><div class="entry"><span class="index symbol">O</span><div><div class="caption">OpenAI</div><strong>How OpenAI Uses Codex to Accelerate Engineering</strong><p>了解 OpenAI 内部使用 Codex 的实际研发场景与工作习惯。</p><a href="https://openai.com/business/learn/how-openai-uses-codex/" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a></div></div><div class="entry"><span class="index symbol">G</span><div><div class="caption">GitHub</div><strong>Prompt Engineering for GitHub Copilot</strong><p>适合用于制定企业 Prompt 编写规范和日常开发指南。</p><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a></div></div><div class="entry"><span class="index symbol">G</span><div><div class="caption">Google</div><strong>Google Engineering Practices</strong><p>传统软件工程必读。重点学习小步代码变更、Code Review、代码健康度与审核标准。</p><a href="https://google.github.io/eng-practices/" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a></div></div><div class="entry"><span class="index symbol">N</span><div><div class="caption">NIST</div><strong>Secure Software Development Framework</strong><p>用于建设企业安全开发规范和 AI 工具使用治理。</p><a href="https://csrc.nist.gov/projects/SSDF" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a></div></div><div class="entry"><span class="index symbol">D</span><div><div class="caption">DORA</div><strong>State of AI-assisted Software Development 2025</strong><p>理解 AI 与研发效能之间的关系，避免单纯以工具使用率和代码产出衡量研发价值。</p><a href="https://dora.dev/research/2025/dora-report/" rel="noopener noreferrer" target="_blank">阅读原文 ↗</a></div></div></div>
+<hr>
+<h1 id="ch-17">十七、总结：L1 到底建设了什么？</h1>
+<div class="visual"><div class="node"><strong>L1 · Prompt-driven Coding</strong><small>AI-assisted Software Engineering Foundation</small></div><svg class="diagram" role="img" viewbox="0 0 340 350" xmlns="http://www.w3.org/2000/svg"><rect fill="#64748b12" height="61" rx="5" stroke="#8793a4" width="110" x="5" y="8"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="60" y="33">工具管理</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="60" y="51">Tooling</text><rect fill="#64748b12" height="61" rx="5" stroke="#8793a4" width="110" x="225" y="8"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="280" y="33">安全治理</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="280" y="51">Governance</text><rect fill="#64748b12" height="61" rx="5" stroke="#8793a4" width="110" x="5" y="96"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="60" y="121">场景体系</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="60" y="139">Use Cases</text><rect fill="#64748b12" height="61" rx="5" stroke="#8793a4" width="110" x="225" y="96"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="280" y="121">Prompt 规范</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="280" y="139">Standard</text><rect fill="#64748b12" height="61" rx="5" stroke="#8793a4" width="110" x="5" y="184"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="60" y="209">模板资产库</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="60" y="227">Library</text><rect fill="#64748b12" height="61" rx="5" stroke="#8793a4" width="110" x="225" y="184"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="280" y="209">开发 SOP</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="280" y="227">Process</text><rect fill="#64748b12" height="61" rx="5" stroke="#8793a4" width="110" x="5" y="272"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="60" y="297">质量保障</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="60" y="315">Quality</text><rect fill="#64748b12" height="61" rx="5" stroke="#8793a4" width="110" x="225" y="272"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="280" y="297">效能度量</text><text fill="currentColor" font-size="10" font-weight="400" text-anchor="middle" x="280" y="315">Measurement</text><g fill="none" stroke="#8793a4" stroke-width="1.2"><path d="M115 38 L150 124 M225 38 L190 124 M115 126 L132 145 M225 126 L208 145 M115 214 L132 195 M225 214 L208 195 M115 302 L150 216 M225 302 L190 216"></path></g><rect fill="#166b65" height="94" rx="10" stroke="none" width="90" x="125" y="123"></rect><text fill="#fff" font-size="12" font-weight="700" text-anchor="middle" x="170" y="148">Human</text><text fill="#fff" font-size="11" font-weight="400" text-anchor="middle" x="170" y="165">+</text><text fill="#fff" font-size="12" font-weight="700" text-anchor="middle" x="170" y="183">AI Coding</text><text fill="#fff" font-size="10" font-weight="400" text-anchor="middle" x="170" y="200">辅助开发体系</text></svg><div class="caption">以人为生产控制中心，以 AI 为执行能力，以工程规范为质量保障。</div></div>
+<p>最终，L1 实现了八项工程化转变：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>建设前</th>
+<th>建设后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>个人随意选择工具</td>
+<td>企业统一工具准入</td>
+</tr>
+<tr>
+<td>缺少安全规范</td>
+<td>受控的 AI 使用环境</td>
+</tr>
+<tr>
+<td>不知道哪些任务适合 AI</td>
+<td>标准化任务场景分类</td>
+</tr>
+<tr>
+<td>随意编写提示词</td>
+<td>结构化任务指令规范</td>
+</tr>
+<tr>
+<td>优秀经验留在聊天记录中</td>
+<td>可复用的 Prompt 生产资产</td>
+</tr>
+<tr>
+<td>每个人采用不同开发方式</td>
+<td>标准化开发操作流程</td>
+</tr>
+<tr>
+<td>AI 生成结果全靠个人判断</td>
+<td>统一的代码质量保障</td>
+</tr>
+<tr>
+<td>凭感觉判断 AI 是否提效</td>
+<td>可度量的工程效能体系</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ch-17-01">最核心的三个建设优先级</h2>
+<p>如果公司资源有限，无法一次完成全部八个模块，那么在完成必要的工具安全准入后，我建议集中投入以下三个模块。</p>
+<div class="visual"><div class="entry"><span class="index">01</span><div><strong>AI Coding SOP</strong><div class="caption">解决团队如何正确地使用 AI 完成一个编码任务的问题。</div></div></div><div class="entry"><span class="index">02</span><div><strong>Quality Assurance</strong><div class="caption">解决 AI 生成的代码如何被验证，以及什么时候才算真正完成的问题。</div></div></div><div class="entry"><span class="index">03</span><div><strong>Prompt Standard &amp; Library</strong><div class="caption">解决个人使用经验如何转化为团队共享生产能力的问题。</div></div></div></div>
+<p>本文的八模块架构、Prompt 七要素、七阶段 SOP、四周建设周期和验收模型，均为基于成熟工业实践所设计的参考方案，并不是某一家企业已经完整验证的统一实施标准。实际推广需要根据公司的技术栈、现有研发基础设施、业务风险和组织规模进行裁剪。</p>
+<p><strong>L1 的最终成果，不是让公司所有工程师都会写 Prompt，而是让公司建立一套标准化的 AI 辅助开发生产模式。</strong></p>
+<p>这套模式不依赖某一个特定大模型，不绑定某一个 Coding Agent，也不会因为模型能力升级而完全失去价值。</p>
+<p>模型可以不断替换，工具可以持续演进，但已经沉淀下来的任务分类、开发方法、验证标准、安全规范、质量要求和组织经验，才是企业真正拥有的 AI Coding 工程资产。</p>
+</hr></hr></hr></hr></hr></hr></hr></hr></hr></hr></hr></hr></hr></div><section class="qa" id="archive-check"><h2>归档检查与还原说明（附录，非原回答）</h2><p><strong>归档范围：</strong>本文件对应当前对话中关于 L1 的提问与紧随其后的完整《L1：Prompt-driven Coding 工程化建设指南》，不将上一轮五阶段总览合并进本册。</p><p><strong>正文与结构：</strong>17 章及原章节顺序、表格、代码块、公式、图示文字、参考资料均按当前可见原文录入。归档新增封面、导航、原始提问和本附录，不修改原章节论述。</p><p><strong>视觉与交互：</strong>按原始图形节点、层次、连线、颜色及数据重建 SVG 和 HTML/CSS 图示；Prompt Builder、DoD Checklist、时间效能计算器、L1 验收清单以原生 JavaScript 重建。原平台的卡片、图标、字体及设备主题样式不能像素级复现，部分图标以符号替代。</p><p><strong>引用限制：</strong>原回答第十六章中的 8 篇文献标题、说明与链接原样保留。原平台内联引用卡片的完整元数据、搜索结果快照、网站图标与记忆来源标记无法离线导出；内联引用保留原标识（鼠标悬停），可关联时使用原文参考资料的链接，并非对每条原引用 URL 的独立验证。外部原文未打包，点击外部链接需要联网；小册子本身不需要网络。</p><p><strong>完整性限制：</strong>本册根据当前可见对话手工转录及重建，无法取得独立的原始聊天导出文件作逐字哈希对照，因此不能保证逐字符或像素级 100% 一致。没有主动摘要或删减正文；原生界面附属元数据与样式差异如上所列。</p><p id="qa-result"><strong>实际核验结果：</strong>17 章、55 个二级标题（另有原文三级标题）、22 张表格、17 个代码块、30 个图文或交互卡片（含 4 个 SVG 图形与 4 个交互工具）、2 个公式、9 处内联引用全部通过结构检查。17 个代码块与录入源稿逐字一致；所有目录锚点有效，无外部脚本、样式表、图片或字体加载依赖。使用 Chromium 在断网模式下装载本文件的完整 HTML 字节内容，验证 Prompt 生成、清单勾选与重置、效能计算正负结果、移动端导航等功能，无 JavaScript 错误和 HTTP(S) 请求；检查 1440px 与 390px 布局，并抽检封面、架构图、风险矩阵、Prompt 七要素、路线图及计算器的实际渲染。运行环境阻止直接访问 file://，因此采用同一 HTML 内容的断网浏览器渲染进行验证，未实际测试终端用户本地文件打开。</p></section><footer>AI Coding 工程化落地 · L1 · 独立离线归档</footer></article></main><script>
+const $=id=>document.getElementById(id);
+const templates=[{"id": "bug", "name": "Bug 修复", "goal": "修复以下缺陷", "steps": "先定位根因，尽可能建立失败的回归测试，再实施最小必要修复。", "verify": "确认回归测试和相关已有测试通过。", "scope": "不进行无关重构，不改变其他功能行为。"}, {"id": "feature", "name": "功能开发", "goal": "实现以下业务功能", "steps": "阅读相关实现，复用已有能力，必要时先提出实施方案，再完成代码和测试。", "verify": "确认需求验收条件、相关测试、类型检查和构建通过。", "scope": "不引入未经批准的依赖，不修改无关模块。"}, {"id": "test", "name": "单元测试", "goal": "为以下模块补充测试", "steps": "分析公开行为、关键分支和边界条件，使用现有测试框架补充测试。", "verify": "确认新增测试能够有效检验目标行为，并实际执行测试。", "scope": "不得为了测试通过而弱化断言或擅自修改业务逻辑。"}, {"id": "review", "name": "代码审核", "goal": "审核以下代码变更", "steps": "检查正确性、安全性、兼容性、可维护性与测试充分性，提供可定位的证据。", "verify": "将阻塞问题、非阻塞建议和未验证风险分开。", "scope": "仅输出审核结果，本轮不修改代码。"}, {"id": "refactor", "name": "代码重构", "goal": "重构以下模块", "steps": "分析当前行为和职责边界，确认已有测试覆盖，实施小步重构。", "verify": "确认公开接口和既有业务行为保持一致。", "scope": "不新增业务功能，不进行未经确认的架构迁移。"}];
+function promptUpdate(){const t=templates.find(x=>x.id===$('pb-kind').value)||templates[0],goal=$('pb-goal').value,ctx=$('pb-ctx').value,extra=$('pb-extra').value,verify=$('pb-verify').value;$('pb-result').textContent='## Goal\n'+t.goal+'：\n'+(goal||'[填写任务描述]')+'\n\n## Context\n'+(ctx||'[填写相关代码、日志或文件路径]')+'\n\n## Scope & Constraints\n'+t.scope+(extra?'\n'+extra:'')+'\n\n## Execution\n'+t.steps+'\n\n## Verification\n'+t.verify+(verify?'\n'+verify:'')+'\n\n## Deliverables\n说明执行结果、相关文件、验证证据以及尚未解决的问题。不得将未执行的验证描述为已通过。';}
+for(const el of document.querySelectorAll('#prompt-builder select,#prompt-builder textarea'))el.addEventListener('input',promptUpdate);promptUpdate();
+async function copyText(text,button){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();if(!document.execCommand('copy'))throw new Error('copy');t.remove()}const old=button.textContent;button.textContent='已复制';setTimeout(()=>button.textContent=old,1200)}catch(e){button.textContent='请手动复制';}}
+$('pb-copy').onclick=()=>copyText($('pb-result').textContent,$('pb-copy'));for(const b of document.querySelectorAll('.copy-code'))b.onclick=()=>copyText(b.closest('.codeframe').querySelector('code').textContent,b);
+for(const key of ['dod','acc']){const root=$(key),checks=[...root.querySelectorAll('input[type=checkbox]')],total=checks.length;function update(){const n=checks.filter(x=>x.checked).length;$(key+'-count').textContent=n+'/'+total;$(key+'-bar').style.width=(n/total*100)+'%';if(key==='dod'){$(key+'-status').textContent=n===total?'全部检查项已勾选':'尚有 '+(total-n)+' 项待确认';$(key+'-status').className=n===total?'good':'';}else{$('acc-pct').textContent=Math.round(n/total*100)+'%';for(let i=0;i<5;i++)$('acc-group-'+i).textContent=checks.filter(x=>x.checked&&x.dataset.group==i).length+'/3';$('acc-status').textContent=n===15?'建议的 L1 建设项已全部覆盖。下一步需要确认实际验收证据及试点质量、效率是否达到公司预设目标。':n>=10?'已具备多数基础能力，继续补齐未完成的工程建设项。':'仍处于基础建设阶段，应优先完善工具安全、开发规范和质量验证。'}}checks.forEach(x=>x.onchange=update);$(key+'-reset').onclick=()=>{checks.forEach(x=>x.checked=false);update()};update()}
+const calKeys=['base','prompt','generate','test','review','rework'];function calcUpdate(){const v=calKeys.map(k=>Number($('cal-'+k).value));v.forEach((n,i)=>$('cal-'+calKeys[i]+'-val').textContent=n+' 分钟');const b=v[0],a=v.slice(1).reduce((x,y)=>x+y,0),s=b-a,m=Math.max(b,a,1);$('cal-total').textContent=a+' 分钟';$('cal-pct').textContent=(s/b*100).toFixed(1)+'%';$('cal-pct').className='big '+(s>=0?'good':'bad');$('cal-base-label').textContent=b+' min';$('cal-total-label').textContent=a+' min';$('cal-baseline-bar').style.width=b/m*100+'%';$('cal-ai-bar').style.width=a/m*100+'%';v.slice(1).forEach((n,i)=>$('cal-seg-'+i).style.width=(a?n/a*100:0)+'%');$('cal-result').innerHTML=s>0?'当前参数下，AI 辅助开发净节省 <strong>'+s+' 分钟</strong>。':s<0?'当前参数下，AI 辅助开发额外增加 <strong>'+(-s)+' 分钟</strong>。建议分析任务适配性、审核和返工成本。':'当前参数下，两种方式耗时相同。';}calKeys.forEach(k=>$('cal-'+k).oninput=calcUpdate);calcUpdate();
+$('menu').onclick=()=>{$('sidebar').classList.toggle('open');$('menu').setAttribute('aria-expanded',$('sidebar').classList.contains('open'))};$('theme').onclick=()=>{document.documentElement.classList.toggle('dark');$('theme').textContent=document.documentElement.classList.contains('dark')?'浅色':'深色'};$('print').onclick=()=>window.print();document.querySelectorAll('#sidebar a').forEach(a=>a.onclick=()=>$('sidebar').classList.remove('open'));const navLinks=[...document.querySelectorAll('#sidebar a')];const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href')));let ticking=false;function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;$('readprogress').style.width=(max>0?scrollY/max*100:0)+'%';let k=-1;for(let i=0;i<sections.length;i++){if(sections[i]&&sections[i].getBoundingClientRect().top<=120)k=i;else break;}navLinks.forEach((a,i)=>a.classList.toggle('active',i===k));ticking=false;}window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});updateScroll();
+</script></body></html>

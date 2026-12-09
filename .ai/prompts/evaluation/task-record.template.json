@@ -1,0 +1,20 @@
+{
+  "task_id": null,
+  "template_id": null,
+  "template_version": null,
+  "tool": null,
+  "model_version": null,
+  "risk": null,
+  "baseline_minutes": null,
+  "definition_minutes": null,
+  "implementation_minutes": null,
+  "verification_minutes": null,
+  "review_minutes": null,
+  "rework_minutes": null,
+  "acceptance_result": "not-evaluated",
+  "defect_count": null,
+  "ai_cost": null,
+  "currency": null,
+  "evidence_paths": [],
+  "notes": "复制到 metrics/ 的任务记录中填写；未知值保持 null；人工审核与模型自审分开。"
+}

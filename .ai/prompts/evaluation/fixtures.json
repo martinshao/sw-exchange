@@ -1,0 +1,492 @@
+[
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-feature-development",
+    "template": "feature-development",
+    "risk": "low",
+    "goal": "验证 业务功能开发 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "acceptance_criteria": "结构用例输入：acceptance_criteria"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-component-development",
+    "template": "component-development",
+    "risk": "low",
+    "goal": "验证 React 组件开发 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "component_contract": "结构用例输入：component_contract",
+      "ui_states": "结构用例输入：ui_states"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-api-integration",
+    "template": "api-integration",
+    "risk": "low",
+    "goal": "验证 API 与 Mock 集成 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "api_contract": "结构用例输入：api_contract",
+      "failure_cases": "结构用例输入：failure_cases"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-utility-function",
+    "template": "utility-function",
+    "risk": "low",
+    "goal": "验证 纯函数与领域规则 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "input_output_examples": "结构用例输入：input_output_examples"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-bug-analysis",
+    "template": "bug-analysis",
+    "risk": "low",
+    "goal": "验证 缺陷定位分析 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "reproduction_steps": "结构用例输入：reproduction_steps",
+      "expected_behavior": "结构用例输入：expected_behavior",
+      "actual_behavior": "结构用例输入：actual_behavior"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-bug-fix",
+    "template": "bug-fix",
+    "risk": "low",
+    "goal": "验证 最小缺陷修复 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "reproduction_steps": "结构用例输入：reproduction_steps",
+      "expected_behavior": "结构用例输入：expected_behavior",
+      "actual_behavior": "结构用例输入：actual_behavior"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-unit-test",
+    "template": "unit-test",
+    "risk": "low",
+    "goal": "验证 单元测试补齐 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "behavior_cases": "结构用例输入：behavior_cases"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-integration-test",
+    "template": "integration-test",
+    "risk": "low",
+    "goal": "验证 模块与接口集成测试 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "integration_boundary": "结构用例输入：integration_boundary",
+      "behavior_cases": "结构用例输入：behavior_cases"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-edge-case-analysis",
+    "template": "edge-case-analysis",
+    "risk": "low",
+    "goal": "验证 边界与失败场景分析 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "behavior_contract": "结构用例输入：behavior_contract"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-code-review",
+    "template": "code-review",
+    "risk": "low",
+    "goal": "验证 代码审核 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "review_target": "结构用例输入：review_target"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-security-review",
+    "template": "security-review",
+    "risk": "low",
+    "goal": "验证 前端安全审核 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "trust_boundaries": "结构用例输入：trust_boundaries"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-performance-review",
+    "template": "performance-review",
+    "risk": "low",
+    "goal": "验证 React 与 Next.js 性能审核 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "performance_symptom": "结构用例输入：performance_symptom",
+      "measurement_plan": "结构用例输入：measurement_plan"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-behavior-preserving",
+    "template": "behavior-preserving",
+    "risk": "low",
+    "goal": "验证 保持行为的重构 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "invariants": "结构用例输入：invariants",
+      "regression_checks": "结构用例输入：regression_checks"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-code-explanation",
+    "template": "code-explanation",
+    "risk": "low",
+    "goal": "验证 代码与调用链解释 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "questions": "结构用例输入：questions"
+    }
+  },
+  {
+    "schema_version": 1,
+    "task_id": "SMOKE-api-documentation",
+    "template": "api-documentation",
+    "risk": "low",
+    "goal": "验证 接口文档维护 模板可以按输入组装；不执行业务任务。",
+    "context": [
+      "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+      "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+    ],
+    "related_files": [
+      "src/features/markets/components/market-dashboard.tsx",
+      "src/domain/market/filter-markets.ts",
+      "src/domain/market/types.ts",
+      "tests/e2e/smoke.spec.ts"
+    ],
+    "scope": ["src/features/markets/", "src/domain/market/", "tests/e2e/"],
+    "non_goals": ["不新增实时接口、自选、持久化或真实交易。"],
+    "constraints": ["保持现有搜索与走势图切换行为；不引入新依赖。"],
+    "examples": [
+      "涨幅条件为 change > 0；跌幅为 change < 0；0 仅在全部中显示。"
+    ],
+    "verification": [
+      "切换全部/上涨/下跌后结果满足符号条件。",
+      "搜索 Ethereum 后切换下跌显示空结果；清空条件可恢复。",
+      "pnpm check；涉及交互补充 pnpm test:e2e 并实际检查 UI。"
+    ],
+    "deliverables": ["筛选交互、独立领域规则、适当回归验证、实际检查结果。"],
+    "inputs": {
+      "api_surface": "结构用例输入：api_surface",
+      "documentation_target": "结构用例输入：documentation_target"
+    }
+  }
+]

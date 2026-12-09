@@ -1,0 +1,51 @@
+{
+  "checked_on": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "method": "GitHub connector GET repository metadata and primary source files; key files compared at pinned commit with identical content.",
+  "selection": "Three high-star repositories with relevant React/Next.js agent instructions, not an exhaustive ranking or proven effectiveness benchmark.",
+  "repositories": [
+    {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 35639,
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "paths": [
+        "skills/react-best-practices/SKILL.md",
+        "skills/react-best-practices/rules/async-parallel.md",
+        "skills/react-best-practices/rules/rerender-derived-state-no-effect.md"
+      ],
+      "license_note": "React Skill front matter declares MIT; repository metadata returned no root license.",
+      "metadata_url": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "source_urls": [
+        "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/SKILL.md",
+        "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/rules/async-parallel.md",
+        "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/rules/rerender-derived-state-no-effect.md"
+      ]
+    },
+    {
+      "repository": "github/awesome-copilot",
+      "stars": 41926,
+      "commit": "ddc1b0bf3722e2e08edf8178bf9a53b7b72f3268",
+      "paths": [
+        "agents/expert-react-frontend-engineer.agent.md",
+        "instructions/nextjs.instructions.md"
+      ],
+      "license_note": "Repository metadata: MIT.",
+      "metadata_url": "https://api.github.com/repos/github/awesome-copilot",
+      "source_urls": [
+        "https://github.com/github/awesome-copilot/blob/ddc1b0bf3722e2e08edf8178bf9a53b7b72f3268/agents/expert-react-frontend-engineer.agent.md",
+        "https://github.com/github/awesome-copilot/blob/ddc1b0bf3722e2e08edf8178bf9a53b7b72f3268/instructions/nextjs.instructions.md"
+      ]
+    },
+    {
+      "repository": "PatrickJS/awesome-cursorrules",
+      "stars": 41221,
+      "commit": "b044f956f021b6e8877f16781bcfc466a6a120e9",
+      "paths": ["rules/nextjs-react-typescript-cursorrules-prompt-file.mdc"],
+      "license_note": "Repository metadata: CC0-1.0.",
+      "metadata_url": "https://api.github.com/repos/PatrickJS/awesome-cursorrules",
+      "source_urls": [
+        "https://github.com/PatrickJS/awesome-cursorrules/blob/b044f956f021b6e8877f16781bcfc466a6a120e9/rules/nextjs-react-typescript-cursorrules-prompt-file.mdc"
+      ]
+    }
+  ]
+}

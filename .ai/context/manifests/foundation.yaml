@@ -1,0 +1,11 @@
+schema_version: 1
+id: foundation
+status: draft
+purpose: 基础工程与 AI Coding 目录维护
+# 手动阅读顺序；无自动加载器。
+paths:
+  - AGENTS.md
+  - README.md
+  - docs/architecture/foundation.md
+  - docs/architecture/ai-coding-structure.md
+  - .ai/rules/README.md

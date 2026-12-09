@@ -1,0 +1,13 @@
+schema_version: 1
+version: 1.0.0
+checks:
+  lint: [pnpm, lint]
+  types: [pnpm, typecheck]
+  unit: [pnpm, test]
+  architecture: [pnpm, 'check:architecture']
+  ai-assets: [pnpm, 'check:ai']
+  prompt-assets: [pnpm, 'prompt:check']
+  workflow-assets: [pnpm, 'workflow:check']
+  format: [pnpm, 'format:check']
+  build: [pnpm, build]
+  e2e: [pnpm, 'test:e2e']

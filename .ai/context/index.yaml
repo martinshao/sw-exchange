@@ -1,0 +1,16 @@
+schema_version: 1
+status: draft
+# 路径均相对于仓库根目录；人工读取，Resolver 尚未实现。
+entries:
+  - id: project-readme
+    path: README.md
+  - id: foundation-architecture
+    path: docs/architecture/foundation.md
+  - id: foundation-decision
+    path: docs/adr/0001-modular-foundation.md
+  - id: ai-directory-design
+    path: docs/architecture/ai-coding-structure.md
+  - id: project-rules
+    path: .ai/rules/README.md
+manifests:
+  - .ai/context/manifests/foundation.yaml

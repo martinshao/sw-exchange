@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "structureVersion": "0.1.0",
+  "project": "exchange-web",
+  "kind": "local-engineering-capability-lock",
+  "capabilities": {
+    "prompt": {
+      "version": "1.0.0",
+      "status": "pilot",
+      "path": ".ai/prompts",
+      "runtimeImplemented": true,
+      "runtimeScope": "offline-prompt-composition",
+      "businessEffectiveness": "not-evaluated"
+    },
+    "context": {
+      "version": "0.1.0-scaffold",
+      "status": "scaffold",
+      "path": ".ai/context",
+      "runtimeImplemented": false
+    },
+    "spec": {
+      "version": "1.0.0",
+      "status": "pilot",
+      "path": "specs",
+      "runtimeImplemented": true,
+      "runtimeScope": "spec-contract-validation",
+      "businessEffectiveness": "not-evaluated"
+    },
+    "workflow": {
+      "version": "1.0.0",
+      "status": "pilot",
+      "path": ".ai/workflows",
+      "runtimeImplemented": true,
+      "runtimeScope": "three-node-current-session-code-delivery",
+      "businessEffectiveness": "not-evaluated"
+    },
+    "harness": {
+      "version": "0.1.0-scaffold",
+      "status": "scaffold",
+      "path": ".ai/harness",
+      "runtimeImplemented": false
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "task_id": "DEMO-api-integration",
+  "template": "api-integration",
+  "risk": "medium",
+  "goal": "文档化并验证现有 Mock 行情响应的边界。",
+  "context": [
+    "当前页面支持搜索和币种切换；数据来自固定 Mock。",
+    "此文件仅为 Prompt 输入样例，不代表功能已实现或业务验收已完成。"
+  ],
+  "related_files": [
+    "src/app/api/markets/route.ts",
+    "src/infrastructure/api/market-repository.ts"
+  ],
+  "scope": ["src/", "tests/", "docs/api/"],
+  "non_goals": ["不实现真实业务服务。"],
+  "constraints": ["保持现有公共协议，不为示例制造缺陷或无关修改。"],
+  "examples": ["依据指定文件和场景输入核对实际行为。"],
+  "verification": [
+    "验证场景输入中的可观察结果，运行 pnpm check；未复现问题则报告无需修复。"
+  ],
+  "deliverables": ["范围内结果及实际验证证据。"],
+  "inputs": {
+    "api_contract": "GET /api/markets 返回 { data: Market[], source: \"mock\" }，保持协议。",
+    "failure_cases": "隔离调用之间的数据修改；不添加真实网络依赖。"
+  }
+}

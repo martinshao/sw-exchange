@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "bugfix",
+  "version": "1.0.0",
+  "description": "缺陷修复：分析阶段先复现、记录根因；实现前尽可能建立失败回归测试",
+  "stages": [
+    {
+      "id": "analyze",
+      "type": "agent",
+      "skill": "requirement-analysis",
+      "output": "analysis.json"
+    },
+    {
+      "id": "specify",
+      "type": "agent",
+      "skill": "spec-design",
+      "output": "spec.json"
+    },
+    {
+      "id": "plan",
+      "type": "agent",
+      "skill": "spec-design",
+      "output": "plan.json"
+    },
+    {
+      "id": "prepare",
+      "type": "automated"
+    },
+    {
+      "id": "implement",
+      "type": "agent",
+      "skill": "react-implementation",
+      "output": "implementation.json"
+    },
+    {
+      "id": "verify",
+      "type": "automated"
+    },
+    {
+      "id": "review",
+      "type": "agent",
+      "skill": "verification-review",
+      "output": "review.json"
+    },
+    {
+      "id": "deliver",
+      "type": "automated"
+    }
+  ]
+}

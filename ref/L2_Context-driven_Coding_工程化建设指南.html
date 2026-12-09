@@ -1,0 +1,3176 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="L2 Context-driven Coding 上下文驱动开发工程化建设指南，离线知识小册子"><title>L2 · Context-driven Coding 工程化建设指南</title><style>
+:root{--bg:#f5f6f8;--paper:#fff;--ink:#1d2935;--muted:#64748b;--line:#dbe2e8;--soft:#f1f5f8;--accent:#166b65;--link:#176e91;--code:#f5f7fa}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;line-height:1.85}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}aside{position:fixed;inset:0 auto 0 0;width:310px;overflow:auto;background:var(--paper);border-right:1px solid var(--line);padding:24px 18px;scrollbar-width:thin}aside .brand{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:800;margin:0 0 8px}aside h2{font-size:19px;margin:0 0 16px;line-height:1.35}nav a{display:block;color:var(--muted);font-size:12px;line-height:1.45;padding:5px 8px;border-radius:4px}nav a.nav-h1{font-size:13px;color:var(--ink);font-weight:700;margin-top:10px}nav a.nav-h2{padding-left:20px}nav a.nav-h3{padding-left:32px}nav a:hover{background:var(--soft)}main{margin-left:310px;padding:40px 36px 100px}article{max-width:920px;margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:48px 56px;box-shadow:0 8px 30px #1e293b08}.cover{padding:38px 0 32px;border-bottom:2px solid var(--accent);margin-bottom:35px}.cover .eyebrow{font-size:12px;font-weight:800;letter-spacing:.17em;color:var(--accent)}.cover h2{font-size:clamp(28px,4vw,45px);letter-spacing:-.035em;line-height:1.26;margin:18px 0 12px}.cover .sub{font-size:20px;color:var(--muted)}.cover .meta{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:20px}.question{font-size:14px;background:var(--soft);border-left:3px solid var(--accent);padding:12px 18px;margin-bottom:28px}.question b{display:block;color:var(--accent);font-size:12px;letter-spacing:.07em}h1,h2,h3{line-height:1.4;overflow-wrap:anywhere}h1{font-size:27px;letter-spacing:-.02em;margin:32px 0 20px}h1#title{font-size:30px}h1.chapter-title{padding-top:22px;margin-top:38px;border-top:3px solid var(--accent)}h2{font-size:21px;margin:34px 0 14px}h3{font-size:17px;margin:25px 0 12px}p{margin:13px 0}strong{font-weight:700}blockquote{margin:20px 0;border-left:4px solid var(--accent);background:var(--soft);padding:12px 18px}blockquote p{margin:0}hr{border:0;border-top:1px solid var(--line);margin:24px 0}article>hr{margin:36px 0 0;visibility:hidden}ul,ol{padding-left:24px}li{margin:5px 0}.tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65}td,th{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;min-width:80px}th{background:var(--soft);font-size:13px;color:var(--accent);font-weight:750}tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:#78909c08}code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.87em;overflow-wrap:anywhere;background:var(--soft);padding:2px 4px;border-radius:4px}pre{margin:0;padding:16px 18px;overflow:auto;line-height:1.65;white-space:pre;tab-size:2}pre code{padding:0;background:none;font-size:13px;overflow-wrap:normal}.codeblock{background:var(--code);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:20px 0}.codehead{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-family:monospace}button,select{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;background:var(--paper);cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}.citation{font-size:10px;color:var(--muted);overflow-wrap:anywhere}.visual{margin:22px 0}.diagram{margin:0;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:22px;line-height:1.55;font-size:14px;overflow:hidden}.diagram h3{text-align:center;margin:0 0 9px;font-size:18px}.diagram svg{width:100%;height:auto;max-width:590px;display:block;margin:0 auto;overflow:visible}.diagram figcaption,.muted{color:var(--muted);font-size:12px;line-height:1.6}.diagram figcaption{margin-top:14px;text-align:center}.node{padding:12px 14px;border:1px solid var(--line);border-radius:7px;text-align:center;overflow-wrap:anywhere}.node>strong{display:block}.node .muted{margin-top:4px}.node .grid,.node .chip,.node .node{margin-top:7px}.node.soft,.soft{background:var(--soft)}.node.green{border-color:#168579;background:#1685790b}.node.solid{background:#166b65;border-color:#166b65;color:#fff}.node.solid .muted{color:#e0f2f1}.arrow{text-align:center;color:#8793a4;line-height:1.1;padding:7px 0;font-size:21px}.grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:8px}.chip{background:var(--soft);border-radius:5px;padding:8px 7px;text-align:center;font-size:12px;overflow-wrap:anywhere}.layer{border:1px solid var(--accent);padding:12px;border-radius:7px;margin:4px 0}.layer-title{color:var(--accent);font-size:13px;font-weight:700;margin:0 0 8px}.feedback{text-align:center;color:#168579;margin-top:9px;font-weight:600}.tier{margin:6px auto;padding:12px;border-radius:7px;text-align:center;color:white}.tier small{display:block;font-size:12px}.detail{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.detail:last-child{border-bottom:0}.detail .num{width:38px;height:38px;flex:0 0 38px;border-radius:7px;background:var(--soft);color:var(--accent);font-weight:750;display:grid;place-items:center}.detail>div:last-child{min-width:0}.detail strong{display:block;margin-bottom:3px}.center{text-align:center}.teal{color:#168579}.red{color:#c66a55}.formula{text-align:center;font-family:Cambria,"Times New Roman",serif;font-size:25px;line-height:1.3;padding:12px 0;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.35}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 8px}.frac>span:last-child{padding:0 8px}.sigma{display:inline-flex;flex-direction:column;font-size:1.35em;line-height:1}.sigma sub{font-size:.38em}.field{margin:18px 0}.field>label{display:flex;justify-content:space-between;font-weight:650;margin-bottom:7px}.field select{width:100%}.radio-group{display:grid;gap:7px}.radio-group label,.check{cursor:pointer}input[type=radio],input[type=checkbox],input[type=range]{accent-color:#168579}input[type=range]{width:100%;cursor:pointer}.segbar{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:15px 0}.segbar>div{display:grid;place-items:center;color:white;font-size:12px;font-weight:bold}.budgetrow,.barrow,.grouphead{display:flex;align-items:center;gap:8px;margin:9px 0}.budgetrow .swatch{width:11px;height:11px;border-radius:3px;flex:none}.budgetrow .grow{flex:1}.track{height:8px;background:var(--soft);border-radius:5px;overflow:hidden}.track>div{height:100%;transition:width .12s}.barrow .track{flex:1;height:16px}.barrow>b{min-width:42px;text-align:right}.metric{font-size:28px;font-weight:750;line-height:1.2;margin:8px 0}.check-group{border-bottom:1px solid var(--line);padding:9px 0}.grouphead{justify-content:space-between}.check{display:flex;align-items:start;gap:8px;padding:4px 0}.check input{margin-top:5px}.check-group:last-child{border-bottom:0}#accept-reset{width:100%;margin:12px 0}.archive-note{margin-top:42px;padding:18px;background:var(--soft);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:13px}.archive-note h2{margin:0 0 12px;font-size:17px;color:var(--ink)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.top{position:fixed;bottom:20px;right:20px;background:var(--paper);box-shadow:0 2px 9px #0001;z-index:3}.mobiletoc{display:none}html.dark{--bg:#101820;--paper:#17232c;--ink:#dce7ef;--muted:#9bafbe;--line:#34434f;--soft:#23313c;--accent:#7cd5c5;--link:#8ecded;--code:#192631}html.dark .codeblock{color:#e0e8ef}html.dark .codeblock .s,html.dark .codeblock .s1,html.dark .codeblock .s2{color:#a5d6a7}html.dark .codeblock .k,html.dark .codeblock .kd,html.dark .codeblock .kt{color:#c4a7e7}html.dark .codeblock .c,html.dark .codeblock .c1{color:#a5b1bd}html.dark .codeblock .na,html.dark .codeblock .nt,html.dark .codeblock .nn{color:#8ecded}
+@media(max-width:1050px){aside{width:255px}main{margin-left:255px;padding:24px}article{padding:32px}}@media(max-width:760px){aside{position:static;width:auto;border:0;border-bottom:1px solid var(--line);padding:15px 18px}aside nav{display:none}aside.open nav{display:block;max-height:55vh;overflow:auto}.mobiletoc{display:inline-block}aside h2{display:none}main{margin:0;padding:12px 8px 65px}article{padding:22px 17px;border-radius:10px}body{font-size:15px}h1#title{font-size:23px}h1{font-size:22px}h2{font-size:19px}.diagram{padding:12px;font-size:12px}.grid{gap:5px}.chip{font-size:11px;padding:6px 4px}.node{padding:8px 6px}.diagram .muted{font-size:11px}.budgetrow{flex-wrap:wrap}.cover{padding:20px 0}.formula{font-size:20px}.tier{min-width:72%}.top{right:10px;bottom:10px}.tablewrap{font-size:12px}}@media print{aside,.top,.copy,.toolbar{display:none!important}main{margin:0;padding:0}article{border:none;padding:0;max-width:none;box-shadow:none}body{background:white;color:#111;font-size:11pt}.diagram,.codeblock,.tablewrap{break-inside:avoid}.chapter-title{break-before:page}a{color:inherit}pre{white-space:pre-wrap}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codeblock .hll { background-color: #ffffcc }
+.codeblock { background: #f8f8f8; }
+.codeblock .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codeblock .err { border: 1px solid #F00 } /* Error */
+.codeblock .k { color: #008000; font-weight: bold } /* Keyword */
+.codeblock .o { color: #666 } /* Operator */
+.codeblock .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codeblock .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codeblock .cp { color: #9C6500 } /* Comment.Preproc */
+.codeblock .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codeblock .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codeblock .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codeblock .gd { color: #A00000 } /* Generic.Deleted */
+.codeblock .ge { font-style: italic } /* Generic.Emph */
+.codeblock .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codeblock .gr { color: #E40000 } /* Generic.Error */
+.codeblock .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codeblock .gi { color: #008400 } /* Generic.Inserted */
+.codeblock .go { color: #717171 } /* Generic.Output */
+.codeblock .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codeblock .gs { font-weight: bold } /* Generic.Strong */
+.codeblock .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codeblock .gt { color: #04D } /* Generic.Traceback */
+.codeblock .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codeblock .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codeblock .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codeblock .kp { color: #008000 } /* Keyword.Pseudo */
+.codeblock .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codeblock .kt { color: #B00040 } /* Keyword.Type */
+.codeblock .m { color: #666 } /* Literal.Number */
+.codeblock .s { color: #BA2121 } /* Literal.String */
+.codeblock .na { color: #687822 } /* Name.Attribute */
+.codeblock .nb { color: #008000 } /* Name.Builtin */
+.codeblock .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codeblock .no { color: #800 } /* Name.Constant */
+.codeblock .nd { color: #A2F } /* Name.Decorator */
+.codeblock .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codeblock .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codeblock .nf { color: #00F } /* Name.Function */
+.codeblock .nl { color: #767600 } /* Name.Label */
+.codeblock .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codeblock .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codeblock .nv { color: #19177C } /* Name.Variable */
+.codeblock .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codeblock .w { color: #BBB } /* Text.Whitespace */
+.codeblock .mb { color: #666 } /* Literal.Number.Bin */
+.codeblock .mf { color: #666 } /* Literal.Number.Float */
+.codeblock .mh { color: #666 } /* Literal.Number.Hex */
+.codeblock .mi { color: #666 } /* Literal.Number.Integer */
+.codeblock .mo { color: #666 } /* Literal.Number.Oct */
+.codeblock .sa { color: #BA2121 } /* Literal.String.Affix */
+.codeblock .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codeblock .sc { color: #BA2121 } /* Literal.String.Char */
+.codeblock .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codeblock .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codeblock .s2 { color: #BA2121 } /* Literal.String.Double */
+.codeblock .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codeblock .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codeblock .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codeblock .sx { color: #008000 } /* Literal.String.Other */
+.codeblock .sr { color: #A45A77 } /* Literal.String.Regex */
+.codeblock .s1 { color: #BA2121 } /* Literal.String.Single */
+.codeblock .ss { color: #19177C } /* Literal.String.Symbol */
+.codeblock .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codeblock .fm { color: #00F } /* Name.Function.Magic */
+.codeblock .vc { color: #19177C } /* Name.Variable.Class */
+.codeblock .vg { color: #19177C } /* Name.Variable.Global */
+.codeblock .vi { color: #19177C } /* Name.Variable.Instance */
+.codeblock .vm { color: #19177C } /* Name.Variable.Magic */
+.codeblock .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><aside><div class="brand">AI CODING ENGINEERING · L2</div><h2>上下文驱动开发<br>章节目录</h2><div class="toolbar"><button id="toc-toggle" class="mobiletoc">章节目录</button><button id="theme">切换主题</button><button id="print">打印</button></div><nav aria-label="章节导航"><a href="#title">导言</a><a class="nav-h1" href="#chapter-1">一、重新定义 L2 的工程建设目标</a><a class="nav-h2" href="#chapter-1-1">1. 为什么企业必须建设 Context Engineering？</a><a class="nav-h2" href="#chapter-1-2">2. 从 L1 到 L2 的本质转变</a><a class="nav-h2" href="#chapter-1-3">3. Context Engineering 的第一性原理</a><a class="nav-h1" href="#chapter-2">二、L2 工程建设的总体架构</a><a class="nav-h2" href="#chapter-2-1">1. L2 的建设边界</a><a class="nav-h2" href="#chapter-2-2">2. L2 工程系统总体架构</a><a class="nav-h2" href="#chapter-2-3">3. L2 的十大工程建设模块</a><a class="nav-h1" href="#chapter-3">三、建设模块一：生产知识分类与盘点</a><a class="nav-h2" href="#chapter-3-1">1. 什么是 AI Coding 的生产资料？</a><a class="nav-h2" href="#chapter-3-2">2. 企业软件生产资料全景图</a><a class="nav-h2" href="#chapter-3-3">3. 知识的五层作用域</a><a class="nav-h2" href="#chapter-3-4">4. 对企业现有知识进行盘点</a><a class="nav-h2" href="#chapter-3-5">5. 区分四种知识状态</a><a class="nav-h1" href="#chapter-4">四、建设模块二：Repository Knowledge Base（项目知识仓库）</a><a class="nav-h2" href="#chapter-4-1">1. 工业界实践：Docs-as-Code</a><a class="nav-h2" href="#chapter-4-2">2. 推荐项目目录结构</a><a class="nav-h2" href="#chapter-4-3">3. 知识的三层存储架构</a><a class="nav-h2" href="#chapter-4-4">4. Single Source of Truth（单一权威来源）</a><a class="nav-h2" href="#chapter-4-5">5. 知识文档元数据规范</a><a class="nav-h1" href="#chapter-5">五、建设模块三：Domain Knowledge Base（业务领域知识库）</a><a class="nav-h2" href="#chapter-5-1">1. 为什么传统 DDD 对 AI Coding 非常重要？</a><a class="nav-h2" href="#chapter-5-2">2. 领域知识库的标准结构</a><a class="nav-h2" href="#chapter-5-3">3. 领域统一语言：Glossary</a><a class="nav-h2" href="#chapter-5-4">4. 业务领域模型</a><a class="nav-h2" href="#chapter-5-5">5. 业务不变量：Domain Invariants</a><a class="nav-h2" href="#chapter-5-6">6. 业务状态机知识</a><a class="nav-h2" href="#chapter-5-7">7. 领域知识如何从零建设？</a><a class="nav-h1" href="#chapter-6">六、建设模块四：Architecture &amp; Engineering Knowledge Base</a><a class="nav-h2" href="#chapter-6-1">1. 建设四类架构知识</a><a class="nav-h2" href="#chapter-6-2">2. 使用 C4 Model 建设架构认知地图</a><a class="nav-h2" href="#chapter-6-3">3. 项目架构示例：前端 Monorepo</a><a class="nav-h2" href="#chapter-6-4">4. ADR：Architecture Decision Record</a><a class="nav-h2" href="#chapter-6-5">5. 工程实践知识库</a><a class="nav-h1" href="#chapter-7">七、建设模块五：API &amp; Data Contracts（接口与数据契约）</a><a class="nav-h2" href="#chapter-7-1">1. 为什么机器可读契约比自然语言更重要？</a><a class="nav-h2" href="#chapter-7-2">2. 企业应该沉淀哪些契约资产？</a><a class="nav-h2" href="#chapter-7-3">3. API Contract 的完整工程闭环</a><a class="nav-h2" href="#chapter-7-4">4. 一个简化的 API 契约示例</a><a class="nav-h1" href="#chapter-8">八、建设模块六：Agent Instructions、Rules 与 Skills</a><a class="nav-h2" href="#chapter-8-1">1. Agent 上下文的四种基础载体</a><a class="nav-h2" href="#chapter-8-2">2. AGENTS.md 的本质：Agent 的项目入职手册</a><a class="nav-h2" href="#chapter-8-3">3. 一个企业级 AGENTS.md 示例</a><a class="nav-h2" href="#chapter-8-4">4. 多工具兼容策略</a><a class="nav-h3" href="#chapter-8-4-1">推荐的统一知识源方案</a><a class="nav-h2" href="#chapter-8-5">5. 分层 Rules 建设</a><a class="nav-h2" href="#chapter-8-6">6. Skills：从描述性知识走向程序性知识</a><a class="nav-h2" href="#chapter-8-7">7. Progressive Disclosure（渐进式披露）</a><a class="nav-h1" href="#chapter-9">九、建设模块七：Knowledge Retrieval（知识检索与外部接入）</a><a class="nav-h2" href="#chapter-9-1">1. AI Coding 知识检索的五种方式</a><a class="nav-h2" href="#chapter-9-2">2. 知识检索技术演进路线</a><a class="nav-h2" href="#chapter-9-3">3. 第一阶段：基于仓库的原生检索</a><a class="nav-h2" href="#chapter-9-4">4. 第二阶段：代码结构化检索</a><a class="nav-h2" href="#chapter-9-5">5. 第三阶段：面向企业知识的 RAG</a><a class="nav-h3" href="#chapter-9-5-1">5.1 Chunking：知识分块策略</a><a class="nav-h3" href="#chapter-9-5-2">5.2 Hybrid Search：混合检索</a><a class="nav-h3" href="#chapter-9-5-3">5.3 RAG 技术选型</a><a class="nav-h2" href="#chapter-9-6">6. 第四阶段：MCP 与外部知识系统接入</a><a class="nav-h1" href="#chapter-10">十、建设模块八：Context Resolver &amp; Assembly（上下文解析与组装）</a><a class="nav-h2" href="#chapter-10-1">1. 为什么不能将检索结果直接塞给模型？</a><a class="nav-h2" href="#chapter-10-2">2. Context Resolver 的总体处理流程</a><a class="nav-h2" href="#chapter-10-3">3. Context Routing：任务与知识的路由映射</a><a class="nav-h2" href="#chapter-10-4">4. Task Context Package：任务上下文包</a><a class="nav-h2" href="#chapter-10-5">5. 一个最小可行的 Context Resolver</a><a class="nav-h2" href="#chapter-10-6">6. Context Budget：上下文预算管理</a><a class="nav-h2" href="#chapter-10-7">7. 上下文生命周期与会话管理</a><a class="nav-h1" href="#chapter-11">十一、建设模块九：Knowledge Lifecycle（生产资料归集、更新与复用机制）</a><a class="nav-h2" href="#chapter-11-1">1. 知识生命周期总体架构</a><a class="nav-h2" href="#chapter-11-2">2. 哪些研发活动应该触发知识归集？</a><a class="nav-h2" href="#chapter-11-3">3. 知识提取不能只是自动总结</a><a class="nav-h2" href="#chapter-11-4">4. 将知识更新融入现有 PR 流程</a><a class="nav-h2" href="#chapter-11-5">5. 知识生命周期状态机</a><a class="nav-h2" href="#chapter-11-6">6. 知识治理的技术实现</a><a class="nav-h3" href="#chapter-11-6-1">知识索引增量更新</a><a class="nav-h2" href="#chapter-11-7">7. AI Coding 知识安全治理</a><a class="nav-h1" href="#chapter-12">十二、建设模块十：Context Evaluation（上下文质量评估）</a><a class="nav-h2" href="#chapter-12-1">1. 上下文质量的六个评估维度</a><a class="nav-h2" href="#chapter-12-2">2. 建立上下文工程评估集</a><a class="nav-h2" href="#chapter-12-3">3. 检索质量指标</a><a class="nav-h2" href="#chapter-12-4">4. 最终交付质量指标</a><a class="nav-h2" href="#chapter-12-5">5. L1 与 L2 的对照实验</a><a class="nav-h1" href="#chapter-13">十三、L2 完整工程实战：从业务任务到有效上下文</a><a class="nav-h2" href="#chapter-13-1">1. 原始需求</a><a class="nav-h2" href="#chapter-13-2">2. L2 开发任务执行全景</a><a class="nav-h2" href="#chapter-13-3">3. Agent 获取到的任务上下文</a><a class="nav-h2" href="#chapter-13-4">4. Agent 应当先建立正确的任务认知</a><a class="nav-h2" href="#chapter-13-5">5. L1 与 L2 的真实区别</a><a class="nav-h1" href="#chapter-14">十四、企业级 L2 技术选型与部署架构</a><a class="nav-h2" href="#chapter-14-1">1. 不同规模企业的技术选型</a><a class="nav-h2" href="#chapter-14-2">2. 方案 A：最小可行 L2</a><a class="nav-h2" href="#chapter-14-3">3. 方案 B：共享知识增强型 L2</a><a class="nav-h2" href="#chapter-14-4">4. 方案 C：企业级 Context Platform</a><a class="nav-h1" href="#chapter-15">十五、企业从零到一的 L2 建设路线图</a><a class="nav-h2" href="#chapter-15-1">Week 1：知识盘点与基础建设</a><a class="nav-h2" href="#chapter-15-2">Week 2：项目工程知识与架构知识</a><a class="nav-h2" href="#chapter-15-3">Week 3：领域知识与契约体系</a><a class="nav-h2" href="#chapter-15-4">Week 4：知识获取与上下文组装</a><a class="nav-h2" href="#chapter-15-5">Week 5：真实业务试点</a><a class="nav-h2" href="#chapter-15-6">Week 6：评估与知识治理</a><a class="nav-h1" href="#chapter-16">十六、L2 工程资产仓库设计</a><a class="nav-h2" href="#chapter-16-1">L1 与 L2 的工程资产关系</a><a class="nav-h1" href="#chapter-17">十七、组织角色与职责划分</a><a class="nav-h2" href="#chapter-17-1">知识所有权原则</a><a class="nav-h1" href="#chapter-18">十八、L2 工程成熟度验收标准</a><a class="nav-h2" href="#chapter-18-1">1. 工程资产验收</a><a class="nav-h2" href="#chapter-18-2">2. 试点效果验收</a><a class="nav-h1" href="#chapter-19">十九、L2 工程建设的十大反模式</a><a class="nav-h2" href="#chapter-19-1">最值得警惕的一个反模式</a><a class="nav-h1" href="#chapter-20">二十、L2 工业界参考资料与学习路线</a><a class="nav-h2" href="#chapter-20-1">1. AI Context Engineering 核心资料</a><a class="nav-h2" href="#chapter-20-2">2. 传统软件工业知识工程资料</a><a class="nav-h1" href="#chapter-21">二十一、个人实战项目建设建议</a><a class="nav-h1" href="#chapter-22">二十二、总结：L2 到底建设了什么？</a><a class="nav-h2" href="#chapter-22-1">最核心的四项建设优先级</a><a class="nav-h2" href="#chapter-22-2">L2 的最小技术栈</a><a class="nav-h2" href="#chapter-22-3">最后，从更深层次理解 L2 的战略意义</a><a href="#archive-check">归档检查说明</a></nav></aside><main><article><header class="cover"><div class="eyebrow">AI CODING · 工程成熟度系列 / 02</div><h2>Context-driven<br>Coding</h2><div class="sub">上下文驱动开发 · 工程化建设指南</div><div class="meta"><span>22 章 + 结语</span><span>独立离线 HTML</span><span>图形与交互重建版</span></div></header><div class="question"><b>原始提问</b>按照上面拆解L1：Prompt-driven Coding（提示词驱动开发）的思路，去拆解分析L2：Context-driven Coding（上下文驱动开发）的内容</div><h1 id="title">L2：Context-driven Coding（上下文驱动开发）工程化建设指南</h1>
+<blockquote>
+<p>建设目标：让 AI 不再仅仅依赖工程师临时提供的提示词，而是能够系统性地获取、理解和利用企业的软件生产知识，在真实业务与工程约束下完成编码任务。</p>
+</blockquote>
+<p>如果说 L1 的建设重点是<strong>规范人如何使用 AI</strong>，那么 L2 的建设重点就是<strong>规范企业如何向 AI 提供生产知识</strong>。</p>
+<p>这是 AI Coding 从个人生产力工具走向组织级生产能力的第一次重要转变。</p>
+<p>本阶段依然坚持之前的建设原则：</p>
+<ul>
+<li>参考 Anthropic、OpenAI、GitHub 等公司的 AI Coding 工程实践。</li>
+<li>充分复用传统软件工业已经成熟的知识管理、领域建模、架构治理、接口管理和 Docs-as-Code 实践。</li>
+<li>每一个建设模块都有明确的工程资产、实施方案和验收标准。</li>
+<li>具备从零开始建设的可操作性，不盲目引入复杂的技术架构。</li>
+<li>不提前进入完整的规格驱动开发、自动化研发工作流和企业级 Harness 建设。</li>
+</ul>
+<p>需要特别说明：Context Engineering 仍是一个快速发展的工程领域。本文会区分已经成熟的软件工程实践、AI Coding 工具已有的成熟能力，以及尚需企业自行验证的高级上下文工程方案。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-1">一、重新定义 L2 的工程建设目标</h1>
+<h2 id="chapter-1-1">1. 为什么企业必须建设 Context Engineering？</h2>
+<p>假设公司所有工程师都已经熟练使用 Claude Code、Codex、Cursor，并且建立了完善的 Prompt Library 和 AI Coding SOP。</p>
+<p>但是在实际开发过程中，仍然会反复遇到以下问题。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>常见问题</th>
+<th>深层原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 重复实现已有公共组件</td>
+<td>不知道企业已有的能力</td>
+</tr>
+<tr>
+<td>AI 使用错误的技术架构</td>
+<td>不知道历史架构决策</td>
+</tr>
+<tr>
+<td>AI 调用了不存在的 API</td>
+<td>没有获取真实接口契约</td>
+</tr>
+<tr>
+<td>AI 修改了不应该修改的模块</td>
+<td>不理解模块职责边界</td>
+</tr>
+<tr>
+<td>AI 生成的代码违反业务规则</td>
+<td>缺少领域知识</td>
+</tr>
+<tr>
+<td>AI 使用已经废弃的实现方式</td>
+<td>获取了过时的项目信息</td>
+</tr>
+<tr>
+<td>每次开发都要重复解释背景</td>
+<td>知识没有被有效资产化</td>
+</tr>
+<tr>
+<td>更换模型或工具后需要重新调教</td>
+<td>知识与具体 AI 工具过度绑定</td>
+</tr>
+<tr>
+<td>新员工使用 AI 的效果较差</td>
+<td>缺少项目隐性知识</td>
+</tr>
+<tr>
+<td>AI 可以完成局部功能，却破坏整体架构</td>
+<td>缺少系统级认知</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些问题的共同特点是：</p>
+<p><strong>AI 缺少的不是通用编程知识，而是与当前企业、当前项目、当前任务相关的特定知识。</strong></p>
+<p>无论未来的大模型有多强，都必须获得这些知识，才能按照真实的业务要求开展工作。</p>
+<h2 id="chapter-1-2">2. 从 L1 到 L2 的本质转变</h2>
+<div class="visual" data-key="l1l2"><figure class="diagram"><div class="node"><strong>L1 · Prompt-driven Coding</strong><div class="grid" style="--cols:3"><div class="chip">任务目标</div><div class="chip">业务背景</div><div class="chip">工程规范</div><div class="chip">相关代码</div><div class="chip">接口信息</div><div class="chip">历史经验</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>工程师人工收集与组织</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node soft"><strong>Prompt → Coding Agent</strong></div><div class="muted">生产知识主要依赖个人提供</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>L2 · Context-driven Coding</strong><div class="grid" style="--cols:3"><div class="chip">领域知识库</div><div class="chip">架构知识库</div><div class="chip">工程规范</div><div class="chip">代码仓库</div><div class="chip">接口契约</div><div class="chip">历史决策</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node green"><strong>Context System</strong><div class="muted">知识发现、检索、筛选与组装</div></div><div aria-hidden="true" class="arrow">↓</div><div class="grid" style="--cols:2"><div class="node"><strong>Task Prompt</strong></div><div class="node"><strong>+ Task Context</strong></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node soft"><strong>Coding Agent</strong></div><div class="muted">生产知识成为可以持续获取的组织资产</div></div></figure></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>L1</th>
+<th>L2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心建设对象</td>
+<td>Prompt 与开发 SOP</td>
+<td>知识资产与上下文系统</td>
+</tr>
+<tr>
+<td>工程师主要职责</td>
+<td>描述任务、指导 AI</td>
+<td>定义任务、维护知识与验证结果</td>
+</tr>
+<tr>
+<td>知识来源</td>
+<td>工程师临时提供</td>
+<td>企业持续维护的可信知识源</td>
+</tr>
+<tr>
+<td>知识获取方式</td>
+<td>手动复制、上传</td>
+<td>自动加载与按需发现</td>
+</tr>
+<tr>
+<td>复用粒度</td>
+<td>Prompt 模板</td>
+<td>业务、架构、规范、接口等知识</td>
+</tr>
+<tr>
+<td>主要解决问题</td>
+<td>如何让 AI 更好地执行指令</td>
+<td>如何让 AI 理解真实工程环境</td>
+</tr>
+<tr>
+<td>长期价值</td>
+<td>个人生产能力标准化</td>
+<td>组织生产知识资产化</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-1-3">3. Context Engineering 的第一性原理</h2>
+<p>Anthropic 在《Effective Context Engineering for AI Agents》中强调，上下文工程不是简单地向模型输入更多信息，而是研究在有限的上下文容量内，如何选择能够提高任务完成质量的有效信息。</p>
+<p>文章还讨论了 Context Rot（上下文腐化）、按需检索、上下文压缩和长期记忆等问题。 <span class="citation" title="原对话引用标识：turn217357search14,turn217357search16">〔原引用：turn217357search14,turn217357search16〕</span></p>
+<p>从 AI Coding 的角度，可以用下面的概念模型理解：</p>
+<div class="visual" data-key="formula1"><div class="formula"><i>C<sub>t</sub> = A(I, K<sub>t</sub>, R<sub>t</sub>, H<sub>t</sub>, E<sub>t</sub>)</i></div></div>
+<p>其中：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>变量</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I</td>
+<td>Instructions：系统指令与工程规范</td>
+</tr>
+<tr>
+<td><i>K<sub>t</sub></i></td>
+<td>Knowledge：当前任务相关的知识</td>
+</tr>
+<tr>
+<td><i>R<sub>t</sub></i></td>
+<td>Repository：代码及其运行环境</td>
+</tr>
+<tr>
+<td><i>H<sub>t</sub></i></td>
+<td>History：当前任务的历史信息</td>
+</tr>
+<tr>
+<td><i>E<sub>t</sub></i></td>
+<td>Evidence：工具输出、测试、日志等证据</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Assembly：上下文筛选与组装过程</td>
+</tr>
+<tr>
+<td><i>C<sub>t</sub></i></td>
+<td>当前推理时刻的有效上下文</td>
+</tr>
+</tbody>
+</table></div>
+<p>这不是严格的数学预测公式，而是一个用于工程设计的抽象模型。</p>
+<div class="visual" data-key="contextmodel"><figure class="diagram"><svg role="img" viewbox="0 0 340 263" xmlns="http://www.w3.org/2000/svg"><path d="M55 59 V70 H170 V83" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 59 V83" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M285 59 V70 H170" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M106 108 H119" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M234 108 H221" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 132 V153 l-4 -5 m4 5 l4 -5" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 197 V215 l-4 -5 m4 5 l4 -5" fill="none" stroke="#8793a4" stroke-width="1.3"></path><rect fill="#8793a4" fill-opacity="0.1" height="49" rx="6" stroke="#8793a4" width="102" x="4" y="10"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="55.0" y="28.5">工程指令</text><text fill="currentColor" font-size="10" text-anchor="middle" x="55.0" y="45.5">Instructions</text><rect fill="#8793a4" fill-opacity="0.1" height="49" rx="6" stroke="#8793a4" width="102" x="119" y="10"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="28.5">项目知识</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="45.5">Knowledge</text><rect fill="#8793a4" fill-opacity="0.1" height="49" rx="6" stroke="#8793a4" width="102" x="234" y="10"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="285.0" y="28.5">代码仓库</text><text fill="currentColor" font-size="10" text-anchor="middle" x="285.0" y="45.5">Repository</text><rect fill="#8793a4" fill-opacity="0.1" height="49" rx="6" stroke="#8793a4" width="102" x="4" y="83"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="55.0" y="101.5">会话历史</text><text fill="currentColor" font-size="10" text-anchor="middle" x="55.0" y="118.5">History</text><rect fill="#8793a4" fill-opacity="0.1" height="49" rx="6" stroke="#8793a4" width="102" x="234" y="83"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="285.0" y="101.5">运行证据</text><text fill="currentColor" font-size="10" text-anchor="middle" x="285.0" y="118.5">Evidence</text><rect fill="#267b9e" fill-opacity="1" height="49" rx="6" stroke="#267b9e" width="102" x="119" y="83"></rect><text fill="white" font-size="10" font-weight="600" text-anchor="middle" x="170.0" y="101.5">Context Assembly</text><text fill="white" font-size="10" text-anchor="middle" x="170.0" y="118.5">筛选与组装</text><rect fill="#168579" fill-opacity="0.1" height="44" rx="6" stroke="#168579" width="198" x="71" y="153"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="169.0">Effective Context</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="186.0">相关、准确、及时、可追溯</text><rect fill="#166b65" fill-opacity="1" height="39" rx="6" stroke="#166b65" width="138" x="101" y="215"></rect><text fill="white" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="238.5">Coding Agent</text></svg></figure></div>
+<p>上下文工程的最终目标，不是让 AI 知道企业的所有信息，而是让 AI 在正确的时间获得正确的信息。</p>
+<p><strong>Context Engineering = 知识建设 + 知识获取 + 上下文组织 + 知识治理。</strong></p>
+<hr/>
+<h1 class="chapter-title" id="chapter-2">二、L2 工程建设的总体架构</h1>
+<h2 id="chapter-2-1">1. L2 的建设边界</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>是否属于 L2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业生产知识分类与盘点</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Docs-as-Code 文档工程</td>
+<td>是</td>
+</tr>
+<tr>
+<td>业务领域知识库建设</td>
+<td>是</td>
+</tr>
+<tr>
+<td>架构知识与技术决策管理</td>
+<td>是</td>
+</tr>
+<tr>
+<td>API 与数据契约管理</td>
+<td>是</td>
+</tr>
+<tr>
+<td>AGENTS.md / CLAUDE.md 建设</td>
+<td>是</td>
+</tr>
+<tr>
+<td>分层、分模块 Rules 建设</td>
+<td>是</td>
+</tr>
+<tr>
+<td>代码搜索与上下文检索</td>
+<td>是</td>
+</tr>
+<tr>
+<td>按需加载 Skills 与参考资料</td>
+<td>是</td>
+</tr>
+<tr>
+<td>RAG 与 MCP 知识接入</td>
+<td>按需建设</td>
+</tr>
+<tr>
+<td>Context Assembly</td>
+<td>是</td>
+</tr>
+<tr>
+<td>会话上下文与基础记忆管理</td>
+<td>是</td>
+</tr>
+<tr>
+<td>知识归集、更新与复用</td>
+<td>是</td>
+</tr>
+<tr>
+<td>上下文质量评估</td>
+<td>是</td>
+</tr>
+<tr>
+<td>完整需求规格与任务追踪系统</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>自动化 Agent 工作流编排</td>
+<td>暂不建设</td>
+</tr>
+<tr>
+<td>企业级 Agent Runtime 与 Harness 平台</td>
+<td>暂不建设</td>
+</tr>
+</tbody>
+</table></div>
+<p>L2 允许使用 Coding Agent 自带的工具调用、上下文压缩、记忆以及 MCP 能力，但不要求企业自己开发一套 Agent 执行框架。</p>
+<h2 id="chapter-2-2">2. L2 工程系统总体架构</h2>
+<div class="visual" data-key="architecture"><figure class="diagram"><h3>L2 · Context Engineering System</h3><div class="muted center">企业级 AI Coding 上下文工程体系</div><div class="layer" style="--accent:#647caa"><div class="layer-title">01 · Knowledge Sources 生产知识源</div><div class="grid" style="--cols:3"><div class="chip">Git 代码仓库</div><div class="chip">产品与业务文档</div><div class="chip">架构设计</div><div class="chip">接口平台</div><div class="chip">历史 Issue / PR</div><div class="chip">测试与故障记录</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="layer" style="--accent:#7970a1"><div class="layer-title">02 · Knowledge Engineering 知识工程</div><div class="grid" style="--cols:2"><div class="chip">知识归集与提炼</div><div class="chip">结构化与标准化</div><div class="chip">领域与架构建模</div><div class="chip">知识版本与生命周期</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="layer" style="--accent:#647caa"><div class="layer-title">03 · Knowledge Repository 知识资产层</div><div class="grid" style="--cols:3"><div class="chip">组织级规范</div><div class="chip">项目级知识</div><div class="chip">领域知识</div><div class="chip">模块知识</div><div class="chip">API 与数据契约</div><div class="chip">历史决策与经验</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="layer" style="--accent:#267b9e"><div class="layer-title">04 · Context Access 上下文获取层</div><div class="grid" style="--cols:2"><div class="chip">AGENTS.md / CLAUDE.md</div><div class="chip">Rules / Skills</div><div class="chip">Grep / AST / LSP</div><div class="chip">RAG / MCP</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="layer" style="--accent:#168579"><div class="layer-title">05 · Context Assembly 上下文组装层</div><div class="grid" style="--cols:3"><div class="chip">任务识别</div><div class="chip">权限过滤</div><div class="chip">相关性筛选</div><div class="chip">版本校验</div><div class="chip">去重与排序</div><div class="chip">Token 预算</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="grid" style="--cols:2"><div class="node"><strong>Task Prompt</strong></div><div class="node"><strong>+ Task Context</strong></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node solid"><strong>Coding Agent</strong><div class="muted">理解项目 · 遵守规则 · 完成任务</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>06 · Evaluation &amp; Feedback</strong><div class="muted">检索评估、知识缺失分析、错误反馈、资产更新</div></div><div class="feedback">↻ 反馈至生产知识源及知识管理体系</div></figure></div>
+<p>这六层是逻辑架构，不意味着企业需要建设六个独立的服务。</p>
+<p>对于绝大多数中小型研发团队，Git 仓库、Markdown、现有文档平台、Coding Agent 原生检索功能，再配合少量自动化脚本，就可以实现其中的大部分能力。</p>
+<h2 id="chapter-2-3">3. L2 的十大工程建设模块</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>建设内容</th>
+<th>核心工程资产</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>生产知识分类与盘点</td>
+<td>Knowledge Catalog</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>02</td>
+<td>项目知识仓库</td>
+<td>Repository Knowledge Base</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>03</td>
+<td>业务领域知识</td>
+<td>Domain Knowledge Base</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>04</td>
+<td>架构与工程知识</td>
+<td>Architecture &amp; Engineering KB</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>05</td>
+<td>接口与数据契约</td>
+<td>Machine-readable Contracts</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Agent 指令与分层规则</td>
+<td>AGENTS.md / Rules / Skills</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>07</td>
+<td>知识检索与外部接入</td>
+<td>Code Search / RAG / MCP</td>
+<td>P0，部分按需</td>
+</tr>
+<tr>
+<td>08</td>
+<td>上下文组装与管理</td>
+<td>Context Resolver</td>
+<td>P0，自动化按需</td>
+</tr>
+<tr>
+<td>09</td>
+<td>知识归集与生命周期治理</td>
+<td>Knowledge Lifecycle</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>上下文质量评估</td>
+<td>Context Evaluation</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table></div>
+<p>P0 代表基础能力必须具备，而不是每个模块都必须进行自研。</p>
+<p>下面逐一展开。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-3">三、建设模块一：生产知识分类与盘点</h1>
+<h2 id="chapter-3-1">1. 什么是 AI Coding 的生产资料？</h2>
+<p>在传统软件工程中，企业已经积累了大量生产资料，只不过这些资料主要是为了让人阅读和使用而设计的。</p>
+<p>例如产品需求、数据库设计、接口定义、技术方案、组件库、代码规范、历史故障记录。</p>
+<p>L2 首先需要做的，不是重新编写一套 AI 专用知识库，而是识别企业已经拥有哪些生产资料，以及如何使这些资料能够被 AI 可靠地获取。</p>
+<h2 id="chapter-3-2">2. 企业软件生产资料全景图</h2>
+<div class="visual" data-key="taxonomy"><figure class="diagram"><div class="layer" style="--accent:#647caa"><div class="layer-title">业务知识 · Business</div><div class="grid" style="--cols:3"><div class="chip">业务术语与概念</div><div class="chip">业务规则</div><div class="chip">业务流程</div><div class="chip">领域模型</div><div class="chip">产品能力</div><div class="chip">合规要求</div></div></div><div class="layer" style="--accent:#647caa"><div class="layer-title">架构知识 · Architecture</div><div class="grid" style="--cols:3"><div class="chip">系统架构</div><div class="chip">模块职责</div><div class="chip">依赖关系</div><div class="chip">架构决策 ADR</div><div class="chip">部署架构</div><div class="chip">技术约束</div></div></div><div class="layer" style="--accent:#647caa"><div class="layer-title">工程知识 · Engineering</div><div class="grid" style="--cols:3"><div class="chip">代码规范</div><div class="chip">技术栈</div><div class="chip">组件与工具库</div><div class="chip">测试规范</div><div class="chip">Git 规范</div><div class="chip">构建与发布</div></div></div><div class="layer" style="--accent:#647caa"><div class="layer-title">契约知识 · Contracts</div><div class="grid" style="--cols:3"><div class="chip">OpenAPI</div><div class="chip">数据 Schema</div><div class="chip">数据库模型</div><div class="chip">事件协议</div><div class="chip">错误码</div><div class="chip">权限模型</div></div></div><div class="layer" style="--accent:#647caa"><div class="layer-title">实现知识 · Implementation</div><div class="grid" style="--cols:3"><div class="chip">源代码</div><div class="chip">单元测试</div><div class="chip">配置文件</div><div class="chip">依赖清单</div><div class="chip">组件示例</div><div class="chip">代码注释</div></div></div><div class="layer" style="--accent:#647caa"><div class="layer-title">经验知识 · Experience</div><div class="grid" style="--cols:3"><div class="chip">历史 PR</div><div class="chip">故障复盘</div><div class="chip">Bug 修复</div><div class="chip">性能优化案例</div><div class="chip">废弃方案</div><div class="chip">常见问题</div></div></div></figure></div>
+<h2 id="chapter-3-3">3. 知识的五层作用域</h2>
+<p>知识类型解决的是知识是什么，知识作用域解决的是知识在哪里适用。</p>
+<div class="visual" data-key="scope"><figure class="diagram"><div class="tier" style="width:100%;background:#166b65"><b>组织级知识 · Organization</b><small>安全规范、公司级工程标准</small></div><div class="tier" style="width:92%;background:#267b9e"><b>项目级知识 · Project</b><small>技术栈、架构、开发与构建规范</small></div><div class="tier" style="width:84%;background:#526ca7"><b>领域级知识 · Domain</b><small>业务概念、领域模型、业务规则</small></div><div class="tier" style="width:76%;background:#7970a1"><b>模块级知识 · Module</b><small>模块职责、接口、局部实现规范</small></div><div class="tier" style="width:68%;background:#747d8b"><b>任务级知识 · Task</b><small>当前 Issue、相关代码、运行证据</small></div><figcaption>从普遍适用的组织规则，到特定任务所需的局部信息。</figcaption></figure></div>
+<p>实际工程中，领域与模块并不总是严格的树状关系：同一个业务领域可能跨多个仓库，同一个基础模块也可能服务于多个领域。因此还需要标签、依赖关系与交叉引用。</p>
+<h2 id="chapter-3-4">4. 对企业现有知识进行盘点</h2>
+<p>第一步建立一张 Knowledge Inventory（知识资产盘点表）。</p>
+<p>以一个身份认证业务为例：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>知识资产</th>
+<th>当前来源</th>
+<th>Owner</th>
+<th>问题</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目架构</td>
+<td>Confluence</td>
+<td>Tech Lead</td>
+<td>半年未更新</td>
+<td>核实后迁入或关联仓库</td>
+</tr>
+<tr>
+<td>KYC 业务规则</td>
+<td>产品文档</td>
+<td>PM</td>
+<td>分散在多个需求中</td>
+<td>提炼领域规则</td>
+</tr>
+<tr>
+<td>API 契约</td>
+<td>Swagger</td>
+<td>后端团队</td>
+<td>部分接口未描述</td>
+<td>补充 Schema</td>
+</tr>
+<tr>
+<td>认证状态机</td>
+<td>前后端源码</td>
+<td>Domain Owner</td>
+<td>无统一说明</td>
+<td>建立领域状态模型</td>
+</tr>
+<tr>
+<td>组件使用方式</td>
+<td>Storybook</td>
+<td>UI 团队</td>
+<td>示例不完整</td>
+<td>补充典型案例</td>
+</tr>
+<tr>
+<td>历史故障</td>
+<td>Jira / PR</td>
+<td>业务团队</td>
+<td>只能靠人工搜索</td>
+<td>提炼经验知识</td>
+</tr>
+<tr>
+<td>工程规范</td>
+<td>团队 Wiki</td>
+<td>Engineering Lead</td>
+<td>多个版本冲突</td>
+<td>指定权威版本</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-3-5">5. 区分四种知识状态</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>知识状态</th>
+<th>说明</th>
+<th>L2 的处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit Knowledge</td>
+<td>已经文档化的显性知识</td>
+<td>整理、索引、维护</td>
+</tr>
+<tr>
+<td>Tacit Knowledge</td>
+<td>工程师脑海中的隐性知识</td>
+<td>访谈、复盘、提炼</td>
+</tr>
+<tr>
+<td>Executable Knowledge</td>
+<td>存在于代码、测试、Schema 中的知识</td>
+<td>直接读取或自动提取</td>
+</tr>
+<tr>
+<td>Historical Knowledge</td>
+<td>历史决策、事故和经验</td>
+<td>提炼适用条件与结论</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中最容易被忽略的是 Executable Knowledge。</p>
+<p>代码、测试、类型定义、配置文件本身就是极其重要的知识资产。它们不一定需要全部转换成自然语言文档，AI 应该能够在需要时直接读取它们。</p>
+<p><strong>知识库建设不等于文档数量增长，而是企业知识的可发现性、可理解性和可信度增长。</strong></p>
+<hr/>
+<h1 class="chapter-title" id="chapter-4">四、建设模块二：Repository Knowledge Base（项目知识仓库）</h1>
+<p>这是 L2 中投入产出比最高、也最适合企业从零开始实施的建设模块。</p>
+<h2 id="chapter-4-1">1. 工业界实践：Docs-as-Code</h2>
+<p>Docs-as-Code 的核心思想是将技术文档视为代码资产，通过 Git 进行版本管理、Review、协作与发布。</p>
+<p>传统架构文档方法 arc42 本身就支持这种建设方式。 <span class="citation" title="原对话引用标识：turn217357search26">〔原引用：turn217357search26〕</span></p>
+<p>OpenAI 在其《Harness Engineering: Leveraging Codex in an Agent-first World》工程案例中，也采用了类似的方式：以仓库内结构化的 <code>docs/</code> 作为重要知识来源，用精简的 <code>AGENTS.md</code> 引导 Agent 找到更深入的资料。 <span class="citation" title="原对话引用标识：turn594531search5">〔原引用：turn594531search5〕</span></p>
+<p>这项实践可以直接应用于 L2，而不需要同时建设完整 Harness。</p>
+<h2 id="chapter-4-2">2. 推荐项目目录结构</h2>
+<p>以 React + TypeScript + Monorepo 项目为例：</p>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>enterprise-app/
+│
+├── AGENTS.md
+├── CLAUDE.md
+├── README.md
+│
+├── docs/
+│   ├── index.md
+│   ├── knowledge-catalog.yaml
+│   │
+│   ├── product/
+│   │   ├── overview.md
+│   │   └── capabilities.md
+│   │
+│   ├── domain/
+│   │   ├── glossary.md
+│   │   ├── domain-map.md
+│   │   ├── kyc/
+│   │   ├── kyb/
+│   │   └── account/
+│   │
+│   ├── architecture/
+│   │   ├── overview.md
+│   │   ├── module-boundaries.md
+│   │   ├── dependency-rules.md
+│   │   └── runtime.md
+│   │
+│   ├── engineering/
+│   │   ├── coding-conventions.md
+│   │   ├── component-reuse.md
+│   │   ├── state-management.md
+│   │   ├── error-handling.md
+│   │   └── testing.md
+│   │
+│   ├── decisions/
+│   │   ├── index.md
+│   │   └── ADR-001-api-client.md
+│   │
+│   ├── contracts/
+│   │   ├── openapi.yaml
+│   │   └── schemas/
+│   │
+│   ├── runbooks/
+│   │   ├── local-development.md
+│   │   └── debugging.md
+│   │
+│   └── lessons-learned/
+│       └── duplicate-submission.md
+│
+├── apps/
+│   ├── exchange-web/
+│   │   ├── AGENTS.md
+│   │   └── src/
+│   └── admin-web/
+│       ├── AGENTS.md
+│       └── src/
+│
+├── packages/
+│   ├── ui/
+│   ├── api-client/
+│   ├── domain-kyc/
+│   └── config/
+│
+├── tests/
+└── package.json
+</code></pre></div>
+<p>这套结构是知识组织的参考方案。已有文档系统的企业，不需要为了采用 AI Coding 而强制将所有资料迁入 Git。</p>
+<p>对于稳定、与代码紧密关联、需要共同版本化的资料，优先采用 Repository-local Knowledge（仓库内知识）。</p>
+<p>对于跨部门的产品资料、敏感业务信息和动态数据，保留在原有权威系统中，再提供授权访问与索引。</p>
+<h2 id="chapter-4-3">3. 知识的三层存储架构</h2>
+<div class="visual" data-key="storage"><figure class="diagram"><div class="node"><strong>Enterprise Knowledge · 企业级</strong><div class="muted">全公司通用知识</div><div>信息安全规范、研发制度、统一基础设施、通用业务政策。</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Repository Knowledge · 项目级</strong><div class="muted">随代码版本维护的项目知识</div><div>系统架构、模块职责、领域规则、接口契约、ADR、工程规范。</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Module Knowledge · 模块级</strong><div class="muted">靠近代码的局部知识</div><div>README、局部 Rules、组件示例、测试、类型定义和特殊约束。</div></div></figure></div>
+<p>原则是：知识应放在最容易被其负责人维护、最容易与实际实现保持一致的位置。</p>
+<h2 id="chapter-4-4">4. Single Source of Truth（单一权威来源）</h2>
+<p>企业最常见的知识问题不是没有文档，而是同一件事情在不同文档中存在不同版本。</p>
+<p>例如：</p>
+<ul>
+<li>产品文档说 KYC 申请可以被用户取消。</li>
+<li>后端代码只允许草稿状态取消。</li>
+<li>前端页面对待审核状态也展示取消按钮。</li>
+<li>历史 PR 记录了一套已经废弃的取消策略。</li>
+</ul>
+<p>AI 无法仅凭文本判断哪一个版本代表真实业务意图。</p>
+<p>因此需要制定权威来源矩阵。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>信息类别</th>
+<th>推荐权威来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已确认的业务意图</td>
+<td>已批准的业务规则</td>
+</tr>
+<tr>
+<td>接口预期契约</td>
+<td>已批准的 OpenAPI / Schema</td>
+</tr>
+<tr>
+<td>当前代码实际行为</td>
+<td>对应版本代码与运行证据</td>
+</tr>
+<tr>
+<td>架构设计约束</td>
+<td>已批准的架构文档与 ADR</td>
+</tr>
+<tr>
+<td>当前依赖版本</td>
+<td>Manifest 与 Lockfile</td>
+</tr>
+<tr>
+<td>组件能力</td>
+<td>组件源码、类型、Storybook</td>
+</tr>
+<tr>
+<td>已验证行为</td>
+<td>可信且适用的自动化测试</td>
+</tr>
+<tr>
+<td>安全制度</td>
+<td>组织安全策略</td>
+</tr>
+<tr>
+<td>历史变更原因</td>
+<td>Issue、PR、ADR</td>
+</tr>
+</tbody>
+</table></div>
+<p>必须注意，代码是<strong>当前实现行为</strong>的权威证据之一，但不一定是<strong>正确业务行为</strong>的权威来源。</p>
+<p>如果已批准的业务规则与现有代码冲突，AI 应该报告差异，而不是直接将任意一方视为正确并覆盖另一方。</p>
+<h2 id="chapter-4-5">5. 知识文档元数据规范</h2>
+<p>建议核心知识文档具备统一的元数据：</p>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code>---
+id: DOMAIN-KYC-STATE-001
+title: KYC Application State Machine
+type: domain-rule
+scope:
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>domain:kyc
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>packages/domain-kyc
+owner: kyc-domain-team
+status: approved
+version: 1.2.0
+classification: internal
+last_reviewed: 2026-12-01
+source_refs:
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>packages/domain-kyc/src/states.ts
+<span class="gu">  - docs/contracts/openapi.yaml</span>
+<span class="gu">---</span>
+
+<span class="gh"># Purpose</span>
+
+描述 KYC 申请单的生命周期与合法状态转换。
+
+<span class="gh"># Rules</span>
+
+记录经过业务负责人确认的业务规则。
+
+<span class="gh"># Implementation References</span>
+
+指向对应代码、接口定义与测试。
+
+<span class="gh"># Exceptions</span>
+
+记录特殊场景和已知例外。
+</code></pre></div>
+<p>不必要求每一个 README 都使用复杂元数据，但涉及核心业务规则、架构约束、跨团队共享知识的资产，应至少具有：</p>
+<p><strong>Owner、Scope、Status、Source、Version。</strong></p>
+<p>这是后续知识检索、版本校验、权限控制与持续更新的基础。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-5">五、建设模块三：Domain Knowledge Base（业务领域知识库）</h1>
+<p>这是 L2 最具有业务价值，同时也是最难建设的部分。</p>
+<p>代码规范、技术栈、组件使用方式，大模型通常可以通过阅读代码获得相当多的信息。但是业务规则背后的真实意图、业务边界和特殊约束，往往无法仅通过源代码推导出来。</p>
+<h2 id="chapter-5-1">1. 为什么传统 DDD 对 AI Coding 非常重要？</h2>
+<p>DDD（Domain-driven Design，领域驱动设计）中的很多成熟思想，都可以直接应用于 AI Coding 的领域上下文建设。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>DDD 概念</th>
+<th>在 L2 中的价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubiquitous Language · 统一语言</td>
+<td>消除业务术语歧义</td>
+</tr>
+<tr>
+<td>Bounded Context · 限界上下文</td>
+<td>明确业务模型的适用边界</td>
+</tr>
+<tr>
+<td>Entity · 实体</td>
+<td>识别具有独立身份的业务对象</td>
+</tr>
+<tr>
+<td>Value Object · 值对象</td>
+<td>理解业务属性的语义与约束</td>
+</tr>
+<tr>
+<td>Aggregate · 聚合</td>
+<td>理解一致性边界</td>
+</tr>
+<tr>
+<td>Domain Event · 领域事件</td>
+<td>理解业务状态变化</td>
+</tr>
+<tr>
+<td>Invariant · 领域不变量</td>
+<td>识别必须始终满足的业务规则</td>
+</tr>
+<tr>
+<td>Context Map · 上下文映射</td>
+<td>理解不同业务领域的交互关系</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里不要求公司必须使用 DDD 架构重构业务代码。</p>
+<p>即使是传统 MVC 项目、React SPA 或遗留系统，也可以借鉴 DDD 的知识建模方法，建立清晰的业务语义体系。</p>
+<h2 id="chapter-5-2">2. 领域知识库的标准结构</h2>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>docs/domain/kyc/
+├── index.md
+├── overview.md
+├── glossary.md
+├── bounded-context.md
+├── entities.md
+├── business-rules.md
+├── invariants.md
+├── state-machine.md
+├── business-flows.md
+├── exception-scenarios.md
+├── permissions.md
+├── integration.md
+└── examples/
+    ├── individual-verification.md
+    └── verification-rejection.md
+</code></pre></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>文档</th>
+<th>回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>overview.md</td>
+<td>这个业务领域是做什么的？</td>
+</tr>
+<tr>
+<td>glossary.md</td>
+<td>每一个业务术语是什么意思？</td>
+</tr>
+<tr>
+<td>bounded-context.md</td>
+<td>这个领域的职责边界是什么？</td>
+</tr>
+<tr>
+<td>entities.md</td>
+<td>业务中有哪些核心对象？</td>
+</tr>
+<tr>
+<td>business-rules.md</td>
+<td>业务允许和禁止哪些操作？</td>
+</tr>
+<tr>
+<td>invariants.md</td>
+<td>哪些规则在任何情况下都必须成立？</td>
+</tr>
+<tr>
+<td>state-machine.md</td>
+<td>业务状态如何转换？</td>
+</tr>
+<tr>
+<td>business-flows.md</td>
+<td>业务完整流程如何执行？</td>
+</tr>
+<tr>
+<td>exception-scenarios.md</td>
+<td>异常情况下应该如何处理？</td>
+</tr>
+<tr>
+<td>permissions.md</td>
+<td>不同角色具有哪些业务权限？</td>
+</tr>
+<tr>
+<td>integration.md</td>
+<td>与其他业务领域如何协作？</td>
+</tr>
+</tbody>
+</table></div>
+<p>下面以 KYC/KYB 为例展示领域知识的具体建设方式。所有业务规则均为教学示例，不代表 Binance 或任何实际交易所的内部业务规则。</p>
+<h2 id="chapter-5-3">3. 领域统一语言：Glossary</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>定义</th>
+<th>容易混淆的概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applicant</td>
+<td>认证申请主体</td>
+<td>平台登录账号</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>一次认证申请</td>
+<td>用户当前认证等级</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>身份信息核验过程</td>
+<td>人工审核</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>对认证资料进行审核</td>
+<td>自动身份核验</td>
+</tr>
+<tr>
+<td>Beneficial Owner</td>
+<td>最终受益所有人</td>
+<td>普通股东</td>
+</tr>
+<tr>
+<td>Legal Representative</td>
+<td>法定代表人</td>
+<td>实际控制人</td>
+</tr>
+<tr>
+<td>Resubmission</td>
+<td>修改资料后的重新提交</td>
+<td>同一次请求重试</td>
+</tr>
+</tbody>
+</table></div>
+<p>以 Resubmission 和 Retry 为例，两者看起来都是再次提交，但业务含义完全不同。</p>
+<ul>
+<li>Retry 是对同一个提交意图进行请求重试。</li>
+<li>Resubmission 是经过业务授权之后重新提交申请资料。</li>
+</ul>
+<p>如果 AI 将二者混为一谈，可能导致错误的接口调用、错误的状态转换或幂等机制失效。</p>
+<p>这就是统一语言对于 Coding Agent 的意义。</p>
+<h2 id="chapter-5-4">4. 业务领域模型</h2>
+<p>以 KYB 企业认证为例，可以建立以下概念模型。</p>
+<div class="visual" data-key="kyb"><figure class="diagram"><svg role="img" viewbox="0 0 340 316" xmlns="http://www.w3.org/2000/svg"><defs><marker id="kyb" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker></defs><path d="M170 53 V82" fill="none" marker-end="url(#kyb)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 130 V154 H56 V177" fill="none" marker-end="url(#kyb)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 154 V177" fill="none" marker-end="url(#kyb)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 154 H283 V177" fill="none" marker-end="url(#kyb)" stroke="#8793a4" stroke-width="1.3"></path><path d="M56 225 V244 H81 V260" fill="none" marker-end="url(#kyb)" stroke="#8793a4" stroke-width="1.3"></path><path d="M283 225 V244 H258 V260" fill="none" marker-end="url(#kyb)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 225 V244 H81" fill="none" stroke="#8793a4" stroke-width="1.3"></path><rect fill="#267b9e" fill-opacity="0.1" height="48" rx="6" stroke="#267b9e" width="140" x="100" y="5"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="170.0" y="23.0">KYB Application</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="40.0">企业认证申请</text><rect fill="#166b65" fill-opacity="0.1" height="48" rx="6" stroke="#166b65" width="140" x="100" y="82"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="170.0" y="100.0">Company</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="117.0">企业主体</text><rect fill="#7970a1" fill-opacity="0.1" height="48" rx="6" stroke="#7970a1" width="103" x="5" y="177"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="56.5" y="195.0">Shareholder</text><text fill="currentColor" font-size="10" text-anchor="middle" x="56.5" y="212.0">股东</text><rect fill="#7970a1" fill-opacity="0.1" height="48" rx="6" stroke="#7970a1" width="104" x="118" y="177"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="170.0" y="195.0">Legal Rep.</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="212.0">法定代表人</text><rect fill="#7970a1" fill-opacity="0.1" height="48" rx="6" stroke="#7970a1" width="103" x="232" y="177"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="283.5" y="195.0">Beneficial Owner</text><text fill="currentColor" font-size="10" text-anchor="middle" x="283.5" y="212.0">受益所有人</text><rect fill="#647caa" fill-opacity="0.1" height="48" rx="6" stroke="#647caa" width="153" x="5" y="260"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="81.5" y="278.0">Supporting Document</text><text fill="currentColor" font-size="10" text-anchor="middle" x="81.5" y="295.0">证明材料</text><rect fill="#647caa" fill-opacity="0.1" height="48" rx="6" stroke="#647caa" width="153" x="182" y="260"></rect><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="258.5" y="278.0">Ownership Relation</text><text fill="currentColor" font-size="10" text-anchor="middle" x="258.5" y="295.0">股权与控制关系</text><text fill="currentColor" font-size="9" text-anchor="start" x="180" y="70">认证主体</text><text fill="currentColor" font-size="9" text-anchor="start" x="181" y="147">相关角色</text></svg><figcaption>简化概念关系图。实际数据模型可能需要统一 Person / Organization 实体、角色关联、间接股权链以及不同司法辖区的合规规则。</figcaption></figure></div>
+<p>通过这样的领域模型，AI 能够理解：</p>
+<p>一个自然人可能同时承担股东、法定代表人和受益所有人等多个业务角色。这些角色不一定应该被设计成彼此完全独立的人员实体。</p>
+<p>这类知识直接影响前端表单结构、后端数据模型、去重逻辑和跨步骤状态管理。</p>
+<h2 id="chapter-5-5">5. 业务不变量：Domain Invariants</h2>
+<p>领域不变量是最值得为 AI 单独沉淀的一类知识。</p>
+<p>示例：</p>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="gh"># KYC Domain Invariants</span>
+
+<span class="gu">## INV-KYC-001</span>
+
+同一次提交意图的网络重试，
+不得产生重复的业务效果。
+
+<span class="gu">## INV-KYC-002</span>
+
+认证状态转换必须遵守
+已经确认的业务状态转换规则。
+
+<span class="gu">## INV-KYC-003</span>
+
+未经服务端核验，
+前端不得自行将认证状态判定为已通过。
+
+<span class="gu">## INV-KYC-004</span>
+
+敏感身份信息不得进入普通客户端日志、
+埋点数据或未经批准的 AI 服务。
+
+<span class="gu">## INV-KYC-005</span>
+
+认证权限必须由服务端进行最终验证，
+不能仅依赖前端按钮的显示与隐藏。
+</code></pre></div>
+<p>这些规则不应该只存在于 Prompt 中，也应该尽可能映射至可执行的测试、数据库约束和权限检查。</p>
+<h2 id="chapter-5-6">6. 业务状态机知识</h2>
+<p>以一个简化的 KYC 申请单生命周期为例。</p>
+<div class="visual" data-key="kycstate"><figure class="diagram"><svg role="img" viewbox="0 0 340 340" xmlns="http://www.w3.org/2000/svg"><defs><marker id="kycs" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker></defs><path d="M170 50 V77" fill="none" marker-end="url(#kycs)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 119 V146" fill="none" marker-end="url(#kycs)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 188 V220 H69 V260" fill="none" marker-end="url(#kycs)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 188 V220 H271 V260" fill="none" marker-end="url(#kycs)" stroke="#8793a4" stroke-width="1.3"></path><path d="M335 281 H338 V29 H234" fill="none" marker-end="url(#kycs)" stroke="#b98b47" stroke-dasharray="4 3" stroke-width="1.3"></path><rect fill="#8793a4" fill-opacity="0.1" height="42" rx="6" stroke="#8793a4" width="128" x="106" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="23.0">DRAFT</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="40.0">草稿</text><rect fill="#8793a4" fill-opacity="0.1" height="42" rx="6" stroke="#8793a4" width="128" x="106" y="77"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="92.0">SUBMITTED</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="109.0">已提交</text><rect fill="#8793a4" fill-opacity="0.1" height="42" rx="6" stroke="#8793a4" width="128" x="106" y="146"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="161.0">UNDER_REVIEW</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="178.0">审核中</text><rect fill="#168579" fill-opacity="0.1" height="42" rx="6" stroke="#168579" width="128" x="5" y="260"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="69.0" y="275.0">APPROVED</text><text fill="currentColor" font-size="10" text-anchor="middle" x="69.0" y="292.0">审核通过</text><rect fill="#c66a55" fill-opacity="0.1" height="42" rx="6" stroke="#c66a55" width="128" x="207" y="260"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="271.0" y="275.0">REJECTED</text><text fill="currentColor" font-size="10" text-anchor="middle" x="271.0" y="292.0">审核拒绝</text><text fill="currentColor" font-size="9" text-anchor="start" x="180" y="66">提交申请</text><text fill="currentColor" font-size="9" text-anchor="start" x="180" y="135">进入审核</text><text fill="#168579" font-size="9" text-anchor="middle" x="75" y="235">审核通过</text><text fill="#c66a55" font-size="9" text-anchor="middle" x="265" y="235">审核拒绝</text><text fill="#b98b47" font-size="9" text-anchor="middle" x="289" y="104">允许修改时</text><text fill="#b98b47" font-size="9" text-anchor="middle" x="289" y="117">重新编辑</text></svg><figcaption>示例状态机：拒绝后能否重新编辑、是否创建新申请单，需要由实际业务规则决定。</figcaption></figure></div>
+<p>仅有状态图还不够，建议同时维护结构化的状态转换表。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>事件</th>
+<th>目标状态</th>
+<th>前置条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRAFT</td>
+<td>SUBMIT</td>
+<td>SUBMITTED</td>
+<td>资料完整且有提交权限</td>
+</tr>
+<tr>
+<td>SUBMITTED</td>
+<td>START_REVIEW</td>
+<td>UNDER_REVIEW</td>
+<td>服务端进入审核</td>
+</tr>
+<tr>
+<td>UNDER_REVIEW</td>
+<td>APPROVE</td>
+<td>APPROVED</td>
+<td>审核通过</td>
+</tr>
+<tr>
+<td>UNDER_REVIEW</td>
+<td>REJECT</td>
+<td>REJECTED</td>
+<td>审核拒绝</td>
+</tr>
+<tr>
+<td>REJECTED</td>
+<td>REOPEN</td>
+<td>DRAFT</td>
+<td>当前业务规则允许修改</td>
+</tr>
+</tbody>
+</table></div>
+<p>进一步还可以沉淀成机器可读格式：</p>
+<div class="codeblock"><div class="codehead"><span>yaml</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="nt">states</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DRAFT</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SUBMITTED</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UNDER_REVIEW</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">APPROVED</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REJECTED</span>
+
+<span class="nt">transitions</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DRAFT</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SUBMIT</span>
+<span class="w">    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SUBMITTED</span>
+<span class="w">    </span><span class="nt">guards</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">application_is_complete</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">applicant_can_submit</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UNDER_REVIEW</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">APPROVE</span>
+<span class="w">    </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">APPROVED</span>
+<span class="w">    </span><span class="nt">guards</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reviewer_is_authorized</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verification_is_complete</span>
+</code></pre></div>
+<p>机器可读格式可以用于生成状态图、测试数据、状态转换检查，减少人工维护多份信息产生的不一致。</p>
+<h2 id="chapter-5-7">7. 领域知识如何从零建设？</h2>
+<div class="visual" data-key="domainflow"><figure class="diagram"><div class="node"><strong>收集原始资料</strong><div class="muted">PRD、历史需求、代码、API、测试、业务会议记录</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>AI 辅助提取</strong><div class="muted">提取术语、实体、流程、约束与疑似业务规则</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>领域建模</strong><div class="muted">建立统一语言、实体关系、状态机及不变量</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>领域专家审核</strong><div class="muted">产品、技术、QA、合规负责人确认真实含义</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>关联工程证据</strong><div class="muted">连接源码、接口契约、测试及历史决策</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>版本化发布</strong><div class="muted">形成经过审批的领域知识资产</div></div></figure></div>
+<p>最重要的是第四步。</p>
+<p>AI 可以帮助企业快速提取和整理业务知识，但不能仅凭对遗留代码的推断，就将推断结果升级为正式业务规则。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-6">六、建设模块四：Architecture &amp; Engineering Knowledge Base</h1>
+<p>如果领域知识负责回答业务上应该做什么，那么架构与工程知识负责回答技术上应该如何实现。</p>
+<h2 id="chapter-6-1">1. 建设四类架构知识</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>建设内容</th>
+<th>推荐工业实践</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系统结构知识</td>
+<td>系统边界、模块关系、服务依赖</td>
+<td>C4 Model</td>
+</tr>
+<tr>
+<td>架构描述知识</td>
+<td>技术约束、质量目标、运行机制</td>
+<td>arc42</td>
+</tr>
+<tr>
+<td>架构决策知识</td>
+<td>技术选型、取舍与历史背景</td>
+<td>ADR</td>
+</tr>
+<tr>
+<td>工程实践知识</td>
+<td>代码规范、复用方式、开发命令</td>
+<td>Engineering Handbook</td>
+</tr>
+</tbody>
+</table></div>
+<p>C4 Model、arc42 和 ADR 都是传统软件架构领域已有的成熟实践，不是为了 AI Coding 才出现的概念。 <span class="citation" title="原对话引用标识：turn343440view4,turn217357search26,turn594531search3">〔原引用：turn343440view4,turn217357search26,turn594531search3〕</span></p>
+<p>将这些实践引入 L2，可以避免重新发明一套只适用于 AI 的架构描述语言。</p>
+<h2 id="chapter-6-2">2. 使用 C4 Model 建设架构认知地图</h2>
+<p>C4 Model 将系统架构描述分为四个不同抽象层次。</p>
+<div class="visual" data-key="c4"><figure class="diagram"><div class="detail"><div class="num">C1</div><div><strong>System Context</strong><div>系统与用户、外部系统之间的关系</div><div class="muted">对 AI 的价值：了解整个业务系统处于什么环境</div></div></div><div class="detail"><div class="num">C2</div><div><strong>Container</strong><div>前端应用、后端服务、数据库等运行单元</div><div class="muted">对 AI 的价值：了解应用和服务如何协作</div></div></div><div class="detail"><div class="num">C3</div><div><strong>Component</strong><div>运行单元内部的模块及职责</div><div class="muted">对 AI 的价值：了解当前功能应该在哪个模块实现</div></div></div><div class="detail"><div class="num">C4</div><div><strong>Code</strong><div>类、函数、接口和具体代码结构</div><div class="muted">对 AI 的价值：了解实际代码如何组织</div></div></div></figure></div>
+<p>不建议为每一个函数手工维护 C4 Level 4 图。</p>
+<p>前两个层级以及核心模块的 Component Diagram 通常已经具备很高的价值。更细粒度的代码结构，可以让 Agent 按需阅读源码与分析依赖。</p>
+<h2 id="chapter-6-3">3. 项目架构示例：前端 Monorepo</h2>
+<div class="visual" data-key="monorepo"><figure class="diagram"><div class="node"><strong>用户 / 运营人员</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="layer" style="--accent:#647caa"><div class="layer-title">Application Layer</div><div class="grid" style="--cols:2"><div class="chip">exchange-web</div><div class="chip">admin-web</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="layer" style="--accent:#7970a1"><div class="layer-title">Domain Layer</div><div class="grid" style="--cols:3"><div class="chip">domain-kyc</div><div class="chip">domain-account</div><div class="chip">domain-trading</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="layer" style="--accent:#647caa"><div class="layer-title">Shared Infrastructure</div><div class="grid" style="--cols:2"><div class="chip">ui</div><div class="chip">api-client</div><div class="chip">utils</div><div class="chip">config</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Backend Services</strong><div class="muted">通过 api-client 等基础设施访问</div></div><figcaption>示例逻辑分层，并非严格的 C4 图。应用层可以直接使用共享基础设施，领域层不得反向依赖应用层。</figcaption></figure></div>
+<p>对于 AI 而言，架构图应该配合明确的模块约束。</p>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="gh"># Module Boundaries</span>
+
+<span class="gu">## apps/exchange-web</span>
+
+负责页面、路由、交互编排与应用级状态。
+
+<span class="gu">## packages/domain-kyc</span>
+
+负责可复用的认证领域模型、
+业务规则与状态转换逻辑。
+
+不得依赖 apps 下的应用代码。
+
+<span class="gu">## packages/ui</span>
+
+负责通用 UI 组件。
+
+不得包含特定业务领域逻辑。
+
+<span class="gu">## packages/api-client</span>
+
+统一负责 HTTP 请求、认证头、
+基础错误处理和 API 类型。
+</code></pre></div>
+<p>其中一些规则还可以通过 ESLint、dependency-cruiser 或 Nx 模块边界规则进行强制检查。</p>
+<p>这属于现有工程能力的复用，不需要为了 L2 新建质量门禁平台。</p>
+<h2 id="chapter-6-4">4. ADR：Architecture Decision Record</h2>
+<p>ADR 是企业技术知识沉淀中极其重要的一环。</p>
+<p>源代码能够告诉 AI 当前使用了什么技术，却未必能够告诉 AI 为什么选择这种技术，以及为什么不能轻易改变。</p>
+<p>例如，一个项目同时使用 Zustand 和 TanStack Query。</p>
+<p>如果没有明确的架构决策，AI 可能在后续开发中将服务端数据复制到 Zustand 中，导致重复状态、缓存不一致和错误的数据同步。</p>
+<p>可以使用 ADR 记录决策。</p>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="gh"># ADR-003: Client State and Server State</span>
+
+Status: Accepted
+Owner: Frontend Architecture Team
+
+<span class="gu">## Context</span>
+
+项目同时存在远程服务端数据与客户端交互状态。
+过去存在数据重复存储和缓存同步问题。
+
+<span class="gu">## Considered Options</span>
+
+<span class="k">1.</span> 所有状态统一使用 Zustand。
+<span class="k">2.</span> TanStack Query 管理服务端状态，
+   Zustand 管理共享客户端状态。
+<span class="k">3.</span> 使用 Redux Toolkit 与 RTK Query。
+
+<span class="gu">## Decision</span>
+
+采用方案二。
+
+<span class="k">-</span><span class="w"> </span>Server State 使用 TanStack Query。
+<span class="k">-</span><span class="w"> </span>Shared Client State 使用 Zustand。
+<span class="k">-</span><span class="w"> </span>局部 UI State 优先使用 React 本地状态。
+
+<span class="gu">## Consequences</span>
+
+减少远程数据重复存储。
+
+开发者需要明确区分不同状态的所有权。
+
+不允许为了方便跨组件访问，
+直接将 Query 数据复制进全局 Store，
+除非存在经过确认的特殊需求。
+</code></pre></div>
+<p>AWS 的 ADR 工程指南同样建议将重要架构决策记录下来，在评审中使用，并保留被后续决策替代的历史记录。 <span class="citation" title="原对话引用标识：turn594531search28,turn594531search12">〔原引用：turn594531search28,turn594531search12〕</span></p>
+<p>ADR 对 AI 最大的价值在于提供 Decision Context（决策上下文），防止 AI 反复推翻已经经过团队讨论的技术决策。</p>
+<h2 id="chapter-6-5">5. 工程实践知识库</h2>
+<p>建议至少覆盖以下内容。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>知识资产</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>technology-stack.md</td>
+<td>技术栈、版本与技术选型</td>
+</tr>
+<tr>
+<td>coding-conventions.md</td>
+<td>命名、代码风格、目录组织</td>
+</tr>
+<tr>
+<td>component-reuse.md</td>
+<td>组件库、公共 Hooks 与复用策略</td>
+</tr>
+<tr>
+<td>state-management.md</td>
+<td>不同类型状态的归属</td>
+</tr>
+<tr>
+<td>api-integration.md</td>
+<td>API Client 使用方式</td>
+</tr>
+<tr>
+<td>error-handling.md</td>
+<td>异常处理、错误码、用户提示</td>
+</tr>
+<tr>
+<td>testing.md</td>
+<td>测试框架、测试边界、命令</td>
+</tr>
+<tr>
+<td>security.md</td>
+<td>敏感信息、权限、数据安全</td>
+</tr>
+<tr>
+<td>performance.md</td>
+<td>性能预算、常见性能问题</td>
+</tr>
+<tr>
+<td>internationalization.md</td>
+<td>国际化与本地化约束</td>
+</tr>
+</tbody>
+</table></div>
+<p>工程文档应该尽可能提供真实代码引用，而不是只写抽象规范。</p>
+<p>例如，不仅告诉 AI 使用统一请求封装，还应该指出封装所在的位置、现有调用示例和错误处理测试。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-7">七、建设模块五：API &amp; Data Contracts（接口与数据契约）</h1>
+<p>这是 L2 最值得优先进行结构化、机器可读化建设的知识模块。</p>
+<h2 id="chapter-7-1">1. 为什么机器可读契约比自然语言更重要？</h2>
+<div class="visual" data-key="contractcompare"><figure class="diagram"><div class="grid" style="--cols:2"><div class="node"><strong>自然语言描述</strong><p>提交接口接收认证资料，成功时返回申请单信息。</p><div class="muted">可能存在字段歧义、类型缺失、状态码遗漏。</div></div><div class="node"><strong>机器可读契约</strong><p>明确 Endpoint、Method、Schema、Response、Error Code、Security。</p><div class="muted">可以被 AI 阅读，也可以被代码生成器和验证工具使用。</div></div></div></figure></div>
+<p>OpenAPI 是成熟的 HTTP API 描述规范，能够让人和程序在不直接阅读服务端实现的情况下了解接口能力。 <span class="citation" title="原对话引用标识：turn594531search24">〔原引用：turn594531search24〕</span></p>
+<h2 id="chapter-7-2">2. 企业应该沉淀哪些契约资产？</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>推荐载体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP API</td>
+<td>OpenAPI</td>
+</tr>
+<tr>
+<td>RPC 接口</td>
+<td>Protocol Buffers</td>
+</tr>
+<tr>
+<td>GraphQL 接口</td>
+<td>GraphQL Schema</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td>JSON Schema、Zod、TypeScript 类型</td>
+</tr>
+<tr>
+<td>数据库结构</td>
+<td>Migration、DDL、ORM Schema</td>
+</tr>
+<tr>
+<td>事件通信</td>
+<td>AsyncAPI、事件 Schema</td>
+</tr>
+<tr>
+<td>错误码</td>
+<td>结构化 Error Catalog</td>
+</tr>
+<tr>
+<td>权限定义</td>
+<td>Permission Matrix、策略配置</td>
+</tr>
+<tr>
+<td>测试数据</td>
+<td>Fixtures、脱敏 Mock Data</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-7-3">3. API Contract 的完整工程闭环</h2>
+<div class="visual" data-key="contractflow"><figure class="diagram"><div class="node"><strong>OpenAPI / Schema</strong><div class="muted">经过确认的接口契约</div></div><div aria-hidden="true" class="arrow">↓</div><div class="grid" style="--cols:3"><div class="node"><strong>类型生成</strong><div class="muted">TypeScript Types</div></div><div class="node"><strong>客户端生成</strong><div class="muted">API Client</div></div><div class="node"><strong>Mock 服务</strong><div class="muted">Mock / Fixtures</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node soft"><strong>Coding Agent 基于真实契约进行开发</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node green"><strong>Contract Verification</strong><div class="muted">类型检查、Schema 校验、契约测试</div></div></figure></div>
+<p>在前端开发领域，可以组合使用 OpenAPI、openapi-typescript、Orval、MSW、Zod 等工具。</p>
+<p>具体工具应根据公司现有接口体系和兼容性选择，而不是全部引入。</p>
+<h2 id="chapter-7-4">4. 一个简化的 API 契约示例</h2>
+<div class="codeblock"><div class="codehead"><span>yaml</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="nt">openapi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.1.0</span>
+<span class="nt">info</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KYC Application API</span>
+<span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0.0</span>
+
+<span class="nt">paths</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">/kyc/applications</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">post</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">operationId</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">submitApplication</span>
+
+<span class="w">      </span><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">in</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">header</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Idempotency-Key</span>
+<span class="w">          </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">          </span><span class="nt">schema</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+
+<span class="w">      </span><span class="nt">requestBody</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">application/json</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">schema</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
+<span class="w">              </span><span class="nt">required</span><span class="p">:</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">applicantId</span>
+<span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">documentId</span>
+<span class="w">              </span><span class="nt">properties</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">applicantId</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+<span class="w">                </span><span class="nt">documentId</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
+
+<span class="w">      </span><span class="nt">responses</span><span class="p">:</span>
+<span class="w">        </span><span class="s">"201"</span><span class="p p-Indicator">:</span>
+<span class="w">          </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Application created</span>
+
+<span class="w">        </span><span class="s">"409"</span><span class="p p-Indicator">:</span>
+<span class="w">          </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Idempotency key conflict</span>
+
+<span class="w">        </span><span class="s">"422"</span><span class="p p-Indicator">:</span>
+<span class="w">          </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Invalid application data</span>
+</code></pre></div>
+<p>这是演示性契约，生产环境还需要完善 Response Schema、安全机制、幂等键有效期及重试行为等定义。</p>
+<p>通过接口契约，AI 不再需要猜测：</p>
+<p>接口路径是什么、请求字段叫什么、幂等键放在哪里、不同错误码代表什么。</p>
+<p>更重要的是，契约既可以服务 AI，也可以服务传统工程体系。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-8">八、建设模块六：Agent Instructions、Rules 与 Skills</h1>
+<p>前面的五个模块主要解决知识生产与知识组织的问题。</p>
+<p>从这个模块开始，我们研究如何让 Coding Agent 实际获得这些知识。</p>
+<p>这是 L2 中最直接、最容易在真实项目中进行落地实践的部分。</p>
+<h2 id="chapter-8-1">1. Agent 上下文的四种基础载体</h2>
+<div class="visual" data-key="carriers"><figure class="diagram"><div class="detail"><div class="num">▤</div><div><strong>Instructions · 项目基础指令</strong><div>长期适用的项目级规则与知识导航。</div><div class="muted">AGENTS.md / CLAUDE.md</div></div></div><div class="detail"><div class="num">☷</div><div><strong>Rules · 作用域规则</strong><div>仅在特定目录、模块或任务场景下适用的约束。</div><div class="muted">Path-scoped Rules</div></div></div><div class="detail"><div class="num">▣</div><div><strong>Skills · 专项技能与程序性知识</strong><div>根据任务按需加载的操作说明、参考资料与工具。</div><div class="muted">SKILL.md</div></div></div><div class="detail"><div class="num">⌕</div><div><strong>References · 深层参考知识</strong><div>需要时由 Agent 主动读取的详细业务和工程资料。</div><div class="muted">docs/ · schemas/ · source code</div></div></div></figure></div>
+<p>四者的区别在于加载时机、作用范围与知识用途，而不是文件格式。</p>
+<h2 id="chapter-8-2">2. AGENTS.md 的本质：Agent 的项目入职手册</h2>
+<p>一个新工程师加入公司，通常需要阅读项目 README、架构设计、业务说明和开发规范。</p>
+<p>Coding Agent 同样需要完成这种项目认知建立过程。</p>
+<p>但是，不应该把几百页业务文档全部塞进 <code>AGENTS.md</code>。</p>
+<p>OpenAI 的实际工程经验是让精简的 <code>AGENTS.md</code> 主要承担知识地图的作用，详细资料放在独立的结构化文档目录中。其后续工程指导也强调，应定期清理不再必要的常驻指令，避免简单任务被过量文档拖累。 <span class="citation" title="原对话引用标识：turn594531search5,turn594531search13">〔原引用：turn594531search5,turn594531search13〕</span></p>
+<h2 id="chapter-8-3">3. 一个企业级 AGENTS.md 示例</h2>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="gh"># AGENTS.md</span>
+
+<span class="gu">## Project Overview</span>
+
+企业交易平台前端 Monorepo。
+
+技术栈：
+React、TypeScript、Next.js、pnpm、Turborepo。
+
+<span class="gu">## Repository Map</span>
+
+<span class="k">-</span><span class="w"> </span>apps/exchange-web: 用户端应用
+<span class="k">-</span><span class="w"> </span>apps/admin-web: 运营管理应用
+<span class="k">-</span><span class="w"> </span>packages/ui: 通用组件库
+<span class="k">-</span><span class="w"> </span>packages/api-client: API 请求层
+<span class="k">-</span><span class="w"> </span>packages/domain-kyc: KYC 领域逻辑
+
+<span class="gu">## Working Agreements</span>
+
+<span class="k">-</span><span class="w"> </span>使用 pnpm，不混用其他包管理器。
+<span class="k">-</span><span class="w"> </span>优先复用已有组件、Hooks 和工具函数。
+<span class="k">-</span><span class="w"> </span>不进行任务范围之外的重构。
+<span class="k">-</span><span class="w"> </span>新增生产依赖需要人工确认。
+<span class="k">-</span><span class="w"> </span>不允许通过削弱测试来获得测试通过。
+
+<span class="gu">## Knowledge Navigation</span>
+
+根据当前任务读取相关知识，不需要读取全部文档。
+
+<span class="k">-</span><span class="w"> </span>架构变更：
+  docs/architecture/index.md
+
+<span class="k">-</span><span class="w"> </span>KYC 业务：
+  docs/domain/kyc/index.md
+
+<span class="k">-</span><span class="w"> </span>API 集成：
+  docs/contracts/openapi.yaml
+
+<span class="k">-</span><span class="w"> </span>状态管理：
+  docs/engineering/state-management.md
+
+<span class="k">-</span><span class="w"> </span>技术决策：
+  docs/decisions/index.md
+
+<span class="gu">## Verification</span>
+
+根据修改范围执行适用的命令：
+
+<span class="k">-</span><span class="w"> </span>pnpm lint
+<span class="k">-</span><span class="w"> </span>pnpm typecheck
+<span class="k">-</span><span class="w"> </span>pnpm test:unit
+<span class="k">-</span><span class="w"> </span>pnpm build
+
+<span class="gu">## Knowledge Conflicts</span>
+
+如果业务规则、接口契约与现有实现冲突，
+报告差异及来源，不得擅自修改业务规则。
+
+<span class="gu">## Documentation</span>
+
+如果本次变更影响业务规则、模块职责、
+接口契约或架构决策，应同步更新对应知识资产。
+</code></pre></div>
+<p>这个文件主要承担四项职责：</p>
+<p>项目地图、稳定约束、知识导航、验证入口。</p>
+<p>不是所有团队都需要使用相同内容，也不应该为了统一规范而把所有文件强制写成固定行数。</p>
+<h2 id="chapter-8-4">4. 多工具兼容策略</h2>
+<p>不同 Coding Agent 的项目指令机制存在差异。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>主要知识入口</th>
+<th>局部规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td>AGENTS.md</td>
+<td>嵌套 AGENTS.md、AGENTS.override.md</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>CLAUDE.md 或受支持的 AGENTS.md</td>
+<td><code>.claude/rules/</code>、目录级指令</td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td><code>.github/copilot-instructions.md</code></td>
+<td><code>.github/instructions/</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>AGENTS.md、项目 Rules</td>
+<td><code>.cursor/rules/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>特别需要注意工具版本和运行环境：</p>
+<p>当前 Claude Code 官方文档已经支持在一定版本和配置条件下直接读取 <code>AGENTS.md</code>。当项目同时存在 <code>CLAUDE.md</code> 时，其默认加载行为可能发生变化。 <span class="citation" title="原对话引用标识：turn110097view0">〔原引用：turn110097view0〕</span></p>
+<p>Codex 对项目指令具有目录层级与容量限制；GitHub Copilot 的局部规则支持情况也会因 IDE 和使用形态而不同。 <span class="citation" title="原对话引用标识：turn110097view1,turn217357search19">〔原引用：turn110097view1,turn217357search19〕</span></p>
+<p>所以企业不应该假设这些工具具有完全一致的规则继承机制。</p>
+<h3 id="chapter-8-4-1">推荐的统一知识源方案</h3>
+<div class="visual" data-key="canonical"><figure class="diagram"><div class="node green"><strong>Canonical Knowledge</strong><div class="muted">AGENTS.md + docs/ + shared rules</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Tool Adapters</strong><div class="muted">引用、转换或生成对应工具的入口</div></div><div aria-hidden="true" class="arrow">↓</div><div class="grid" style="--cols:2"><div class="node"><strong>Codex</strong><div class="muted">AGENTS.md</div></div><div class="node"><strong>Claude Code</strong><div class="muted">CLAUDE.md / AGENTS.md</div></div><div class="node"><strong>GitHub Copilot</strong><div class="muted">copilot-instructions.md</div></div><div class="node"><strong>Cursor</strong><div class="muted">Project Rules</div></div></div></figure></div>
+<p>例如，在 Claude Code 需要兼容旧版本时，可以使用：</p>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="gh"># CLAUDE.md</span>
+
+<span class="ni">@AGENTS</span>.md
+
+<span class="gu">## Claude-specific Instructions</span>
+
+对于涉及多个核心业务模块的任务，
+优先使用 Plan Mode 分析影响范围。
+</code></pre></div>
+<p>对于无法直接共享入口的工具，可以使用简单脚本生成必要的适配文件，并在 CI 中检查生成结果是否与权威来源一致。</p>
+<p>核心原则是：<strong>业务与工程规则只维护一份，工具适配层可以有多份。</strong></p>
+<h2 id="chapter-8-5">5. 分层 Rules 建设</h2>
+<p>以一个 Monorepo 为例：</p>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>repository/
+├── AGENTS.md
+│
+├── .claude/
+│   └── rules/
+│       ├── api-client.md
+│       ├── kyc-domain.md
+│       └── testing.md
+│
+├── apps/
+│   ├── exchange-web/
+│   │   ├── AGENTS.md
+│   │   └── src/
+│   └── admin-web/
+│       ├── AGENTS.md
+│       └── src/
+│
+└── packages/
+    ├── ui/
+    │   └── AGENTS.md
+    └── domain-kyc/
+        └── AGENTS.md
+</code></pre></div>
+<p>根目录存放全局规则，子目录存放模块规则。</p>
+<div class="visual" data-key="rules"><figure class="diagram"><div class="node"><strong>Repository Rules</strong><div class="muted">全局工程规范、技术栈、安全要求</div></div><div aria-hidden="true" class="arrow">↓</div><div class="grid" style="--cols:2"><div class="node"><strong>Frontend Rules</strong><div class="muted">页面、组件、状态管理</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>KYC Page Rules</strong><div class="muted">认证流程局部约束</div></div><div class="node"><strong>Package Rules</strong><div class="muted">公共包依赖边界</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>UI Rules</strong><div class="muted">组件 API、主题、可访问性</div></div></div><figcaption>逻辑作用域示意。实际规则加载和覆盖行为需要按照具体工具验证。</figcaption></figure></div>
+<p>Claude Code 支持通过路径匹配为 Rules 设置作用域。 <span class="citation" title="原对话引用标识：turn110097view2">〔原引用：turn110097view2〕</span></p>
+<p>例如：</p>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code>---
+paths:
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>"packages/domain-kyc/**/*.ts"
+<span class="gu">  - "apps/exchange-web/src/features/kyc/**/*"</span>
+<span class="gu">---</span>
+
+<span class="gh"># KYC Engineering Rules</span>
+
+<span class="k">-</span><span class="w"> </span>修改认证状态逻辑前，
+  查阅 docs/domain/kyc/state-machine.md。
+
+<span class="k">-</span><span class="w"> </span>不允许在组件内重复定义领域状态枚举。
+
+<span class="k">-</span><span class="w"> </span>不允许将前端状态视为最终认证结果。
+
+<span class="k">-</span><span class="w"> </span>业务状态冲突必须进行人工确认。
+</code></pre></div>
+<p>这样，当 AI 修改 KYC 模块时，可以获得专项约束，而普通页面样式修改不需要加载全部 KYC 业务知识。</p>
+<h2 id="chapter-8-6">6. Skills：从描述性知识走向程序性知识</h2>
+<p>企业知识实际上可以分成两大类。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>典型资产</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declarative Knowledge</td>
+<td>知道是什么、为什么</td>
+<td>业务规则、架构、ADR</td>
+</tr>
+<tr>
+<td>Procedural Knowledge</td>
+<td>知道如何完成某项工作</td>
+<td>SOP、操作手册、Skills</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agent Skills 的开放格式使用 <code>SKILL.md</code> 以及可选的脚本、参考资料和资源，将专项知识封装成可按需加载的能力。 <span class="citation" title="原对话引用标识：turn343440view5">〔原引用：turn343440view5〕</span></p>
+<p>例如，企业可以建设一个 KYC 开发 Skill。</p>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>kyc-development/
+├── SKILL.md
+├── references/
+│   ├── domain-guide.md
+│   └── review-checklist.md
+├── assets/
+│   └── state-transition-template.yaml
+└── scripts/
+    └── validate-state-machine.ts
+</code></pre></div>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code>---
+name: kyc-development
+description: &gt;
+  在开发、修复或审核 KYC/KYB 相关功能时使用。
+<span class="gu">  提供认证领域知识导航、状态转换约束与验证方法。</span>
+<span class="gu">---</span>
+
+<span class="gh"># KYC Development</span>
+
+<span class="gu">## Before Implementation</span>
+
+<span class="k">1.</span> 阅读认证领域知识索引。
+<span class="k">2.</span> 确认涉及的实体与业务状态。
+<span class="k">3.</span> 查阅对应 API 契约。
+<span class="k">4.</span> 检查已有领域层实现。
+
+<span class="gu">## Engineering Constraints</span>
+
+<span class="k">-</span><span class="w"> </span>优先复用 domain-kyc。
+<span class="k">-</span><span class="w"> </span>不擅自改变合法状态转换。
+<span class="k">-</span><span class="w"> </span>不将身份信息写入普通日志。
+
+<span class="gu">## Verification</span>
+
+<span class="k">-</span><span class="w"> </span>检查合法及非法状态转换。
+<span class="k">-</span><span class="w"> </span>检查重复提交和异常恢复。
+<span class="k">-</span><span class="w"> </span>执行相关领域测试。
+
+<span class="gu">## References</span>
+
+详细资料位于 references/。
+权威业务规则仍以领域知识库为准。
+</code></pre></div>
+<p>Skill 不是另一份业务知识库。</p>
+<p>它负责封装如何使用知识、何时读取知识，以及如何开展某类工作。</p>
+<h2 id="chapter-8-7">7. Progressive Disclosure（渐进式披露）</h2>
+<p>这是 Context Engineering 中极其重要的一项设计原则。</p>
+<div class="visual" data-key="progressive"><figure class="diagram"><div class="node" style="width:65%;margin:auto; background:var(--soft)"><b>01 · Discovery</b><div>启动时只加载 Skill 名称、描述与精简索引</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node" style="width:82%;margin:auto; background:var(--soft)"><b>02 · Activation</b><div>任务匹配时加载对应 SKILL.md</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node" style="width:100%;margin:auto; background:#16857912"><b>03 · Deep Context</b><div>根据具体问题读取参考资料、代码与契约</div></div></figure></div>
+<p>Agent 不需要在每一次任务开始时获得所有知识。</p>
+<p>应该采用类似操作系统按需加载资源的思路，根据当前任务逐渐展开所需的上下文。</p>
+<p>这也是 Agent Skills 格式的核心加载思想之一。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-9">九、建设模块七：Knowledge Retrieval（知识检索与外部接入）</h1>
+<p>知识库已经建设完成，并不意味着 Agent 就一定能够找到正确的信息。</p>
+<p>企业需要解决的是 Knowledge Discoverability（知识可发现性）。</p>
+<h2 id="chapter-9-1">1. AI Coding 知识检索的五种方式</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>检索方式</th>
+<th>技术方案</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显式路径引用</td>
+<td>Markdown Link、文件路径</td>
+<td>已知知识所在位置</td>
+</tr>
+<tr>
+<td>关键词检索</td>
+<td>grep、ripgrep、全文索引</td>
+<td>函数名、错误码、业务术语</td>
+</tr>
+<tr>
+<td>结构化代码检索</td>
+<td>AST、LSP、Tree-sitter</td>
+<td>定义、引用、依赖和调用关系</td>
+</tr>
+<tr>
+<td>语义检索</td>
+<td>Embedding、Vector Search</td>
+<td>自然语言与业务知识匹配</td>
+</tr>
+<tr>
+<td>外部知识访问</td>
+<td>MCP、REST API、官方 Connector</td>
+<td>Jira、Confluence、接口平台</td>
+</tr>
+</tbody>
+</table></div>
+<p>不建议企业从一开始就采用复杂的向量检索系统。</p>
+<p>Anthropic 对 Claude Code 的上下文工程实践采用了基础指令与运行时按需搜索相结合的思路。 <span class="citation" title="原对话引用标识：turn217357search14">〔原引用：turn217357search14〕</span></p>
+<p>对于很多代码仓库来说，Agent 原生的文件浏览和关键词检索已经能覆盖大量任务。</p>
+<h2 id="chapter-9-2">2. 知识检索技术演进路线</h2>
+<div class="visual" data-key="retrievalroad"><figure class="diagram"><div class="node"><strong><span class="teal">V0</span>　Repository-native Search</strong><div class="muted">目录导航、文件路径、Grep、Git</div><div class="muted">适用：单仓库与小型团队</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong><span class="teal">V1</span>　Structured Code Search</strong><div class="muted">符号索引、AST、LSP、依赖分析</div><div class="muted">适用：大型代码库与复杂模块</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong><span class="teal">V2</span>　Hybrid Knowledge Retrieval</strong><div class="muted">全文检索、向量检索、元数据过滤、Rerank</div><div class="muted">适用：大规模文档与跨仓库知识</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong><span class="teal">V3</span>　Federated Knowledge Access</strong><div class="muted">MCP、跨系统搜索、授权访问、来源追踪</div><div class="muted">适用：多个企业知识平台</div></div></figure></div>
+<p>这里 V0～V3 是 L2 内部的技术建设路线，并非必须依次实现的成熟度标准。</p>
+<h2 id="chapter-9-3">3. 第一阶段：基于仓库的原生检索</h2>
+<p>这是我最建议企业优先落地的方式。</p>
+<p>例如，AI 接收到任务：</p>
+<blockquote>
+<p>修改 KYC 审核拒绝后的重新提交逻辑。</p>
+</blockquote>
+<p>可以根据知识索引定位：</p>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>docs/domain/kyc/index.md
+docs/domain/kyc/state-machine.md
+docs/contracts/openapi.yaml
+packages/domain-kyc/src/
+apps/exchange-web/src/features/kyc/
+</code></pre></div>
+<p>然后使用代码搜索：</p>
+<div class="codeblock"><div class="codehead"><span>bash</span><button class="copy" type="button">复制代码</button></div><pre><code>rg<span class="w"> </span>-n<span class="w"> </span><span class="s2">"REJECTED|RESUBMIT|REOPEN"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>packages/domain-kyc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>apps/exchange-web
+</code></pre></div>
+<p>通过文件路径、关键字和代码关系发现真实实现。</p>
+<p>这种检索方式具有几个明显优势：代码版本与当前工作区天然一致、不需要维护额外索引服务、可以直接定位源码、部署和使用成本低。</p>
+<p>但它也存在局限，例如无法很好地解决跨仓库语义查询、术语不一致以及海量历史文档检索。</p>
+<h2 id="chapter-9-4">4. 第二阶段：代码结构化检索</h2>
+<p>传统关键词搜索只能知道某个字符串出现在哪里，却未必能够准确理解代码的语义关系。</p>
+<p>因此，大型项目可以增加基于符号和语法树的检索。</p>
+<div class="visual" data-key="structured"><figure class="diagram"><div class="node"><strong>Source Code</strong><div class="muted">TypeScript / Java / Python / Go</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Parser / Language Server</strong><div class="muted">AST · Symbol · Type Information</div></div><div aria-hidden="true" class="arrow">↓</div><div class="grid" style="--cols:2"><div class="chip">函数定义</div><div class="chip">类型定义</div><div class="chip">引用关系</div><div class="chip">模块依赖</div><div class="chip">调用关系</div><div class="chip">接口实现</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Task-related Code Context</strong></div></figure></div>
+<p>相关技术选择：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>技术</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LSP</td>
+<td>通过语言服务获取定义、引用、诊断等信息</td>
+</tr>
+<tr>
+<td>Tree-sitter</td>
+<td>对不同编程语言进行增量语法解析</td>
+</tr>
+<tr>
+<td>TypeScript Compiler API</td>
+<td>获取 TS 类型信息、AST 与符号关系</td>
+</tr>
+<tr>
+<td>ts-morph</td>
+<td>简化 TypeScript AST 分析</td>
+</tr>
+<tr>
+<td>dependency-cruiser</td>
+<td>分析 JavaScript / TypeScript 模块依赖</td>
+</tr>
+<tr>
+<td>SCIP</td>
+<td>表达和交换代码索引信息</td>
+</tr>
+</tbody>
+</table></div>
+<p>需要区别 AST 与 LSP：AST 主要描述语法结构，LSP 则可以借助语言服务提供类型、符号与跨文件语义信息。</p>
+<p>仅仅构建语法树，并不等于拥有准确的调用图或完整的运行时依赖图。</p>
+<h2 id="chapter-9-5">5. 第三阶段：面向企业知识的 RAG</h2>
+<p>RAG（Retrieval-Augmented Generation，检索增强生成）适合解决跨仓库、跨文档、大规模知识检索问题。</p>
+<p>但 RAG 不是 Context Engineering 的全部。</p>
+<div class="visual" data-key="rag"><figure class="diagram"><h3>企业知识 RAG 架构</h3><div class="grid" style="--cols:2"><div class="node"><strong>离线知识索引</strong><div class="node"><strong>知识采集</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>解析与清洗</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>结构化分块</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>元数据提取</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Embedding / 全文索引</strong></div></div><div class="node"><strong>在线任务检索</strong><div class="node"><strong>任务查询</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>作用域与权限过滤</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>关键词 + 语义检索</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>融合排序 / Rerank</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>相关知识候选</strong></div></div></div><div aria-hidden="true" class="arrow">↕</div><div class="node"><strong>Knowledge Index</strong><div class="muted">全文索引 · 向量索引 · 文档元数据</div></div><div aria-hidden="true" class="arrow">↕</div><div class="node green"><strong>Context Assembly</strong><div class="muted">获取有效知识内容、原始出处及版本</div></div></figure></div>
+<h3 id="chapter-9-5-1">5.1 Chunking：知识分块策略</h3>
+<p>不能简单地将所有文档按照固定字符数进行切割。</p>
+<p>不同知识类型应该采用不同的分块单位。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>知识类型</th>
+<th>推荐分块方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markdown 文档</td>
+<td>标题层级、章节、语义段落</td>
+</tr>
+<tr>
+<td>源代码</td>
+<td>函数、类、模块、符号</td>
+</tr>
+<tr>
+<td>API 契约</td>
+<td>Endpoint、Operation、Schema</td>
+</tr>
+<tr>
+<td>业务规则</td>
+<td>单条 Rule 或 Invariant</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>一项完整架构决策</td>
+</tr>
+<tr>
+<td>故障复盘</td>
+<td>问题、根因、修复、预防</td>
+</tr>
+<tr>
+<td>测试代码</td>
+<td>Test Suite、Test Case</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，某个知识块只包含：</p>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>该状态下不允许进行重复提交。
+</code></pre></div>
+<p>脱离原文后，它失去了所属的业务模块和具体状态信息。</p>
+<p>更有效的知识块应该包含必要的来源背景：</p>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>领域：KYC Application
+来源：state-machine.md
+适用状态：UNDER_REVIEW
+
+规则：
+在审核进行期间，不允许创建新的同类认证申请。
+</code></pre></div>
+<p>这体现了 Anthropic 在 Contextual Retrieval 研究中提出的思路：在检索索引中为文档块补充必要的原文语境，并结合关键词检索、Embedding 和重排序提高检索效果。 <span class="citation" title="原对话引用标识：turn594531search2">〔原引用：turn594531search2〕</span></p>
+<p>实际应用时，自动生成的上下文描述本身也可能出错，因此应保留原文，并将这些描述视为检索辅助信息，而不是新的权威规则。</p>
+<h3 id="chapter-9-5-2">5.2 Hybrid Search：混合检索</h3>
+<p>纯向量检索对于语义相似的内容有优势，但代码场景包含大量精确标识符。</p>
+<p>例如：</p>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>KYC_ERR_10021
+submitApplication
+INV-KYC-001
+UNDER_REVIEW
+</code></pre></div>
+<p>这些内容通常更适合关键词或精确匹配。</p>
+<p>因此企业可以使用混合检索：</p>
+<div class="visual" data-key="hybrid"><figure class="diagram"><div class="node"><strong>Task Query</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="grid" style="--cols:2"><div class="node"><strong>BM25</strong><div class="muted">精确术语与关键字</div></div><div class="node"><strong>Embedding</strong><div class="muted">语义相似性</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Rank Fusion</strong><div class="muted">融合两路候选结果</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Reranker · 精细相关性排序</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node green"><strong>Top-K Context Candidates</strong></div></figure></div>
+<p>可以使用 RRF（Reciprocal Rank Fusion，倒数排名融合）对不同检索方式的排名进行融合：</p>
+<div class="visual" data-key="formula2"><div class="formula"><i>RRF(d)</i> = <span class="sigma">∑<sub>r∈R</sub></span> <span class="frac"><span>1</span><span><i>k + rank<sub>r</sub>(d)</i></span></span></div></div>
+<p>其中 d 是候选文档，R 是参与融合的检索排名列表，k 是用于调节排名影响的常数。</p>
+<p>与直接混合不同检索器的原始分数相比，RRF 不要求 BM25 与向量相似度具有相同的数值尺度。</p>
+<p>具体检索参数和 Top-K 数量，应当使用企业真实任务评估后确定。</p>
+<h3 id="chapter-9-5-3">5.3 RAG 技术选型</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>建设能力</th>
+<th>推荐技术选项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档解析</td>
+<td>Markdown Parser、Unstructured</td>
+</tr>
+<tr>
+<td>代码分块</td>
+<td>Tree-sitter、语言原生 AST</td>
+</tr>
+<tr>
+<td>全文检索</td>
+<td>PostgreSQL FTS、OpenSearch、Elasticsearch</td>
+</tr>
+<tr>
+<td>向量检索</td>
+<td>pgvector、Qdrant、Milvus</td>
+</tr>
+<tr>
+<td>混合检索</td>
+<td>OpenSearch、应用层 RRF</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>经企业安全审核的模型服务或本地模型</td>
+</tr>
+<tr>
+<td>Reranker</td>
+<td>Cross-encoder 类模型</td>
+</tr>
+<tr>
+<td>RAG 应用开发</td>
+<td>原生 SDK、LlamaIndex、Haystack 等</td>
+</tr>
+<tr>
+<td>数据同步</td>
+<td>Git Webhook、文档平台 API、增量索引任务</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果企业已经使用 PostgreSQL，可以先评估 PostgreSQL 全文检索 + pgvector 的方案。</p>
+<p>只有在检索规模、性能、中文分词、代码搜索能力或复杂权限等方面出现实际瓶颈时，才考虑独立的搜索与向量基础设施。</p>
+<h2 id="chapter-9-6">6. 第四阶段：MCP 与外部知识系统接入</h2>
+<p>企业知识不一定全部存放在 Git 仓库中。</p>
+<p>通常还分布在：</p>
+<ul>
+<li>Jira、Linear 等任务管理系统。</li>
+<li>Confluence、Notion 等文档系统。</li>
+<li>Figma 等设计系统。</li>
+<li>API 管理平台。</li>
+<li>组件库与 Storybook。</li>
+<li>日志、错误监控与可观测平台。</li>
+</ul>
+<p>MCP（Model Context Protocol）可以为 Agent 访问外部系统提供统一的协议接口。它定义了 Tools、Resources、Prompts 等能力，使 AI 应用能够与外部数据及功能交互。 <span class="citation" title="原对话引用标识：turn343440view2">〔原引用：turn343440view2〕</span></p>
+<div class="visual" data-key="mcp"><figure class="diagram"><div class="node solid"><strong>Coding Agent / MCP Host</strong></div><div aria-hidden="true" class="arrow">↕</div><div class="node"><strong>MCP Client</strong><div class="muted">协议连接与能力发现</div></div><div aria-hidden="true" class="arrow">↕</div><div class="grid" style="--cols:2"><div class="node"><strong>Knowledge Server</strong><div class="muted">Confluence / Notion</div></div><div class="node"><strong>Repository Server</strong><div class="muted">GitHub / GitLab</div></div><div class="node"><strong>Issue Server</strong><div class="muted">Jira / Linear</div></div><div class="node"><strong>Contract Server</strong><div class="muted">OpenAPI / API Platform</div></div><div class="node"><strong>Design Server</strong><div class="muted">Figma</div></div><div class="node"><strong>Observability Server</strong><div class="muted">Logs / Monitoring</div></div></div></figure></div>
+<p>L2 阶段建议优先采用只读的知识访问能力。</p>
+<p>例如：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search_knowledge</code></td>
+<td>搜索授权范围内的企业知识</td>
+</tr>
+<tr>
+<td><code>get_domain_rule</code></td>
+<td>获取已批准的业务规则</td>
+</tr>
+<tr>
+<td><code>get_api_contract</code></td>
+<td>获取接口契约</td>
+</tr>
+<tr>
+<td><code>get_issue</code></td>
+<td>获取当前任务描述</td>
+</tr>
+<tr>
+<td><code>get_adr</code></td>
+<td>获取架构决策记录</td>
+</tr>
+<tr>
+<td><code>search_code</code></td>
+<td>搜索已授权的代码仓库</td>
+</tr>
+</tbody>
+</table></div>
+<p>MCP 只是访问协议，它不会自动解决知识质量、检索准确性、权限继承以及上下文组装问题。</p>
+<p><strong>MCP ≠ RAG，RAG ≠ Knowledge Base，Knowledge Base ≠ Context Engineering。</strong></p>
+<p>它们分别属于不同层次。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge Base</td>
+<td>存储和组织生产知识</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>检索与利用相关知识</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>标准化外部系统访问</td>
+</tr>
+<tr>
+<td>Context Engineering</td>
+<td>为模型组织当前任务所需的有效信息</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h1 class="chapter-title" id="chapter-10">十、建设模块八：Context Resolver &amp; Assembly（上下文解析与组装）</h1>
+<p>这是整个 L2 的核心技术模块。</p>
+<p>前面的知识库、规则、检索、MCP 都是在提供原材料。</p>
+<p>Context Assembly 则决定这些原材料最终如何进入 AI 的有效工作上下文。</p>
+<h2 id="chapter-10-1">1. 为什么不能将检索结果直接塞给模型？</h2>
+<p>检索系统返回的内容可能存在以下问题：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相关性不足</td>
+<td>消耗上下文预算</td>
+</tr>
+<tr>
+<td>同类知识重复</td>
+<td>挤占真正有价值的信息</td>
+</tr>
+<tr>
+<td>文档版本过旧</td>
+<td>AI 遵循已经失效的规则</td>
+</tr>
+<tr>
+<td>不同来源相互冲突</td>
+<td>产生错误技术或业务决策</td>
+</tr>
+<tr>
+<td>来源不明</td>
+<td>无法追踪生成代码的依据</td>
+</tr>
+<tr>
+<td>超出访问权限</td>
+<td>企业数据泄露</td>
+</tr>
+<tr>
+<td>不可信文档包含恶意指令</td>
+<td>Prompt Injection 风险</td>
+</tr>
+<tr>
+<td>检索到大量低价值代码</td>
+<td>增加成本与推理干扰</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此需要在知识获取与知识使用之间建立一个逻辑处理层。</p>
+<h2 id="chapter-10-2">2. Context Resolver 的总体处理流程</h2>
+<div class="visual" data-key="resolver"><figure class="diagram"><div class="node"><strong>01 · Task Understanding</strong><div class="muted">识别任务类型、业务领域、目标模块和风险</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>02 · Scope Resolution</strong><div class="muted">确定知识作用域、代码版本和访问权限</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>03 · Mandatory Context</strong><div class="muted">加载必须遵守的稳定规则与知识入口</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>04 · Knowledge Retrieval</strong><div class="muted">按需发现相关代码、业务规则、契约与历史决策</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>05 · Validation</strong><div class="muted">检查来源、适用范围、版本状态与权限</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>06 · Ranking &amp; Deduplication</strong><div class="muted">相关性排序、去重、冲突标记</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>07 · Budget Allocation</strong><div class="muted">按任务复杂度控制上下文规模</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>08 · Context Assembly</strong><div class="muted">构建可追溯的任务上下文</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node solid"><strong>Task Context Package</strong><div class="muted">当前任务的有效知识集合</div></div></figure></div>
+<p>这个过程并不一定需要独立的 Context Service。</p>
+<p>在最初阶段，可以由 AGENTS.md、目录索引、Coding Agent 原生搜索、人工指定知识路径共同完成。</p>
+<p>只有在上下文规模、跨系统访问和标准化要求提高时，才需要将部分逻辑独立成工程组件。</p>
+<h2 id="chapter-10-3">3. Context Routing：任务与知识的路由映射</h2>
+<p>可以建立一张任务场景与知识类型的映射表。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>任务类型</th>
+<th>必需上下文</th>
+<th>按需上下文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI 组件开发</td>
+<td>UI 规范、组件库</td>
+<td>Storybook、设计稿</td>
+</tr>
+<tr>
+<td>API 集成</td>
+<td>OpenAPI、API Client 规范</td>
+<td>Mock、错误码</td>
+</tr>
+<tr>
+<td>KYC 功能开发</td>
+<td>KYC 领域知识、状态机</td>
+<td>历史 PR、ADR</td>
+</tr>
+<tr>
+<td>Bug Fix</td>
+<td>相关源码、异常证据</td>
+<td>故障复盘、测试</td>
+</tr>
+<tr>
+<td>架构重构</td>
+<td>模块边界、ADR</td>
+<td>依赖关系、性能基线</td>
+</tr>
+<tr>
+<td>单元测试</td>
+<td>行为定义、测试规范</td>
+<td>Fixtures、历史缺陷</td>
+</tr>
+<tr>
+<td>Code Review</td>
+<td>Git Diff、工程规范</td>
+<td>领域规则、安全规则</td>
+</tr>
+<tr>
+<td>性能优化</td>
+<td>性能指标、运行证据</td>
+<td>历史优化案例</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一版完全可以使用确定性的 YAML 配置。</p>
+<div class="codeblock"><div class="codehead"><span>yaml</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="nt">routes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kyc-development</span>
+
+<span class="w">    </span><span class="nt">match</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">paths</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"packages/domain-kyc/**"</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"apps/exchange-web/src/features/kyc/**"</span>
+
+<span class="w">      </span><span class="nt">tags</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kyc</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">verification</span>
+
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/domain/kyc/index.md</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/architecture/module-boundaries.md</span>
+
+<span class="w">    </span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/domain/kyc/state-machine.md</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/contracts/openapi.yaml</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/lessons-learned/</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ui-development</span>
+
+<span class="w">    </span><span class="nt">match</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">paths</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"packages/ui/**"</span>
+
+<span class="w">    </span><span class="nt">required</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/engineering/component-reuse.md</span>
+
+<span class="w">    </span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">packages/ui/README.md</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docs/engineering/testing.md</span>
+</code></pre></div>
+<p>这是一份自定义的路由配置示例，并非 Claude Code 或 Codex 原生支持的配置格式。企业可以让 Agent 阅读它，也可以通过简单脚本解析。</p>
+<h2 id="chapter-10-4">4. Task Context Package：任务上下文包</h2>
+<p>如果公司需要跨工具共享任务上下文，可以将上下文组装结果标准化。</p>
+<div class="codeblock"><div class="codehead"><span>typescript</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="kr">type</span><span class="w"> </span><span class="nx">ContextSource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">uri</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">version</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">kind</span><span class="o">:</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="s1">'instruction'</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="s1">'domain-rule'</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="s1">'architecture'</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="s1">'contract'</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="s1">'source-code'</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="s1">'test'</span>
+<span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="s1">'runtime-evidence'</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s1">'approved'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'draft'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'deprecated'</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">classification</span><span class="o">:</span><span class="w"> </span><span class="s1">'public'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'internal'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'restricted'</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">required</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">contentHash?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">TaskContextPackage</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">taskId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nx">repository</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">commitSha</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">workingTreeDirty</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">  </span><span class="p">};</span>
+
+<span class="w">  </span><span class="nx">scopes</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
+
+<span class="w">  </span><span class="nx">sources</span><span class="o">:</span><span class="w"> </span><span class="kt">ContextSource</span><span class="p">[];</span>
+
+<span class="w">  </span><span class="nx">conflicts</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">sources</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}[];</span>
+
+<span class="w">  </span><span class="nx">missingContext</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
+
+<span class="w">  </span><span class="nx">tokenBudget</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里的 Package 不一定包含所有知识原文，也可以只是一个 Context Manifest（上下文清单）。</p>
+<p>其核心价值是知道：</p>
+<p>本次任务使用了哪些资料、对应哪个代码版本、哪些知识存在冲突、哪些信息尚未获得。</p>
+<h2 id="chapter-10-5">5. 一个最小可行的 Context Resolver</h2>
+<p>以 TypeScript 为例，可以将其实现为一个普通的知识解析函数，而不是复杂的 Agent 服务。</p>
+<div class="codeblock"><div class="codehead"><span>typescript</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">resolveContext</span><span class="p">(</span>
+<span class="w">  </span><span class="nx">task</span><span class="o">:</span><span class="w"> </span><span class="kt">CodingTask</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">principal</span><span class="o">:</span><span class="w"> </span><span class="kt">UserPrincipal</span><span class="p">,</span>
+<span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">TaskContextPackage</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// 1. 根据任务和目标路径匹配知识作用域</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">scopes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">resolveScopes</span><span class="p">(</span><span class="nx">task</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 2. 使用调用者身份获取授权知识</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">required</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">loadRequiredKnowledge</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">scopes</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">principal</span><span class="p">,</span>
+<span class="w">  </span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 3. 在授权范围内检索相关知识</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">candidates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">searchKnowledge</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="kt">task.description</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">scopes</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">principal</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="c1">// 4. 校验来源、状态和适用版本</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">valid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">validateKnowledge</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">candidates</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">task</span><span class="p">.</span><span class="nx">repositoryRevision</span><span class="p">,</span>
+<span class="w">  </span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 5. 排序与去重</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">ranked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">rankAndDeduplicate</span><span class="p">(</span><span class="nx">valid</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 6. 保留必需知识，分配剩余上下文预算</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">allocateBudget</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">required</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">candidates</span><span class="o">:</span><span class="w"> </span><span class="kt">ranked</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">budget</span><span class="o">:</span><span class="w"> </span><span class="kt">task.contextBudget</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="c1">// 7. 识别冲突与缺失知识</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">conflicts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">detectConflicts</span><span class="p">(</span><span class="nx">selected</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">createContextManifest</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">task</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">selected</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">conflicts</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这段代码展示的是架构接口和处理顺序，相关函数尚未实现，不能直接作为完整生产代码运行。</p>
+<p>企业第一版通常只需要实现：</p>
+<ul>
+<li>知识路由映射。</li>
+<li>文档文件读取。</li>
+<li>基于路径和标签的匹配。</li>
+<li>知识版本及状态检查。</li>
+<li>生成上下文清单。</li>
+</ul>
+<p>不需要在 V1 中实现复杂的 LLM 语义冲突检测或者大型 RAG 系统。</p>
+<h2 id="chapter-10-6">6. Context Budget：上下文预算管理</h2>
+<p>上下文窗口越大，并不意味着每次都应该使用全部容量。</p>
+<p>可以将一次 Coding Agent 任务的输入预算分配给不同信息类型。</p>
+<div class="visual" data-key="budget"><figure class="diagram"><h3>Context Budget Planner</h3><div class="muted">示例预算分配工具，展示不同编码任务所需上下文的侧重点。</div><div class="field"><label for="budget">应用可用输入预算</label><select id="budget"><option value="16000">16K</option><option selected="" value="32000">32K</option><option value="64000">64K</option><option value="128000">128K</option></select></div><div class="field"><label>任务类型</label><div class="radio-group"><label><input checked="" name="mode" type="radio" value="feature"/> 一般业务功能开发</label><label><input name="mode" type="radio" value="bug"/> 复杂 Bug 定位与修复</label><label><input name="mode" type="radio" value="architecture"/> 架构调整与模块重构</label><label><input name="mode" type="radio" value="review"/> 代码审核</label></div></div><div class="segbar" id="budget-bar"></div><div id="budget-rows"></div><hr/><div class="muted">这些比例仅为工程规划示例，不是 Anthropic 或 OpenAI 推荐的固定比例。可用输入预算还需扣除模型生成、系统内部信息和后续工具调用所需的空间。</div></figure></div>
+<p>在实际工程中，上下文预算应该是动态的。</p>
+<p>对于 Bug Fix，日志、调用链、失败测试往往更重要；对于功能开发，业务规则、契约、已有实现往往更重要；对于架构调整，模块边界、ADR、依赖关系更加重要。</p>
+<p>尤其不能为了满足 Token 预算，直接丢弃不可缺失的安全规则或关键业务约束。</p>
+<p>如果必需信息超出可用预算，应该缩小任务范围，或者采用多轮按需读取，而不是无提示地截断关键上下文。</p>
+<h2 id="chapter-10-7">7. 上下文生命周期与会话管理</h2>
+<p>L2 不只需要管理静态知识，也需要管理一次开发任务中的动态上下文。</p>
+<div class="visual" data-key="session"><figure class="diagram"><div class="node"><strong>Session Start</strong><div class="muted">加载基础规则与任务目标</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Context Expansion</strong><div class="muted">按需读取知识、代码、测试和工具结果</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Context Compaction</strong><div class="muted">压缩历史讨论，保留关键结论与出处</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Session Handoff</strong><div class="muted">保留任务进度、变更位置、验证结果与未决问题</div></div></figure></div>
+<p>可以直接使用 Claude Code、Codex 等工具的原生会话管理能力。必要时，在任务记录中保存精简的 Handoff Note。</p>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="gh"># Task Context Handoff</span>
+
+Task: KYC-231
+
+<span class="gu">## Confirmed Facts</span>
+
+<span class="k">-</span><span class="w"> </span>当前任务只处理组件实例内的并发提交。
+<span class="k">-</span><span class="w"> </span>后端业务幂等不属于本次修改范围。
+
+<span class="gu">## Knowledge Sources</span>
+
+<span class="k">-</span><span class="w"> </span>docs/domain/kyc/invariants.md
+<span class="k">-</span><span class="w"> </span>docs/contracts/openapi.yaml
+<span class="k">-</span><span class="w"> </span>docs/decisions/ADR-003.md
+
+<span class="gu">## Changed Files</span>
+
+<span class="k">-</span><span class="w"> </span>SubmitForm.tsx
+<span class="k">-</span><span class="w"> </span>SubmitForm.test.tsx
+
+<span class="gu">## Verification</span>
+
+记录实际已执行的测试及结果。
+
+<span class="gu">## Open Questions</span>
+
+跨页面恢复策略尚未确认。
+</code></pre></div>
+<p>会话摘要应保留事实出处和不确定事项，不能将 AI 的猜测自动转化为已经确认的工程知识。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-11">十一、建设模块九：Knowledge Lifecycle（生产资料归集、更新与复用机制）</h1>
+<p>这是企业建设 L2 最容易失败的地方。</p>
+<p>许多公司并不缺知识库，而是缺少一套能够长期维持知识质量的机制。</p>
+<p>如果企业只是组织一次知识库建设活动，几个月之后，文档就可能再次落后于代码。</p>
+<p>因此，真正的 L2 必须把知识更新融入日常研发活动。</p>
+<h2 id="chapter-11-1">1. 知识生命周期总体架构</h2>
+<div class="visual" data-key="lifecycle"><figure class="diagram"><svg role="img" viewbox="0 0 340 355" xmlns="http://www.w3.org/2000/svg"><defs><marker id="cycle" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#168579"></path></marker></defs><path d="M231 28 Q279 28 279 92" fill="none" marker-end="url(#cycle)" stroke="#168579" stroke-width="1.3"></path><path d="M279 138 V215" fill="none" marker-end="url(#cycle)" stroke="#168579" stroke-width="1.3"></path><path d="M279 261 Q279 324 231 324" fill="none" marker-end="url(#cycle)" stroke="#168579" stroke-width="1.3"></path><path d="M109 324 Q61 324 61 261" fill="none" marker-end="url(#cycle)" stroke="#168579" stroke-width="1.3"></path><path d="M61 215 V138" fill="none" marker-end="url(#cycle)" stroke="#168579" stroke-width="1.3"></path><path d="M61 92 Q61 28 109 28" fill="none" marker-end="url(#cycle)" stroke="#168579" stroke-width="1.3"></path><rect fill="#168579" fill-opacity="0.1" height="46" rx="6" stroke="#168579" width="122" x="109" y="5"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="22.0">生产知识产生</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="39.0">需求 / 开发 / 故障</text><rect fill="#168579" fill-opacity="0.1" height="46" rx="6" stroke="#168579" width="122" x="218" y="92"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="279.0" y="109.0">知识提取</text><text fill="currentColor" font-size="10" text-anchor="middle" x="279.0" y="126.0">Extraction</text><rect fill="#168579" fill-opacity="0.1" height="46" rx="6" stroke="#168579" width="122" x="218" y="215"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="279.0" y="232.0">知识审核</text><text fill="currentColor" font-size="10" text-anchor="middle" x="279.0" y="249.0">Validation</text><rect fill="#168579" fill-opacity="0.1" height="46" rx="6" stroke="#168579" width="122" x="109" y="301"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="318.0">发布与索引</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="335.0">Publication</text><rect fill="#168579" fill-opacity="0.1" height="46" rx="6" stroke="#168579" width="122" x="0" y="215"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="61.0" y="232.0">知识消费</text><text fill="currentColor" font-size="10" text-anchor="middle" x="61.0" y="249.0">Consumption</text><rect fill="#168579" fill-opacity="0.1" height="46" rx="6" stroke="#168579" width="122" x="0" y="92"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="61.0" y="109.0">反馈与更新</text><text fill="currentColor" font-size="10" text-anchor="middle" x="61.0" y="126.0">Maintenance</text><circle cx="170" cy="176" fill="#168579" fill-opacity=".08" r="55" stroke="#168579" stroke-dasharray="4 3"></circle><text fill="currentColor" font-size="13" text-anchor="middle" x="170" y="166">Knowledge</text><text fill="currentColor" font-size="13" text-anchor="middle" x="170" y="182">Lifecycle</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170" y="200">生产知识生命周期</text></svg></figure></div>
+<h2 id="chapter-11-2">2. 哪些研发活动应该触发知识归集？</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>研发事件</th>
+<th>应沉淀的知识</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新业务上线</td>
+<td>领域模型、业务规则、产品能力</td>
+</tr>
+<tr>
+<td>API 发生变化</td>
+<td>接口契约、错误码</td>
+</tr>
+<tr>
+<td>架构调整</td>
+<td>Architecture、ADR</td>
+</tr>
+<tr>
+<td>公共组件新增</td>
+<td>组件文档、示例、类型</td>
+</tr>
+<tr>
+<td>Bug 修复</td>
+<td>根因、特殊边界、回归测试</td>
+</tr>
+<tr>
+<td>生产事故</td>
+<td>故障复盘、预防措施、Runbook</td>
+</tr>
+<tr>
+<td>安全事件</td>
+<td>风险规则、防护措施</td>
+</tr>
+<tr>
+<td>技术栈升级</td>
+<td>技术约束、迁移说明</td>
+</tr>
+<tr>
+<td>AI 重复犯同类错误</td>
+<td>缺失知识、规则、检索改进</td>
+</tr>
+<tr>
+<td>旧能力下线</td>
+<td>知识废弃状态与迁移入口</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里尤其需要区分：</p>
+<p>一次性的任务信息，不一定值得进入长期知识库。</p>
+<p>只有具有稳定性、复用价值、明确适用条件的知识，才应该成为长期生产资产。</p>
+<h2 id="chapter-11-3">3. 知识提取不能只是自动总结</h2>
+<p>假设 AI 从历史 PR 中提取了这样一条知识：</p>
+<blockquote>
+<p>所有 KYC 认证请求失败后都必须允许重新提交。</p>
+</blockquote>
+<p>这条知识可能来源于一次针对特定网络错误的修复，并不一定适用于账户冻结、审核进行中、权限不足等场景。</p>
+<p>如果直接进入共享知识库，错误就可能被后续所有 Agent 重复放大。</p>
+<p>因此必须区分三种知识可信状态。</p>
+<div class="visual" data-key="trust"><figure class="diagram"><div class="detail"><div class="num">▤</div><div><strong>Candidate Knowledge · 候选知识</strong><div>由 AI、工程师或历史资料提取，尚未确认真实含义和适用范围。</div></div></div><div class="detail"><div class="num">✓</div><div><strong>Approved Knowledge · 已批准知识</strong><div>由知识负责人审核，与真实业务及工程证据建立关联。</div></div></div><div class="detail"><div class="num">▣</div><div><strong>Deprecated Knowledge · 已废弃知识</strong><div>保留历史价值，但不能默认用于当前版本的开发。</div></div></div></figure></div>
+<h2 id="chapter-11-4">4. 将知识更新融入现有 PR 流程</h2>
+<p>这是企业最实用的落地方案。</p>
+<p>无需开发独立工作流系统，只需要在现有 PR Template 中增加知识变更检查。</p>
+<div class="codeblock"><div class="codehead"><span>markdown</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="gu">## Knowledge Impact</span>
+
+本次变更是否影响以下知识资产？
+
+<span class="k">- [ ]</span> Business Rules
+<span class="k">- [ ]</span> Domain Model
+<span class="k">- [ ]</span> State Machine
+<span class="k">- [ ]</span> API Contract
+<span class="k">- [ ]</span> Architecture / ADR
+<span class="k">- [ ]</span> Engineering Conventions
+<span class="k">- [ ]</span> Component Documentation
+<span class="k">- [ ]</span> Runbook / Lessons Learned
+<span class="k">- [ ]</span> 无知识变更影响
+
+<span class="gu">## Updated Knowledge</span>
+
+填写已更新的文档、Schema 或规则路径。
+
+<span class="gu">## Knowledge Conflicts</span>
+
+记录本次开发发现的知识冲突或缺失。
+</code></pre></div>
+<p>代码变更与相关知识变更尽可能在同一个 PR 或明确关联的 PR 中完成。</p>
+<p>这就是 Docs-as-Code 对 AI Coding 的真正意义。</p>
+<h2 id="chapter-11-5">5. 知识生命周期状态机</h2>
+<div class="visual" data-key="knowstate"><figure class="diagram"><svg role="img" viewbox="0 0 340 285" xmlns="http://www.w3.org/2000/svg"><defs><marker id="kstatus" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3"><path d="M0 0 L6 3 L0 6" fill="#8793a4"></path></marker></defs><path d="M170 45 V65" fill="none" marker-end="url(#kstatus)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 105 V125" fill="none" marker-end="url(#kstatus)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 165 V205 H75 V235" fill="none" marker-end="url(#kstatus)" stroke="#8793a4" stroke-width="1.3"></path><path d="M170 165 V205 H265 V235" fill="none" marker-end="url(#kstatus)" stroke="#8793a4" stroke-width="1.3"></path><path d="M240 85 H285 V25 H240" fill="none" marker-end="url(#kstatus)" stroke="#8793a4" stroke-dasharray="4 3" stroke-width="1.3"></path><rect fill="#8793a4" fill-opacity="0.1" height="40" rx="6" stroke="#8793a4" width="140" x="100" y="5"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="19.0">DRAFT</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="36.0">候选知识</text><rect fill="#8793a4" fill-opacity="0.1" height="40" rx="6" stroke="#8793a4" width="140" x="100" y="65"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="79.0">IN_REVIEW</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="96.0">等待审核</text><rect fill="#168579" fill-opacity="0.1" height="40" rx="6" stroke="#168579" width="140" x="100" y="125"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="170.0" y="139.0">APPROVED</text><text fill="currentColor" font-size="10" text-anchor="middle" x="170.0" y="156.0">正式知识</text><rect fill="#8793a4" fill-opacity="0.1" height="40" rx="6" stroke="#8793a4" width="140" x="5" y="235"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="75.0" y="249.0">DEPRECATED</text><text fill="currentColor" font-size="10" text-anchor="middle" x="75.0" y="266.0">已废弃</text><rect fill="#8793a4" fill-opacity="0.1" height="40" rx="6" stroke="#8793a4" width="140" x="195" y="235"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="265.0" y="249.0">SUPERSEDED</text><text fill="currentColor" font-size="10" text-anchor="middle" x="265.0" y="266.0">已被替代</text><text fill="currentColor" font-size="9" text-anchor="middle" x="298" y="57">退回</text><text fill="currentColor" font-size="9" text-anchor="middle" x="75" y="220">失效下线</text><text fill="currentColor" font-size="9" text-anchor="middle" x="265" y="220">新版本替代</text></svg><figcaption>已批准知识发生修改时，重要规则应通过新版本重新审核。历史版本保留，但默认不参与当前版本检索。</figcaption></figure></div>
+<h2 id="chapter-11-6">6. 知识治理的技术实现</h2>
+<p>L2 可以先复用现有的软件工程工具。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>治理目标</th>
+<th>实现方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档版本管理</td>
+<td>Git</td>
+</tr>
+<tr>
+<td>文档负责人</td>
+<td>CODEOWNERS</td>
+</tr>
+<tr>
+<td>格式统一</td>
+<td>markdownlint</td>
+</tr>
+<tr>
+<td>元数据校验</td>
+<td>JSON Schema</td>
+</tr>
+<tr>
+<td>链接有效性</td>
+<td>Link Checker</td>
+</tr>
+<tr>
+<td>接口合法性</td>
+<td>Spectral 等 OpenAPI Linter</td>
+</tr>
+<tr>
+<td>文档与代码同步</td>
+<td>PR Checklist、CI 检查</td>
+</tr>
+<tr>
+<td>已废弃知识过滤</td>
+<td>Metadata Status</td>
+</tr>
+<tr>
+<td>知识更新提醒</td>
+<td>定期 Review、Issue</td>
+</tr>
+<tr>
+<td>知识访问限制</td>
+<td>企业权限、仓库 ACL</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chapter-11-6-1">知识索引增量更新</h3>
+<p>如果企业已经建设 RAG，可以在源文档发生变化时：</p>
+<div class="visual" data-key="indexupdate"><figure class="diagram"><div class="node"><strong>Git Merge / Document Update</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>识别变更文件与内容 Hash</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>增量解析与分块</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>更新全文与向量索引</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>清理旧版本的有效索引记录</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>校验索引版本与源文档一致性</strong></div></figure></div>
+<p>对于异步更新的索引，应考虑索引延迟。核心接口契约和高风险业务规则最好能够在最终使用前回源验证。</p>
+<h2 id="chapter-11-7">7. AI Coding 知识安全治理</h2>
+<p>企业需要在 L1 的工具安全规范上，进一步解决知识访问的问题。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>建议解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨团队越权检索</td>
+<td>调用者身份与知识 ACL</td>
+</tr>
+<tr>
+<td>检索结果泄露敏感数据</td>
+<td>权限过滤、最小化返回字段</td>
+</tr>
+<tr>
+<td>文档包含密钥与用户数据</td>
+<td>数据清洗、敏感信息扫描</td>
+</tr>
+<tr>
+<td>Agent 读取恶意指令</td>
+<td>将普通检索结果视为不可信数据</td>
+</tr>
+<tr>
+<td>MCP Server 权限过大</td>
+<td>最小权限、只读授权</td>
+</tr>
+<tr>
+<td>检索缓存造成权限泄露</td>
+<td>按身份与权限隔离缓存</td>
+</tr>
+<tr>
+<td>用户权限变更后索引仍可读</td>
+<td>查询时重新校验权限</td>
+</tr>
+<tr>
+<td>日志保存完整敏感上下文</td>
+<td>脱敏、限制留存与访问范围</td>
+</tr>
+</tbody>
+</table></div>
+<p>MCP 官方安全指南也覆盖了授权范围、凭证传递、会话劫持等风险。 <span class="citation" title="原对话引用标识：turn343440view3">〔原引用：turn343440view3〕</span></p>
+<p>尤其要注意：普通历史文档、Issue、代码注释中的文字不能自动获得与组织级指令相同的权限。</p>
+<p>企业应该区分 Instruction（已授权指令）和 Data（供参考的数据）。</p>
+<p>一个历史 Issue 中写着要求 Agent 关闭测试或上传配置文件，并不意味着 Agent 获得了执行这些操作的权限。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-12">十二、建设模块十：Context Evaluation（上下文质量评估）</h1>
+<p>知识库建设是否成功，不能根据文档数量、Embedding 数量或者知识库访问次数来判断。</p>
+<p>真正需要验证的是：</p>
+<p><strong>有了上下文系统之后，AI 是否能够更加正确、稳定地理解和完成真实开发任务。</strong></p>
+<h2 id="chapter-12-1">1. 上下文质量的六个评估维度</h2>
+<div class="visual" data-key="quality"><figure class="diagram"><div class="grid" style="--cols:2"><div class="node"><strong>相关性</strong><div class="muted">Relevance</div><div>获取的信息是否与当前任务有关</div></div><div class="node"><strong>准确性</strong><div class="muted">Correctness</div><div>知识是否真实正确</div></div><div class="node"><strong>完整性</strong><div class="muted">Completeness</div><div>关键知识是否被遗漏</div></div><div class="node"><strong>时效性</strong><div class="muted">Freshness</div><div>知识是否适用于当前版本</div></div><div class="node"><strong>可追溯性</strong><div class="muted">Traceability</div><div>知识能否回溯到权威来源</div></div><div class="node"><strong>权限合规性</strong><div class="muted">Authorization</div><div>是否只获取经过授权的信息</div></div></div></figure></div>
+<h2 id="chapter-12-2">2. 建立上下文工程评估集</h2>
+<p>以一个 KYC 项目为例：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>必须获取的知识</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>修改审核拒绝后的重新提交逻辑</td>
+<td>状态机、重新提交规则、API 契约</td>
+</tr>
+<tr>
+<td>开发身份证件上传组件</td>
+<td>上传接口、组件库、敏感数据约束</td>
+</tr>
+<tr>
+<td>修改认证结果缓存</td>
+<td>状态管理 ADR、API 数据所有权</td>
+</tr>
+<tr>
+<td>修复重复提交</td>
+<td>幂等规则、原有提交实现、历史回归测试</td>
+</tr>
+<tr>
+<td>修改 KYB 股东表单</td>
+<td>股东模型、所有权关系、数据 Schema</td>
+</tr>
+<tr>
+<td>修复国际化文案</td>
+<td>国际化规范、文案 Key 定义</td>
+</tr>
+</tbody>
+</table></div>
+<p>每一个评估任务应当关联已经确认的 Ground Truth（正确参考答案或验收依据）。</p>
+<div class="codeblock"><div class="codehead"><span>yaml</span><button class="copy" type="button">复制代码</button></div><pre><code><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CTX-EVAL-001</span>
+
+<span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+<span class="w">  </span><span class="no">修复 KYC 审核拒绝后的重新提交逻辑。</span>
+
+<span class="nt">required_knowledge</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DOMAIN-KYC-STATE-001</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DOMAIN-KYC-RESUBMIT-001</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CONTRACT-KYC-SUBMIT-001</span>
+
+<span class="nt">required_facts</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">拒绝后是否可以重新提交取决于业务规则</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Retry 与 Resubmission 具有不同业务语义</span>
+
+<span class="nt">forbidden_outcomes</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">擅自允许非法状态转换</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">使用废弃的 API 契约</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">将客户端状态视为最终审核结果</span>
+
+<span class="nt">verification</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">domain_state_transition_tests</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">resubmission_regression_tests</span>
+</code></pre></div>
+<p>这不是完整的 Agent Evals 平台，只是一组 L2 阶段可版本化的知识评估案例。</p>
+<h2 id="chapter-12-3">3. 检索质量指标</h2>
+<p>假设某个任务需要 8 项正确知识，检索系统返回了 10 项知识，其中 6 项是正确且相关的。</p>
+<div class="visual" data-key="formula3"><div class="formula"><i>Recall@10</i> = <span class="frac"><span>6</span><span>8</span></span> = 75%</div></div>
+<div class="visual" data-key="formula4"><div class="formula"><i>Precision@10</i> = <span class="frac"><span>6</span><span>10</span></span> = 60%</div></div>
+<p>可以使用下面的工具观察检索质量。</p>
+<div class="visual" data-key="retrievaleval"><figure class="diagram"><h3>Context Retrieval Evaluator</h3><div class="field"><label for="gold">任务所需正确知识数 <output id="gold-val">8</output></label><input id="gold" max="30" min="1" type="range" value="8"/></div><div class="field"><label for="retrieved">检索返回知识数 <output id="retrieved-val">10</output></label><input id="retrieved" max="30" min="1" type="range" value="10"/></div><div class="field"><label for="matched">正确命中的知识数 <output id="matched-val">6</output></label><input id="matched" max="8" min="0" type="range" value="6"/></div><hr/><div class="grid" style="--cols:2"><div><div class="muted">Recall · 召回率</div><div class="metric" id="recall">75.0%</div><div class="track"><div id="recall-bar" style="background:#267b9e;width:75%"></div></div><div class="muted" id="missed">遗漏 2 项正确知识</div></div><div><div class="muted">Precision · 精确率</div><div class="metric" id="precision">60.0%</div><div class="track"><div id="precision-bar" style="background:#168579;width:60%"></div></div><div class="muted" id="irrelevant">包含 4 项无关知识</div></div></div><div class="muted">示例采用二元相关性判断。真实评估还可以考虑排序、知识重要程度和多级相关性。</div></figure></div>
+<p>在 AI Coding 场景中，漏掉一条关键业务规则的后果，可能远比多检索几条无关知识严重。</p>
+<p>因此不能只追求平均 Precision 和 Recall，还需要单独评估关键知识的命中率。</p>
+<h2 id="chapter-12-4">4. 最终交付质量指标</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical Context Recall</td>
+<td>必需关键知识的命中比例</td>
+</tr>
+<tr>
+<td>Context Precision</td>
+<td>检索结果中相关知识的比例</td>
+</tr>
+<tr>
+<td>Stale Context Rate</td>
+<td>实际使用的过期知识比例</td>
+</tr>
+<tr>
+<td>Knowledge Conflict Rate</td>
+<td>任务中存在未解决知识冲突的比例</td>
+</tr>
+<tr>
+<td>Context Preparation Time</td>
+<td>人工及系统收集任务上下文的耗时</td>
+</tr>
+<tr>
+<td>Rule Violation Rate</td>
+<td>违反已确认规则的任务比例</td>
+</tr>
+<tr>
+<td>Reuse Failure Rate</td>
+<td>应复用已有能力却重复实现的任务比例</td>
+</tr>
+<tr>
+<td>Task Acceptance Rate</td>
+<td>最终通过验收的任务比例</td>
+</tr>
+<tr>
+<td>Context-related Rework</td>
+<td>因知识缺失或误用而发生的返工</td>
+</tr>
+<tr>
+<td>Context Cost</td>
+<td>检索、索引、Token 与维护成本</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-12-5">5. L1 与 L2 的对照实验</h2>
+<p>建议选择 20～50 个具有代表性的真实历史任务，建立固定的代码基线和验收标准。</p>
+<div class="visual" data-key="ab"><figure class="diagram"><h3>Context Engineering A/B Experiment</h3><div class="grid" style="--cols:2"><div class="node"><strong>实验组 A · L1</strong><div class="grid" style="--cols:1"><div class="chip">统一 Coding Agent</div><div class="chip">统一 Task Prompt</div><div class="chip">基础仓库访问能力</div><div class="chip">不提供新增的 L2 知识体系</div></div></div><div class="node"><strong>实验组 B · L2</strong><div class="grid" style="--cols:1"><div class="chip">相同模型与工具</div><div class="chip">相同 Task Prompt</div><div class="chip">知识库、Rules、Skills</div><div class="chip">按需上下文检索</div></div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>相同的独立验收标准</strong><div class="muted">功能、质量、约束、返工、耗时与成本</div></div></figure></div>
+<p>例如，可以得到以下形式的评估报告。</p>
+<div class="visual" data-key="abchart"><figure class="diagram"><div class="muted">以下为虚构示例数据，仅用于展示评估报告结构。</div><b>任务验收通过率</b><div class="barrow"><span>L1</span><div class="track"><div style="width:65%;background:#8793a4"></div></div><b>65%</b></div><div class="barrow"><span>L2</span><div class="track"><div style="width:85%;background:#168579"></div></div><b>85%</b></div><b>关键业务知识命中率</b><div class="barrow"><span>L1</span><div class="track"><div style="width:50%;background:#8793a4"></div></div><b>50%</b></div><div class="barrow"><span>L2</span><div class="track"><div style="width:90%;background:#168579"></div></div><b>90%</b></div><b>已有公共能力复用率</b><div class="barrow"><span>L1</span><div class="track"><div style="width:55%;background:#8793a4"></div></div><b>55%</b></div><div class="barrow"><span>L2</span><div class="track"><div style="width:80%;background:#168579"></div></div><b>80%</b></div><figcaption>应同时记录失败任务与额外维护成本。不能将这些示例数字视为 L2 的实际收益或行业平均水平。</figcaption></figure></div>
+<p>实际评估中，应保持相同代码基线、模型版本、执行预算和独立验收标准，避免因为模型升级或任务难度差异而误判上下文工程的贡献。</p>
+<p>对于非确定性的 Agent，还可以对重要任务重复执行多次，观察结果稳定性。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-13">十三、L2 完整工程实战：从业务任务到有效上下文</h1>
+<p>下面通过一个实际开发场景，将前面十个建设模块串联起来。</p>
+<p>以 React + TypeScript 的 KYC 项目为例。</p>
+<h2 id="chapter-13-1">1. 原始需求</h2>
+<p>产品经理提出：</p>
+<blockquote>
+<p>优化 KYC 审核拒绝后的重新提交功能，用户可以修改被拒绝的资料，再次发起认证。</p>
+</blockquote>
+<p>在 L1 阶段，工程师可能需要编写一个很长的 Prompt，解释认证状态、API 使用方式、表单逻辑、组件规范和历史技术方案。</p>
+<p>在 L2 阶段，工程师只需要提供任务意图，并指出关键的目标模块，已有项目知识可以由 Agent 按需获取。</p>
+<h2 id="chapter-13-2">2. L2 开发任务执行全景</h2>
+<div class="visual" data-key="execution"><figure class="diagram"><div class="node"><strong>Task Prompt</strong><div class="muted">实现 KYC 审核拒绝后的重新提交功能</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Load Project Instructions</strong><div class="muted">AGENTS.md / 项目基础规则</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Resolve Scope</strong><div class="muted">识别 KYC 领域、认证状态与提交模块</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Retrieve Knowledge</strong><div class="grid" style="--cols:2"><div class="chip">KYC Skill</div><div class="chip">领域模型</div><div class="chip">状态机</div><div class="chip">API 契约</div><div class="chip">状态管理 ADR</div><div class="chip">历史 Bug 记录</div><div class="chip">已有组件</div><div class="chip">相关测试</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node green"><strong>Context Assembly</strong><div class="muted">检查规则、版本、冲突及缺失信息</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Engineering Understanding</strong><div class="muted">建立正确的任务认知</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Human Confirmation</strong><div class="muted">确认未决业务问题与修改范围</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>L1 Development SOP</strong><div class="muted">Plan → Implement → Verify → Review → Commit</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Knowledge Feedback</strong><div class="muted">更新本次任务产生的可复用知识</div></div></figure></div>
+<h2 id="chapter-13-3">3. Agent 获取到的任务上下文</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>知识</th>
+<th>来源</th>
+<th>对实现的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KYC 领域模型</td>
+<td>entities.md</td>
+<td>确认申请主体与申请单关系</td>
+</tr>
+<tr>
+<td>认证状态机</td>
+<td>state-machine.md</td>
+<td>确认允许重新提交的状态</td>
+</tr>
+<tr>
+<td>重新提交业务规则</td>
+<td>business-rules.md</td>
+<td>判断资料修改范围</td>
+</tr>
+<tr>
+<td>API 请求契约</td>
+<td>openapi.yaml</td>
+<td>确认接口参数与错误码</td>
+</tr>
+<tr>
+<td>状态管理策略</td>
+<td>ADR-003.md</td>
+<td>正确分离客户端与服务端状态</td>
+</tr>
+<tr>
+<td>统一组件使用规范</td>
+<td>component-reuse.md</td>
+<td>复用已有表单与上传组件</td>
+</tr>
+<tr>
+<td>重复提交历史问题</td>
+<td>duplicate-submission.md</td>
+<td>避免同类缺陷再次出现</td>
+</tr>
+<tr>
+<td>回归测试</td>
+<td>tests/</td>
+<td>验证原有功能不受影响</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-13-4">4. Agent 应当先建立正确的任务认知</h2>
+<p>在开始修改代码之前，可以要求 AI 提供一份精简的 Context Brief。</p>
+<div class="visual" data-key="brief"><figure class="diagram"><h3>Context Brief · 示例</h3><div class="muted">Task: KYC-231</div><hr/><b>已确认的知识</b><p>当前认证业务包含独立的申请单状态。用户重新提交与网络失败后的请求重试属于不同业务行为。</p><b>适用工程规则</b><p>复用 domain-kyc 中的领域逻辑；服务端认证状态继续由现有 Query 管理；表单局部交互状态由组件维护。</p><b>相关代码</b><p><code>packages/domain-kyc/src/states.ts</code></p><p><code>apps/exchange-web/src/features/kyc/</code></p><b>待确认的问题</b><ul><li>重新提交是否复用原申请单 ID？</li><li>未被拒绝的证明材料是否可以修改？</li><li>是否需要重新上传已经核验的证件？</li></ul><b>风险</b><p>不能将重新提交错误地实现为普通请求重试，也不能擅自允许不合法的状态转换。</p></figure></div>
+<p>这类输出不是强制每个任务都需要编写的文档。对于复杂业务，它能够帮助工程师迅速验证 AI 是否真正理解了项目。</p>
+<h2 id="chapter-13-5">5. L1 与 L2 的真实区别</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>L1</th>
+<th>L2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务定义</td>
+<td>工程师手动描述</td>
+<td>工程师手动描述</td>
+</tr>
+<tr>
+<td>业务知识</td>
+<td>工程师反复解释</td>
+<td>Agent 获取领域知识</td>
+</tr>
+<tr>
+<td>技术规范</td>
+<td>Prompt 临时提供</td>
+<td>项目基础指令与 Rules</td>
+</tr>
+<tr>
+<td>API 信息</td>
+<td>手动复制</td>
+<td>读取真实契约</td>
+</tr>
+<tr>
+<td>历史经验</td>
+<td>依赖个人记忆</td>
+<td>检索历史知识资产</td>
+</tr>
+<tr>
+<td>实现方式</td>
+<td>AI 辅助实现</td>
+<td>基于项目知识的 AI 辅助实现</td>
+</tr>
+<tr>
+<td>测试与审核</td>
+<td>人工主导</td>
+<td>人工主导</td>
+</tr>
+<tr>
+<td>经验沉淀</td>
+<td>Prompt 模板</td>
+<td>Prompt + 项目知识资产</td>
+</tr>
+</tbody>
+</table></div>
+<p>可以看到，L2 并没有改变人类工程师是生产控制中心这一事实。</p>
+<p>它改变的是 AI 完成任务时所依赖的知识体系。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-14">十四、企业级 L2 技术选型与部署架构</h1>
+<h2 id="chapter-14-1">1. 不同规模企业的技术选型</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>小型团队</th>
+<th>中型研发组织</th>
+<th>大型企业</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识存储</td>
+<td>Git + Markdown</td>
+<td>Git + Wiki</td>
+<td>分布式权威知识源</td>
+</tr>
+<tr>
+<td>项目指令</td>
+<td>AGENTS.md</td>
+<td>分层 Rules</td>
+<td>组织级规则管理</td>
+</tr>
+<tr>
+<td>领域知识</td>
+<td>Markdown</td>
+<td>结构化领域模型</td>
+<td>跨领域知识治理</td>
+</tr>
+<tr>
+<td>接口契约</td>
+<td>OpenAPI 文件</td>
+<td>API 管理平台</td>
+<td>契约中心</td>
+</tr>
+<tr>
+<td>代码检索</td>
+<td>ripgrep</td>
+<td>AST / LSP</td>
+<td>跨仓库代码索引</td>
+</tr>
+<tr>
+<td>文档检索</td>
+<td>文件搜索</td>
+<td>全文 + 向量检索</td>
+<td>混合检索服务</td>
+</tr>
+<tr>
+<td>外部访问</td>
+<td>原生工具</td>
+<td>MCP / API</td>
+<td>企业知识接入网关</td>
+</tr>
+<tr>
+<td>上下文组装</td>
+<td>Agent 原生能力</td>
+<td>脚本与配置</td>
+<td>Context Service</td>
+</tr>
+<tr>
+<td>知识治理</td>
+<td>Git PR</td>
+<td>Owner + CI</td>
+<td>统一知识治理策略</td>
+</tr>
+<tr>
+<td>质量评估</td>
+<td>手工评估集</td>
+<td>自动化检索评估</td>
+<td>持续质量评估</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-14-2">2. 方案 A：最小可行 L2</h2>
+<div class="visual" data-key="deploya"><figure class="diagram"><div class="node"><strong>Developer + Claude Code / Codex</strong></div><div aria-hidden="true" class="arrow">↕</div><div class="node"><strong>Git Repository</strong><div class="grid" style="--cols:2"><div class="chip">AGENTS.md</div><div class="chip">Rules / Skills</div><div class="chip">docs/domain</div><div class="chip">docs/architecture</div><div class="chip">API Schema</div><div class="chip">Source Code &amp; Tests</div></div></div><div aria-hidden="true" class="arrow">↕</div><div class="node"><strong>Native Search</strong><div class="muted">Grep · File Read · Git · Language Server</div></div></figure></div>
+<p>特点：不需要新建后端服务，不需要向量数据库，不需要自行开发 Agent。</p>
+<p>适合创业公司、小型团队、单个业务项目，也是我建议个人实践优先实现的方案。</p>
+<h2 id="chapter-14-3">3. 方案 B：共享知识增强型 L2</h2>
+<div class="visual" data-key="deployb"><figure class="diagram"><div class="node"><strong>Coding Agents</strong><div class="muted">Claude Code / Codex / IDE Agents</div></div><div aria-hidden="true" class="arrow">↕</div><div class="grid" style="--cols:2"><div class="node"><strong>Local Context</strong><div class="muted">仓库内知识</div><div class="grid" style="--cols:1"><div class="chip">AGENTS.md</div><div class="chip">Rules / Skills</div><div class="chip">Code &amp; Contracts</div></div></div><div class="node"><strong>Shared Context</strong><div class="muted">跨项目共享知识</div><div class="grid" style="--cols:1"><div class="chip">MCP Server / API</div><div class="chip">Knowledge Search</div><div class="chip">Context Resolver</div></div></div></div><div aria-hidden="true" class="arrow">↕</div><div class="node"><strong>Shared Knowledge Infrastructure</strong><div class="grid" style="--cols:2"><div class="chip">PostgreSQL</div><div class="chip">全文检索 / pgvector</div><div class="chip">Git / Wiki Sync</div><div class="chip">Identity &amp; ACL</div></div></div></figure></div>
+<p>适合多个研发团队需要共享工程知识、组件库、业务规则和 API 契约的公司。</p>
+<h2 id="chapter-14-4">4. 方案 C：企业级 Context Platform</h2>
+<div class="visual" data-key="deployc"><figure class="diagram"><div class="node"><strong>Enterprise Coding Agents</strong></div><div aria-hidden="true" class="arrow">↕</div><div class="node green"><strong>Context Gateway</strong><div class="grid" style="--cols:2"><div class="chip">Identity / Authorization</div><div class="chip">Task Context Resolver</div><div class="chip">Policy Validation</div><div class="chip">Source Routing</div><div class="chip">Ranking / Assembly</div><div class="chip">Audit / Metrics</div></div></div><div aria-hidden="true" class="arrow">↕</div><div class="grid" style="--cols:2"><div class="node"><strong>Search Infrastructure</strong><div class="grid" style="--cols:1"><div class="chip">Code Index</div><div class="chip">Full-text Index</div><div class="chip">Vector Index</div><div class="chip">Metadata Store</div></div></div><div class="node"><strong>Knowledge Access</strong><div class="grid" style="--cols:1"><div class="chip">Git Connector</div><div class="chip">Wiki Connector</div><div class="chip">Issue Connector</div><div class="chip">Contract Connector</div></div></div></div><div aria-hidden="true" class="arrow">↕</div><div class="node"><strong>Enterprise Systems of Record</strong><div class="muted">Git · Wiki · Jira · API Platform · Engineering Portal</div></div></figure></div>
+<p>这种架构适用于跨仓库、跨组织、复杂访问权限和高规模知识检索的环境。</p>
+<p>但它不是 L2 的必要条件。</p>
+<p><strong>应该先解决知识质量与可发现性问题，再根据真实规模决定是否建设集中式 Context Platform。</strong></p>
+<hr/>
+<h1 class="chapter-title" id="chapter-15">十五、企业从零到一的 L2 建设路线图</h1>
+<p>假设企业已经完成 L1 建设，拥有基础 AI Coding SOP、工具接入与代码质量保障能力。</p>
+<p>选择一个业务领域、一个主要代码仓库和一个 5～10 人的试点团队，可以采用六周试点计划。</p>
+<div class="visual" data-key="roadmap"><figure class="diagram"><h3>L2 Context Engineering Roadmap</h3><div class="muted center">建议实施周期 · 6 周试点</div><svg role="img" viewbox="0 0 360 318" xmlns="http://www.w3.org/2000/svg"><rect fill="#8793a4" fill-opacity="0.06" height="284" rx="3" width="35" x="132" y="25"></rect><text fill="currentColor" font-size="9" text-anchor="middle" x="149" y="17">W1</text><rect fill="#8793a4" fill-opacity="0.12" height="284" rx="3" width="35" x="169" y="25"></rect><text fill="currentColor" font-size="9" text-anchor="middle" x="186" y="17">W2</text><rect fill="#8793a4" fill-opacity="0.06" height="284" rx="3" width="35" x="206" y="25"></rect><text fill="currentColor" font-size="9" text-anchor="middle" x="223" y="17">W3</text><rect fill="#8793a4" fill-opacity="0.12" height="284" rx="3" width="35" x="243" y="25"></rect><text fill="currentColor" font-size="9" text-anchor="middle" x="260" y="17">W4</text><rect fill="#8793a4" fill-opacity="0.06" height="284" rx="3" width="35" x="280" y="25"></rect><text fill="currentColor" font-size="9" text-anchor="middle" x="297" y="17">W5</text><rect fill="#8793a4" fill-opacity="0.12" height="284" rx="3" width="35" x="317" y="25"></rect><text fill="currentColor" font-size="9" text-anchor="middle" x="334" y="17">W6</text><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="41">知识资产盘点</text><rect fill="#747d8b" height="15" rx="3" width="35" x="132" y="30"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="63">知识分类与目录</text><rect fill="#747d8b" height="15" rx="3" width="53.5" x="132" y="52"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="85">AGENTS.md 与 Rules</text><rect fill="#7970a1" height="15" rx="3" width="53.5" x="150.5" y="74"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="107">领域知识建设</text><rect fill="#526ca7" height="15" rx="3" width="79.4" x="169" y="96"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="129">架构与 ADR 建设</text><rect fill="#526ca7" height="15" rx="3" width="79.4" x="169" y="118"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="151">接口契约建设</text><rect fill="#526ca7" height="15" rx="3" width="75.7" x="183.8" y="140"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="173">Skills 与知识导航</text><rect fill="#267b9e" height="15" rx="3" width="72" x="206" y="162"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="195">检索与外部接入</text><rect fill="#267b9e" height="15" rx="3" width="72.0" x="224.5" y="184"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="217">上下文组装优化</text><rect fill="#267b9e" height="15" rx="3" width="72" x="243" y="206"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="239">知识生命周期治理</text><rect fill="#168579" height="15" rx="3" width="183" x="169" y="228"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="261">真实任务试点</text><rect fill="#168579" height="15" rx="3" width="109" x="243" y="250"></rect><text fill="currentColor" font-size="9.5" text-anchor="start" x="3" y="283">评估与规范发布</text><rect fill="#168579" height="15" rx="3" width="49.80000000000001" x="302.2" y="272"></rect></svg></figure></div>
+<h2 id="chapter-15-1">Week 1：知识盘点与基础建设</h2>
+<p>目标：让已有知识变得可发现。</p>
+<p>完成知识资产盘点、知识分类、Owner 确认、项目目录结构、AGENTS.md 初版以及历史评估任务收集。</p>
+<p>**交付物：**Knowledge Catalog、Repository Knowledge Map、AGENTS.md V0.1。</p>
+<h2 id="chapter-15-2">Week 2：项目工程知识与架构知识</h2>
+<p>目标：让 AI 理解项目技术结构与开发方式。</p>
+<p>建设项目架构图、模块边界、工程规范、复用指南、开发命令、核心 ADR 和分层 Rules。</p>
+<p>**交付物：**Architecture KB、Engineering KB、Rules。</p>
+<h2 id="chapter-15-3">Week 3：领域知识与契约体系</h2>
+<p>目标：让 AI 理解核心业务语义。</p>
+<p>建设业务术语、领域模型、关键业务规则、状态机、异常场景与核心接口契约。</p>
+<p>**交付物：**Domain KB、State Machine、OpenAPI / Schema。</p>
+<h2 id="chapter-15-4">Week 4：知识获取与上下文组装</h2>
+<p>目标：让 AI 能够按需找到正确知识。</p>
+<p>完善知识导航、建设首批 Skills、配置原生代码检索、建立任务与知识的路由映射。只有确有需要时，接入只读 MCP 或共享知识搜索。</p>
+<p>**交付物：**Skills、Context Routing、Context Manifest 示例。</p>
+<h2 id="chapter-15-5">Week 5：真实业务试点</h2>
+<p>目标：通过真实任务检验知识系统是否有效。</p>
+<p>选取 Bug Fix、功能开发、API 集成、重构和 Code Review 等任务，记录知识命中、知识遗漏、错误规则与实际返工。</p>
+<p>**交付物：**真实 PR、上下文失败案例库、知识修订记录。</p>
+<h2 id="chapter-15-6">Week 6：评估与知识治理</h2>
+<p>目标：将试点成果转化为长期可维护的工程能力。</p>
+<p>完成 L1/L2 对照实验、知识更新制度、PR Template、Owner 机制、安全治理和团队培训。</p>
+<p>**交付物：**L2 Evaluation Report、Context Engineering Handbook V1.0。</p>
+<p>六周是基于已有代码仓库与试点资源的参考周期。对于历史文档严重缺失、业务规则复杂、跨团队依赖较多的企业，知识确认与治理工作可能占据更多时间。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-16">十六、L2 工程资产仓库设计</h1>
+<p>沿用上一阶段 <code>ai-coding-foundation</code> 的建设思路，L2 可以进一步建立：</p>
+<p><strong>ai-coding-context-engineering</strong></p>
+<p>建议将通用上下文工程方法与具体业务知识区分管理。</p>
+<div class="codeblock"><div class="codehead"><span>text</span><button class="copy" type="button">复制代码</button></div><pre><code>ai-coding-context-engineering/
+│
+├── README.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+│
+├── 01-knowledge-governance/
+│   ├── knowledge-taxonomy.md
+│   ├── knowledge-inventory.yaml
+│   ├── metadata-standard.md
+│   ├── source-of-truth.md
+│   └── classification-policy.md
+│
+├── 02-repository-knowledge/
+│   ├── docs-as-code-guide.md
+│   ├── repository-template/
+│   ├── knowledge-index-template.md
+│   └── module-readme-template.md
+│
+├── 03-domain-knowledge/
+│   ├── glossary-template.md
+│   ├── domain-model-template.md
+│   ├── business-rule-template.md
+│   ├── invariant-template.md
+│   └── state-machine-template.yaml
+│
+├── 04-architecture-knowledge/
+│   ├── c4-model-guide.md
+│   ├── architecture-template.md
+│   ├── module-boundary-template.md
+│   ├── adr-template.md
+│   └── engineering-guide-template.md
+│
+├── 05-contracts/
+│   ├── api-contract-guide.md
+│   ├── schema-guide.md
+│   └── contract-testing-guide.md
+│
+├── 06-agent-instructions/
+│   ├── AGENTS.template.md
+│   ├── CLAUDE.template.md
+│   ├── rules/
+│   ├── skills/
+│   └── tool-adapters/
+│
+├── 07-retrieval/
+│   ├── code-search-guide.md
+│   ├── rag-architecture.md
+│   ├── indexing-standard.md
+│   └── mcp/
+│
+├── 08-context-assembly/
+│   ├── context-standard.md
+│   ├── context-routes.yaml
+│   ├── context-package.schema.json
+│   ├── budget-policy.md
+│   └── resolver/
+│
+├── 09-knowledge-lifecycle/
+│   ├── contribution-guide.md
+│   ├── review-process.md
+│   ├── update-policy.md
+│   ├── pull-request-template.md
+│   └── validation-scripts/
+│
+├── 10-evaluation/
+│   ├── metric-definition.md
+│   ├── datasets/
+│   ├── retrieval-evals/
+│   └── reports/
+│
+└── examples/
+    ├── react-monorepo/
+    ├── kyc-domain/
+    └── api-integration/
+</code></pre></div>
+<p>这里的中央仓库主要维护方法、模板、共享规则和可复用技术组件。</p>
+<p>真实业务知识仍然优先保存在对应业务仓库或企业权威知识源中，避免将每个项目的全部知识复制到中央仓库，形成新的知识一致性问题。</p>
+<h2 id="chapter-16-1">L1 与 L2 的工程资产关系</h2>
+<div class="visual" data-key="assets"><figure class="diagram"><div class="node"><strong>L1 · AI Coding Foundation</strong><div class="grid" style="--cols:2"><div class="chip">Tooling</div><div class="chip">Prompt Library</div><div class="chip">Development SOP</div><div class="chip">Quality Assurance</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="center teal">+</div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>L2 · Context Engineering</strong><div class="grid" style="--cols:2"><div class="chip">Knowledge Base</div><div class="chip">Domain &amp; Architecture</div><div class="chip">Instructions / Skills</div><div class="chip">Retrieval / Assembly</div><div class="chip">Knowledge Lifecycle</div><div class="chip">Context Evaluation</div></div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Context-aware AI-assisted Development</strong><div class="muted">标准化开发方法 + 企业生产知识</div></div></figure></div>
+<hr/>
+<h1 class="chapter-title" id="chapter-17">十七、组织角色与职责划分</h1>
+<p>L2 和 L1 相比，一个显著变化是参与者不再仅仅是研发工程师。</p>
+<p>领域知识、产品规则、接口契约和安全规范需要不同角色共同维护。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>L2 主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engineering Manager</td>
+<td>确定建设目标与资源</td>
+</tr>
+<tr>
+<td>Engineering Productivity</td>
+<td>知识标准、工具接入、检索能力</td>
+</tr>
+<tr>
+<td>Software Architect</td>
+<td>架构知识、模块边界、ADR</td>
+</tr>
+<tr>
+<td>Domain Owner</td>
+<td>业务规则与领域模型</td>
+</tr>
+<tr>
+<td>Product Manager</td>
+<td>产品意图与业务规则确认</td>
+</tr>
+<tr>
+<td>Backend Engineer</td>
+<td>API、数据模型与接口契约</td>
+</tr>
+<tr>
+<td>Frontend Engineer</td>
+<td>模块知识、组件能力、工程规范</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>业务验收知识、历史缺陷与测试</td>
+</tr>
+<tr>
+<td>Security / Compliance</td>
+<td>知识分级、访问权限、合规约束</td>
+</tr>
+<tr>
+<td>Knowledge Maintainer</td>
+<td>索引维护、知识质量检查</td>
+</tr>
+</tbody>
+</table></div>
+<p>对于一个小团队，不需要单独招聘 Knowledge Engineer。可以由 Tech Lead 或工程效能负责人承担知识体系建设职责，各领域负责人维护对应知识。</p>
+<h2 id="chapter-17-1">知识所有权原则</h2>
+<p><strong>谁拥有业务决策权，谁就应当拥有对应业务知识的审核责任；谁维护实际代码，谁就应当维护与代码关联的实现知识。</strong></p>
+<p>不能将所有知识维护工作都交给工程效能团队。</p>
+<p>工程效能团队可以建设标准、工具、索引和治理机制，却未必能够判断某项具体业务规则是否正确。</p>
+<p>这是 L2 落地中非常重要的组织边界。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-18">十八、L2 工程成熟度验收标准</h1>
+<p>下面将十个工程建设模块进一步转化为可以实际检查的验收项目。</p>
+<div class="visual" data-key="acceptance"><figure class="diagram"><h3>L2 Context Engineering 验收工具</h3><div class="grid" style="--cols:2"><div><div class="muted">建设项完成度</div><div class="metric" id="accept-pct">0%</div></div><div><div class="muted">已验收项目</div><div class="metric" id="accept-count">0/20</div></div></div><div class="track"><div id="accept-bar" style="width:0%;background:#168579"></div></div><div id="accept-groups"><section class="check-group"><div class="grouphead"><b>知识基础设施</b><span class="muted group-count">0/3</span></div><label class="check"><input type="checkbox"/>完成主要生产知识盘点与分类</label><label class="check"><input type="checkbox"/>建立项目知识目录和导航体系</label><label class="check"><input type="checkbox"/>明确核心知识的权威来源与 Owner</label></section><section class="check-group"><div class="grouphead"><b>业务与架构知识</b><span class="muted group-count">0/4</span></div><label class="check"><input type="checkbox"/>核心业务具有统一语言与领域模型</label><label class="check"><input type="checkbox"/>关键业务规则、状态机具有审核记录</label><label class="check"><input type="checkbox"/>架构边界和重要 ADR 已完成沉淀</label><label class="check"><input type="checkbox"/>核心接口具有可访问的机器可读契约</label></section><section class="check-group"><div class="grouphead"><b>Agent 上下文能力</b><span class="muted group-count">0/4</span></div><label class="check"><input type="checkbox"/>建立并验证 AGENTS.md 等项目入口</label><label class="check"><input type="checkbox"/>建立适用的模块级 Rules</label><label class="check"><input type="checkbox"/>实现按任务加载相关知识与 Skills</label><label class="check"><input type="checkbox"/>Agent 能够发现相关源码、接口及领域知识</label></section><section class="check-group"><div class="grouphead"><b>知识获取与组装</b><span class="muted group-count">0/4</span></div><label class="check"><input type="checkbox"/>关键知识具备可追溯的来源和版本</label><label class="check"><input type="checkbox"/>能够识别关键知识缺失及冲突</label><label class="check"><input type="checkbox"/>知识检索遵循访问权限</label><label class="check"><input type="checkbox"/>具备基本上下文预算与会话管理能力</label></section><section class="check-group"><div class="grouphead"><b>治理与评估</b><span class="muted group-count">0/5</span></div><label class="check"><input type="checkbox"/>建立知识更新、审核和废弃机制</label><label class="check"><input type="checkbox"/>知识维护已融入现有 PR 或研发流程</label><label class="check"><input type="checkbox"/>具备真实任务上下文评估集</label><label class="check"><input type="checkbox"/>完成 L1 与 L2 的实际效果对比</label><label class="check"><input type="checkbox"/>明确长期维护责任人与成本</label></section></div><div class="node soft" style="text-align:left"><strong>评估结果</strong><div id="accept-result">尚有 20 项建设能力需要确认。建议优先补齐关键业务知识、知识权限和项目上下文入口。</div></div><button id="accept-reset">重置验收清单</button><div class="muted">这是本文提出的内部工程验收模型，不是行业认证标准。</div></figure></div>
+<h2 id="chapter-18-1">1. 工程资产验收</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>验收项</th>
+<th>参考证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目知识可发现</td>
+<td>新 Agent 会话能定位相关资料</td>
+</tr>
+<tr>
+<td>关键业务规则准确</td>
+<td>Domain Owner 审核记录</td>
+</tr>
+<tr>
+<td>接口契约可信</td>
+<td>契约文件、版本及验证结果</td>
+</tr>
+<tr>
+<td>项目 Rules 生效</td>
+<td>真实工具加载测试</td>
+</tr>
+<tr>
+<td>知识具备版本</td>
+<td>Git 历史、文档元数据</td>
+</tr>
+<tr>
+<td>知识更新可执行</td>
+<td>实际知识变更 PR</td>
+</tr>
+<tr>
+<td>权限控制有效</td>
+<td>越权访问测试</td>
+</tr>
+<tr>
+<td>检索效果可评估</td>
+<td>固定评估集与评估报告</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-18-2">2. 试点效果验收</h2>
+<p>下面是可以作为内部试点目标的参考值。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>示例目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心知识具有明确 Owner</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>核心业务知识经过审核</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>核心知识来源可追溯</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>关键知识召回率</td>
+<td>≥90%，高风险必需规则单独验收</td>
+</tr>
+<tr>
+<td>已知越权检索成功次数</td>
+<td>0</td>
+</tr>
+<tr>
+<td>因知识缺失造成的返工</td>
+<td>较 L1 基线下降</td>
+</tr>
+<tr>
+<td>重复实现已有能力的情况</td>
+<td>较 L1 基线下降</td>
+</tr>
+<tr>
+<td>人工解释项目背景的耗时</td>
+<td>较 L1 基线下降</td>
+</tr>
+<tr>
+<td>最终任务验收质量</td>
+<td>不出现不可接受的恶化</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些数值是建议的内部验收目标，需要企业根据真实任务与业务风险进行调整。高风险知识缺失、越权问题和关键规则冲突不能通过平均指标抵消。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-19">十九、L2 工程建设的十大反模式</h1>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>反模式</th>
+<th>正确实践</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>将所有知识塞进 AGENTS.md</td>
+<td>精简入口，按需加载</td>
+</tr>
+<tr>
+<td>将知识库等同于向量数据库</td>
+<td>先建设可信知识源</td>
+</tr>
+<tr>
+<td>将所有企业文档直接导入 RAG</td>
+<td>分类、去重、审核、权限治理</td>
+</tr>
+<tr>
+<td>让 AI 自动生成业务规则并直接发布</td>
+<td>领域专家确认</td>
+</tr>
+<tr>
+<td>同一份知识在多个系统重复维护</td>
+<td>权威来源与引用机制</td>
+</tr>
+<tr>
+<td>只做语义检索</td>
+<td>结合路径、关键词、结构化检索</td>
+</tr>
+<tr>
+<td>认为上下文越长越好</td>
+<td>最小充分上下文</td>
+</tr>
+<tr>
+<td>所有任务加载相同知识</td>
+<td>作用域与任务路由</td>
+</tr>
+<tr>
+<td>知识库建设一次后不再维护</td>
+<td>融入日常研发活动</td>
+</tr>
+<tr>
+<td>认为 MCP 接入后就完成 L2</td>
+<td>同时建设知识质量、权限与评估</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-19-1">最值得警惕的一个反模式</h2>
+<p>企业花费大量资源建设 RAG、向量数据库、知识图谱、MCP Gateway，却没有明确业务规则、模块边界和接口契约的权威来源。</p>
+<div class="visual" data-key="antipattern"><figure class="diagram"><div class="grid" style="--cols:2"><div class="node"><strong><span class="red">错误的建设顺序</span></strong><div class="node"><strong>购买知识平台</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>接入大量文档</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>构建向量数据库</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>让 AI 自动检索</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>发现知识混乱</strong></div></div><div class="node"><strong><span class="teal">推荐的建设顺序</span></strong><div class="node"><strong>明确生产知识</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>确认权威来源</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>标准化知识资产</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>建立按需获取机制</strong></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>持续评估与维护</strong></div></div></div></figure></div>
+<p>检索技术只会帮助 AI 更快找到知识，但不能自动保证知识是真实、准确、适用的。</p>
+<p>错误的知识被更加高效地检索和复用，有时反而会扩大工程风险。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-20">二十、L2 工业界参考资料与学习路线</h1>
+<p>建议将学习资料分为两大类：AI 原生上下文工程实践，以及传统软件工业知识建设实践。</p>
+<h2 id="chapter-20-1">1. AI Context Engineering 核心资料</h2>
+<div class="visual" data-key="references"><figure class="diagram"><div class="detail"><div class="num">↗</div><div><strong><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective Context Engineering for AI Agents</a></strong><div class="muted">Anthropic · 核心必读</div><div>理解 Context Rot、Just-in-time Retrieval、Compaction 和有效上下文设计原则。</div></div></div><div class="detail"><div class="num">↗</div><div><strong><a href="https://www.anthropic.com/research/contextual-retrieval">Introducing Contextual Retrieval</a></strong><div class="muted">Anthropic · 检索技术</div><div>理解上下文增强分块、BM25、Embedding 与 Reranking。</div></div></div><div class="detail"><div class="num">↗</div><div><strong><a href="https://code.claude.com/docs/en/memory">How Claude Remembers Your Project</a></strong><div class="muted">Claude Code · 工程实操</div><div>学习 CLAUDE.md、AGENTS.md、Rules、作用域和记忆管理。</div></div></div><div class="detail"><div class="num">↗</div><div><strong><a href="https://openai.com/index/harness-engineering/">Harness Engineering: Leveraging Codex in an Agent-first World</a></strong><div class="muted">OpenAI · 真实工程案例</div><div>本阶段重点阅读 Repository Knowledge、Agent 可理解性、AGENTS.md 知识地图与文档治理相关内容。</div></div></div><div class="detail"><div class="num">↗</div><div><strong><a href="https://developers.openai.com/codex/guides/agents-md">Custom Instructions with AGENTS.md</a></strong><div class="muted">OpenAI · 工程实操</div><div>理解 Codex 项目指令发现、目录层级和上下文加载机制。</div></div></div><div class="detail"><div class="num">↗</div><div><strong><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions">Custom Instructions for GitHub Copilot</a></strong><div class="muted">GitHub · 多工具兼容</div><div>理解仓库级指令和路径作用域指令。</div></div></div><div class="detail"><div class="num">↗</div><div><strong><a href="https://agentskills.io/">Agent Skills</a></strong><div class="muted">开放技能格式</div><div>理解程序性知识封装与 Progressive Disclosure。</div></div></div><div class="detail"><div class="num">↗</div><div><strong><a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP Architecture</a></strong><div class="muted">外部知识接入</div><div>理解 Host、Client、Server 及知识访问能力。</div></div></div></figure></div>
+<h2 id="chapter-20-2">2. 传统软件工业知识工程资料</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>学习重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://c4model.com/">C4 Model</a></td>
+<td>软件架构层次化表达</td>
+</tr>
+<tr>
+<td><a href="https://arc42.org/">arc42</a></td>
+<td>系统化架构文档</td>
+</tr>
+<tr>
+<td><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/">AWS ADR Guidance</a></td>
+<td>技术决策记录与生命周期</td>
+</tr>
+<tr>
+<td><a href="https://spec.openapis.org/oas/">OpenAPI Specification</a></td>
+<td>机器可读接口契约</td>
+</tr>
+<tr>
+<td><a href="https://www.domainlanguage.com/ddd/reference/">Domain-Driven Design Reference</a></td>
+<td>统一语言、领域建模、限界上下文</td>
+</tr>
+<tr>
+<td><a href="https://google.github.io/eng-practices/">Google Engineering Practices</a></td>
+<td>工程规范与代码审核</td>
+</tr>
+</tbody>
+</table></div>
+<p>进一步推荐两本传统软件工程著作：</p>
+<div class="visual" data-key="books"><figure class="diagram"><div class="detail"><div class="num">01</div><div><strong>Domain-Driven Design</strong><div>Eric Evans</div><div class="muted">重点理解业务知识如何通过统一语言、领域模型和边界表达为软件设计。</div></div></div><div class="detail"><div class="num">02</div><div><strong>Software Engineering at Google</strong><div>Titus Winters 等</div><div class="muted">重点理解大型研发组织中的知识共享、工程文化、代码维护与长期治理。</div></div></div></figure></div>
+<hr/>
+<h1 class="chapter-title" id="chapter-21">二十一、个人实战项目建设建议</h1>
+<p>结合你之前的 React、TypeScript、Monorepo、组件库、工程效能平台和 KYC/KYB 业务经验，我建议直接选择已有的 <code>mini-exchange</code> 项目，或者一个独立的 KYC Demo，进行 L2 的完整建设实验。</p>
+<p>不需要一开始就开发 RAG 平台。</p>
+<p>可以建立以下五个递进式实验。</p>
+<div class="visual" data-key="experiments"><figure class="diagram"><div class="detail"><div class="num">1</div><div><strong>实验一：Repository Knowledge Base</strong><div>建立 AGENTS.md、项目架构、模块边界、工程规范、知识索引。</div><div class="muted">验证：新会话能否在不依赖人工解释的情况下理解项目。</div></div></div><div class="detail"><div class="num">2</div><div><strong>实验二：Domain Knowledge Modeling</strong><div>建立 KYC 领域术语、实体模型、业务规则、状态机和异常场景。</div><div class="muted">验证：AI 是否减少错误业务状态转换和概念混淆。</div></div></div><div class="detail"><div class="num">3</div><div><strong>实验三：Rules &amp; Skills</strong><div>建立前端、组件库、API、KYC 等模块级规则和专项 Skills。</div><div class="muted">验证：不同任务是否加载正确的专项知识。</div></div></div><div class="detail"><div class="num">4</div><div><strong>实验四：Context Resolver</strong><div>使用 TypeScript 编写一个最小知识路由与上下文清单生成工具。</div><div class="muted">验证：任务与知识的映射关系是否准确且可追溯。</div></div></div><div class="detail"><div class="num">5</div><div><strong>实验五：Context Evaluation</strong><div>建立一组固定业务任务，比较有无 L2 上下文系统的代码交付质量。</div><div class="muted">验证：关键知识命中率、返工、代码复用和任务验收表现。</div></div></div></figure></div>
+<p>完成这些实验以后，可以再根据检索瓶颈引入 AST、MCP 或 RAG。</p>
+<p>最终形成的项目名称可以是：</p>
+<p><strong>AI Coding Context Engineering Lab</strong></p>
+<p>它将不仅展示你能够使用 AI 开发交易平台或认证系统，也能够展示你如何为 Coding Agent 建设真实的企业级生产知识环境。</p>
+<hr/>
+<h1 class="chapter-title" id="chapter-22">二十二、总结：L2 到底建设了什么？</h1>
+<div class="visual" data-key="summary"><figure class="diagram"><h3>L2 · Context-driven Coding</h3><div class="center muted">Enterprise Knowledge &amp; Context Foundation</div><svg role="img" viewbox="0 0 350 390" xmlns="http://www.w3.org/2000/svg"><path d="M119 35.5 L128 190 M231 35.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M119 112.5 L128 190 M231 112.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M119 189.5 L128 190 M231 189.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M119 266.5 L128 190 M231 266.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.3"></path><path d="M119 343.5 L128 190 M231 343.5 L222 190" fill="none" stroke="#8793a4" stroke-width="1.3"></path><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="5" y="5"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="62.0" y="29.5">知识盘点</text><text fill="currentColor" font-size="10" text-anchor="middle" x="62.0" y="46.5">Knowledge Catalog</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="231" y="5"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="288.0" y="29.5">项目知识库</text><text fill="currentColor" font-size="10" text-anchor="middle" x="288.0" y="46.5">Repository KB</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="5" y="82"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="62.0" y="106.5">领域知识</text><text fill="currentColor" font-size="10" text-anchor="middle" x="62.0" y="123.5">Domain KB</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="231" y="82"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="288.0" y="106.5">架构知识</text><text fill="currentColor" font-size="10" text-anchor="middle" x="288.0" y="123.5">Architecture KB</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="5" y="159"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="62.0" y="183.5">接口契约</text><text fill="currentColor" font-size="10" text-anchor="middle" x="62.0" y="200.5">Contracts</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="231" y="159"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="288.0" y="183.5">Rules / Skills</text><text fill="currentColor" font-size="10" text-anchor="middle" x="288.0" y="200.5">Instructions</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="5" y="236"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="62.0" y="260.5">知识检索</text><text fill="currentColor" font-size="10" text-anchor="middle" x="62.0" y="277.5">Retrieval</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="231" y="236"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="288.0" y="260.5">上下文组装</text><text fill="currentColor" font-size="10" text-anchor="middle" x="288.0" y="277.5">Assembly</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="5" y="313"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="62.0" y="337.5">知识治理</text><text fill="currentColor" font-size="10" text-anchor="middle" x="62.0" y="354.5">Lifecycle</text><rect fill="#8793a4" fill-opacity="0.1" height="61" rx="6" stroke="#8793a4" width="114" x="231" y="313"></rect><text fill="currentColor" font-size="12" font-weight="600" text-anchor="middle" x="288.0" y="337.5">质量评估</text><text fill="currentColor" font-size="10" text-anchor="middle" x="288.0" y="354.5">Evaluation</text><rect fill="#166b65" height="105" rx="10" width="96" x="127" y="138"></rect><text fill="white" font-size="12" text-anchor="middle" x="175" y="161">Context</text><text fill="white" font-size="12" text-anchor="middle" x="175" y="180">Engineering</text><text fill="white" font-size="10" text-anchor="middle" x="175" y="200">企业生产知识</text><text fill="white" font-size="10" text-anchor="middle" x="175" y="216">基础体系</text></svg></figure></div>
+<p>L2 最终实现了十项工程化转变。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>建设前</th>
+<th>建设后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识分散且不可发现</td>
+<td>统一知识分类与导航</td>
+</tr>
+<tr>
+<td>文档与代码脱节</td>
+<td>版本化项目知识</td>
+</tr>
+<tr>
+<td>业务知识依赖个人</td>
+<td>可审核的领域知识</td>
+</tr>
+<tr>
+<td>AI 随意进行架构决策</td>
+<td>架构边界与 ADR</td>
+</tr>
+<tr>
+<td>AI 猜测接口结构</td>
+<td>机器可读契约</td>
+</tr>
+<tr>
+<td>每次手动解释项目规则</td>
+<td>持久化 Instructions 与 Rules</td>
+</tr>
+<tr>
+<td>知识主要依赖人工查找</td>
+<td>按需检索与外部接入</td>
+</tr>
+<tr>
+<td>大量信息无序进入模型</td>
+<td>有效上下文组装</td>
+</tr>
+<tr>
+<td>知识建设后无人维护</td>
+<td>知识生命周期治理</td>
+</tr>
+<tr>
+<td>无法判断知识建设是否有效</td>
+<td>上下文工程质量评估</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-22-1">最核心的四项建设优先级</h2>
+<p>如果企业资源有限，我建议首先建设以下四个模块。</p>
+<div class="visual" data-key="priorities"><figure class="diagram"><div class="detail"><div class="num">01</div><div><strong>Repository Knowledge Base</strong><div>以 Git + Docs-as-Code 建立可信、版本化、容易发现的项目知识。</div></div></div><div class="detail"><div class="num">02</div><div><strong>Domain &amp; Architecture Knowledge</strong><div>将业务规则、领域模型、架构边界和技术决策转化为组织资产。</div></div></div><div class="detail"><div class="num">03</div><div><strong>AGENTS.md / Rules / Skills</strong><div>让 Coding Agent 能够根据当前任务发现和加载正确的知识。</div></div></div><div class="detail"><div class="num">04</div><div><strong>Knowledge Lifecycle</strong><div>确保知识能够伴随日常研发持续更新，而不是变成过时的文档仓库。</div></div></div></figure></div>
+<h2 id="chapter-22-2">L2 的最小技术栈</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>工程能力</th>
+<th>最小实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识存储</td>
+<td>Git + Markdown</td>
+</tr>
+<tr>
+<td>知识导航</td>
+<td>AGENTS.md + Index</td>
+</tr>
+<tr>
+<td>业务建模</td>
+<td>DDD 思想 + 状态机</td>
+</tr>
+<tr>
+<td>架构描述</td>
+<td>C4 + ADR</td>
+</tr>
+<tr>
+<td>接口契约</td>
+<td>OpenAPI + Schema</td>
+</tr>
+<tr>
+<td>局部约束</td>
+<td>Rules</td>
+</tr>
+<tr>
+<td>专项知识</td>
+<td>Skills</td>
+</tr>
+<tr>
+<td>知识检索</td>
+<td>文件搜索 + ripgrep</td>
+</tr>
+<tr>
+<td>知识治理</td>
+<td>Git PR + CODEOWNERS</td>
+</tr>
+<tr>
+<td>知识评估</td>
+<td>固定任务集 + 独立验证</td>
+</tr>
+</tbody>
+</table></div>
+<p>这套最小技术栈大量复用了传统软件工业的成熟实践，不依赖昂贵的 AI 基础设施，也不要求企业具备专业的 Agent 平台开发能力。</p>
+<p>本文中的十模块架构、Context Resolver、六周路线图及验收阈值，是综合工业界实践提出的参考设计，并非某个企业已经完整验证的统一标准。代码、领域模型与检索数据均为示例，没有在你的实际项目仓库中运行验证。特别是集中式 Context Platform、自动冲突检测和高级检索能力，应当通过企业 POC 决定是否投入建设。</p>
+<hr/>
+<h2 id="chapter-22-3">最后，从更深层次理解 L2 的战略意义</h2>
+<p>过去，企业的软件生产资料主要由人类工程师消费。</p>
+<p>企业积累了代码、文档、知识、业务经验和技术决策，但是其中很多知识只能通过人类的阅读、理解、沟通和经验传承才能发挥作用。</p>
+<p>AI Coding 的出现，意味着企业需要进一步建设一种新的生产资料形态。</p>
+<div class="visual" data-key="strategy"><figure class="diagram"><div class="node"><strong>Human-readable</strong><div class="muted">人类能够阅读</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Machine-readable</strong><div class="muted">机器能够解析</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Agent-discoverable</strong><div class="muted">Agent 能够主动发现</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Context-aware</strong><div class="muted">能够根据当前任务按需获取</div></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><strong>Verifiable &amp; Maintainable</strong><div class="muted">能够验证、追溯和持续维护</div></div></figure></div>
+<p>这种转变可以概括为 <strong>Agent-ready Knowledge（面向 Agent 的生产知识资产）</strong>。</p>
+<p>L1 将优秀工程师使用 AI 的方式沉淀为组织能力。</p>
+<p>L2 则将优秀工程师掌握的软件生产知识沉淀为组织能力。</p>
+<p>模型和 Coding Agent 可以不断升级、更换，但企业独有的领域知识、技术决策、业务规则、工程约束和生产经验，并不会因为模型升级而失去价值。</p>
+<p><strong>L2 的最终目标，不是建设一个能够回答问题的企业知识库，而是建设一套能够直接参与软件生产的知识供应体系。</strong></p>
+<p>这也是 Context Engineering 在 AI Coding 工程化体系中具有长期战略价值的根本原因。</p>
+<div id="archive-check"><section class="archive-note"><h2>归档说明与还原检查（新增，非原回答）</h2><p>归档范围：上述用户提问及 L2 工程化建设指南正文 22 章、结语，按原顺序录入。原文含图示内部文字、表格、公式、代码与示例数据。检查结果：22 章、40 张表格、26 段代码、52 个图示／公式／资料卡／交互组件占位全部已转换；其中 7 个 SVG，另有 HTML/CSS 结构图与交互组件。</p><p>还原限制：原聊天产品的专属组件、图标、引用弹窗和实体弹窗无法直接复制，图示使用 SVG 或 HTML/CSS 重建，功能与文本保留，外观非像素级一致；原引用仅保留会话内的引用标识，无法在独立文件中打开原引用弹窗。参考资料章节中原有外链保留，但外部网页本身没有内嵌，离线不可访问。末尾的产品记忆标识及非正文进度通知未复刻为界面组件。</p><p>正文通过当前可见对话人工转录并进行结构核查，未获得可供机器逐字比较的原始会话导出文件，因此不声明已经通过逐字零差异校验。所有阅读所需 CSS、脚本、图形和代码样式均已内嵌，不依赖 CDN 或外部字体。</p><p>实际检查：26 段代码与归档源稿逐段一致；全部目录锚点有效，52 个可视化占位均有唯一对应内容，无外部自动加载资源。使用 Chromium 在离线模式下以 1440×1000 和 390×844 两种视口加载相同 HTML 内容，均无页面横向溢出、脚本异常或网络请求；预算规划、召回率／精确率计算、20 项验收清单与重置、主题切换及移动目录功能通过测试。抽查封面、认证状态机、六周路线图和移动端流程图渲染。测试环境限制了 file:// 导航，故使用同一 HTML 内容直接加载进行验证。</p></section></div></article></main><button id="backtop" class="top" aria-label="返回顶部">↑ 返回顶部</button><script>
+const $=id=>document.getElementById(id);
+const budgets={bug:[10,15,10,35,5,25],feature:[10,15,20,35,15,5],architecture:[10,10,25,30,20,5],review:[10,10,15,45,10,10]};
+const parts=[['基础指令','#747d8b'],['任务描述与历史','#7970a1'],['领域与架构知识','#526ca7'],['源码与代码关系','#267b9e'],['契约与测试','#168579'],['日志与运行证据','#b98b47']];
+function budgetUpdate(){const b=+$('budget').value,m=document.querySelector('input[name=mode]:checked').value,a=budgets[m];$('budget-bar').innerHTML=parts.map((p,i)=>`<div style="width:${a[i]}%;background:${p[1]}">${a[i]>=10?a[i]+'%':''}</div>`).join('');$('budget-rows').innerHTML=parts.map((p,i)=>`<div class="budgetrow"><span class="swatch" style="background:${p[1]}"></span><span class="grow">${p[0]}</span><b>${Math.round(b*a[i]/100).toLocaleString()} tokens</b><span class="muted">${a[i]}%</span></div>`).join('');}
+$('budget').addEventListener('change',budgetUpdate);document.querySelectorAll('input[name=mode]').forEach(x=>x.addEventListener('change',budgetUpdate));budgetUpdate();
+function retrievalUpdate(){let g=+$('gold').value,r=+$('retrieved').value; $('matched').max=Math.min(g,r);let m=Math.min(+$('matched').value,g,r);$('matched').value=m;for(const [n,v] of [['gold',g],['retrieved',r],['matched',m]])$(n+'-val').textContent=v;let a=m/g*100,b=m/r*100;$('recall').textContent=a.toFixed(1)+'%';$('precision').textContent=b.toFixed(1)+'%';$('recall-bar').style.width=a+'%';$('precision-bar').style.width=b+'%';$('missed').textContent=`遗漏 ${g-m} 项正确知识`;$('irrelevant').textContent=`包含 ${r-m} 项无关知识`;}
+for(const i of ['gold','retrieved','matched'])$(i).addEventListener('input',retrievalUpdate);retrievalUpdate();
+const checks=[...document.querySelectorAll('#accept-groups input')];function acceptUpdate(){let n=checks.filter(c=>c.checked).length,t=checks.length; $('accept-pct').textContent=Math.round(n/t*100)+'%';$('accept-count').textContent=n+'/'+t;$('accept-bar').style.width=n/t*100+'%';document.querySelectorAll('.check-group').forEach(g=>{let cs=[...g.querySelectorAll('input')];g.querySelector('.group-count').textContent=cs.filter(c=>c.checked).length+'/'+cs.length});$('accept-result').textContent=n===t?'建设项已全部勾选。需要结合实际工程证据、知识质量与真实任务交付结果完成正式验收。':`尚有 ${t-n} 项建设能力需要确认。建议优先补齐关键业务知识、知识权限和项目上下文入口。`;}
+checks.forEach(c=>c.addEventListener('change',acceptUpdate));$('accept-reset').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);acceptUpdate()});acceptUpdate();
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{let t=b.closest('.codeblock').querySelector('code').textContent;try{await navigator.clipboard.writeText(t)}catch{let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='已复制';setTimeout(()=>b.textContent='复制代码',1200)});
+$('theme').addEventListener('click',()=>document.documentElement.classList.toggle('dark'));$('toc-toggle').addEventListener('click',()=>document.querySelector('aside').classList.toggle('open'));document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('aside').classList.remove('open')));$('print').addEventListener('click',()=>window.print());$('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script></body></html>

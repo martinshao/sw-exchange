@@ -1,0 +1,48 @@
+# 项目画像：本项目自定义草稿格式，Prompt / Spec / Workflow 核心流程可用，仍需真实项目试点。
+schema_version: 1
+project:
+  id: exchange-web
+  name: Exchange Web
+  repository_type: single-application
+  architecture: domain-oriented-modular
+  runtime: nodejs
+  package_manager: pnpm
+  data_source: deterministic-mock
+engineering:
+  structure_version: 0.1.0
+  status: partial
+  capability_lock: ai-coding.lock
+  structure_manifest: .ai/structure.json
+  maturity: baseline
+  # 仅供查阅；不会因为写入此文件而执行命令。
+  commands:
+    development: pnpm dev
+    structure: pnpm check:ai
+    quality: pnpm check
+    format: pnpm format:check
+    build: pnpm build
+    browser: pnpm test:e2e
+    prompt_list: pnpm prompt:list
+    prompt_compose: pnpm prompt:compose
+    prompt_check: pnpm prompt:check
+    workflow: pnpm workflow
+    workflow_check: pnpm workflow:check
+entrypoints:
+  codex: AGENTS.md
+  claude: CLAUDE.md
+  knowledge: docs/README.md
+  ai_engineering: .ai/README.md
+  prompts: .ai/prompts/registry.yaml
+  context: .ai/context/index.yaml
+  specifications: specs/README.md
+  evaluations: evaluations/README.md
+outputs:
+  artifacts: artifacts/
+  metrics: metrics/
+# Prompt 为试点库与离线组装，不表示 L1 全部企业能力通过。
+capabilities:
+  prompt: pilot
+  context: scaffold
+  spec: pilot
+  workflow: pilot
+  harness: scaffold
